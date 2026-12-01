@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>황부장 대입 상담 자료실</title>
+<meta name="description" content="저동고 3학년부 황부장이 만든 수시 상담, 대입 전형, 면접, 고입 상담 도구 모음">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --color-paper: oklch(99.5% 0.003 100);
+    --color-paper-2: oklch(97% 0.004 100);
+    --color-paper-3: oklch(94% 0.006 100);
+    --color-ink: oklch(16% 0 0);
+    --color-ink-2: oklch(28% 0 0);
+    --color-muted: oklch(44% 0 0);
+    --color-rule: oklch(89% 0.004 100);
+    --color-rule-strong: oklch(78% 0.006 100);
+    --color-accent: oklch(50% 0.095 188);
+    --color-accent-ink: oklch(99.5% 0.003 100);
+    --color-accent-soft: oklch(93% 0.05 190);
+    --color-focus: oklch(50% 0.095 188);
+    --radius-card: 12px;
+    --radius-pill: 999px;
+    --font-body: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --wrap: 1040px;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%; overflow-x:clip; scroll-behavior:smooth; scroll-padding-top:24px;}
+  body{
+    margin:0;
+    overflow-x:clip;
+    background:var(--color-paper);
+    color:var(--color-ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.7;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+
+  a{color:inherit;}
+  a:focus-visible, summary:focus-visible{
+    outline:3px solid var(--color-focus);
+    outline-offset:3px;
+  }
+  .wrap{max-width:var(--wrap); margin:0 auto; padding:0 24px;}
+
+  /* 머리 */
+  .top{
+    padding:72px 0 40px;
+    border-bottom:1px solid var(--color-rule);
+  }
+  h1{
+    margin:0;
+    font-size:clamp(30px, 5vw, 46px);
+    font-weight:800;
+    line-height:1.25;
+    letter-spacing:-0.02em;
+    min-width:0;
+    overflow-wrap:break-word;
+  }
+  .lead{
+    margin:16px 0 0;
+    max-width:38em;
+    font-size:18px;
+    color:var(--color-ink-2);
+  }
+  .jump{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:32px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .jump a{
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    padding:0 18px;
+    border:1px solid var(--color-rule-strong);
+    border-radius:var(--radius-pill);
+    background:var(--color-paper);
+    font-size:15px;
+    font-weight:600;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .jump a:hover{background:var(--color-paper-2);}
+  .jump .count{
+    margin-left:8px;
+    color:var(--color-muted);
+    font-weight:500;
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* 묶음 */
+  .group{padding:64px 0 0;}
+  .group + .group{padding-top:88px;}
+  .group h2{
+    margin:0;
+    font-size:26px;
+    font-weight:800;
+    line-height:1.3;
+    letter-spacing:-0.01em;
+  }
+  .group > .wrap > p{
+    margin:8px 0 0;
+    max-width:38em;
+    color:var(--color-muted);
+  }
+
+  .list{
+    margin:24px 0 0;
+    padding:0;
+    list-style:none;
+    border-top:1px solid var(--color-rule);
+  }
+  .list li{border-bottom:1px solid var(--color-rule);}
+
+  .item{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) auto;
+    align-items:center;
+    gap:12px 32px;
+    padding:24px 16px;
+    margin:0 -16px;
+    border-radius:var(--radius-card);
+    text-decoration:none;
+  }
+  .item:hover{background:var(--color-paper-2);}
+  .item:hover .open{background:var(--color-accent); color:var(--color-accent-ink); border-color:var(--color-accent);}
+
+  .item h3{
+    margin:0;
+    font-size:19px;
+    font-weight:700;
+    line-height:1.4;
+    min-width:0;
+  }
+  .item .desc{
+    margin:6px 0 0;
+    max-width:40em;
+    color:var(--color-ink-2);
+  }
+  .meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 16px;
+    margin:10px 0 0;
+    font-size:14px;
+    color:var(--color-muted);
+    font-variant-numeric:tabular-nums;
+  }
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    padding:0 10px;
+    border:1px solid var(--color-rule-strong);
+    border-radius:var(--radius-pill);
+    color:var(--color-ink-2);
+    font-weight:600;
+  }
+  .heavy{color:var(--color-ink-2);}
+
+  .open{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:0 22px;
+    border:1px solid var(--color-accent);
+    border-radius:var(--radius-pill);
+    color:var(--color-accent);
+    font-size:15px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+
+  /* 이전 판 */
+  .older{
+    margin:8px 0 0;
+  }
+  .older summary{
+    display:flex;
+    align-items:center;
+    min-height:56px;
+    cursor:pointer;
+    font-weight:700;
+    color:var(--color-ink-2);
+    list-style:none;
+  }
+  .older summary::-webkit-details-marker{display:none;}
+  .older summary::before{
+    content:"";
+    width:8px; height:8px;
+    margin:0 14px 0 4px;
+    border-right:2px solid currentColor;
+    border-bottom:2px solid currentColor;
+    transform:rotate(-45deg);
+  }
+  .older[open] summary::before{transform:rotate(45deg);}
+  .older .list{margin-top:0;}
+
+  /* 꼬리 */
+  .foot{
+    margin-top:120px;
+    padding:40px 0 56px;
+    border-top:1px solid var(--color-rule);
+    background:var(--color-paper-2);
+    font-size:14px;
+    color:var(--color-muted);
+  }
+  .foot p{margin:0 0 6px; max-width:44em;}
+  .foot .sign{margin-top:16px; color:var(--color-ink-2); font-weight:600;}
+
+  @media (max-width: 640px){
+    .top{padding:48px 0 32px;}
+    .lead{font-size:17px;}
+    .item{grid-template-columns:minmax(0, 1fr); padding:20px 12px; margin:0 -12px;}
+    .open{justify-self:start;}
+    .group{padding-top:48px;}
+    .group + .group{padding-top:64px;}
+  }
+
+  @media print{
+    .jump, .open{display:none;}
+    .foot{background:none;}
+    .older .list{display:block;}
+    a.item::after{content:" (" attr(href) ")"; font-size:12px; color:var(--color-muted);}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>황부장 대입 상담 자료실</h1>
+    <p class="lead">저동고 3학년부에서 만든 수시 상담, 대입 전형, 면접 연습, 고입 상담 도구 10가지입니다. 필요한 자료를 누르면 바로 열립니다.</p>
+    <ul class="jump" aria-label="자료 묶음으로 이동">
+      <li><a href="#susi">수시 상담<span class="count">5</span></a></li>
+      <li><a href="#plan">대입 전형<span class="count">1</span></a></li>
+      <li><a href="#interview">면접 연습<span class="count">2</span></a></li>
+      <li><a href="#goip">고입 상담<span class="count">2</span></a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <section class="group" id="susi" aria-labelledby="h-susi">
+    <div class="wrap">
+      <h2 id="h-susi">수시 상담</h2>
+      <p>내신 등급으로 지원 가능한 대학과 전형을 찾는 상담 도구입니다.</p>
+      <ul class="list">
+        <li>
+          <a class="item" href="2028%20HwangBuJang_Susi_Vol17.html">
+            <div>
+              <h3>2027·2028 수시 통합 상담 시스템</h3>
+              <p class="desc">성적을 넣으면 등급을 변환하고(경기진협, 부산 자료 교차 검증) 합격 가능권 대학을 추천합니다. 2028학년도 시행계획 변화도 함께 봅니다.</p>
+              <div class="meta"><span>2027, 2028학년도</span><span>2026.10.13 올림</span><span class="heavy">용량 21.7MB, 휴대폰 데이터로는 여는 데 시간이 걸립니다</span></div>
+            </div>
+            <span class="open">상담 시스템 열기</span>
+          </a>
+        </li>
+        <li>
+          <a class="item" href="HBujang_2028_SusiSangDamsys..html.html">
+            <div>
+              <h3>황부장 2028 수시 상담시스템 (실속버전)</h3>
+              <p class="desc">2028학년도 수시 입결과 전형 자료를 합쳐 만든 실속 상담판입니다.</p>
+              <div class="meta"><span>2028학년도</span><span>2026.11.13 올림</span><span>용량 3.9MB</span></div>
+            </div>
+            <span class="open">실속버전 열기</span>
+          </a>
+        </li>
+        <li>
+          <a class="item" href="counseling-line.html">
+            <div>
+              <h3>황부장 대입상담 시스템 2027</h3>
+              <p class="desc">2027학년도 수시전형 대입상담 카드입니다.</p>
+              <div class="meta"><span class="tag">이름 입력 필요</span><span>2027학년도</span><span>2026.09.26 올림</span><span>용량 0.7MB</span></div>
+            </div>
+            <span class="open">상담 카드 열기</span>
+          </a>
+        </li>
+        <li>
+          <a class="item" href="nursing-counseling.html">
+            <div>
+              <h3>황부장 간호대 상담 시스템 2027</h3>
+              <p class="desc">간호학과 지원을 생각하는 학생을 위한 상담 자료입니다.</p>
+              <div class="meta"><span>2027학년도</span><span>2026.09.26 올림</span><span>용량 0.1MB</span></div>
+            </div>
+            <span class="open">간호대 상담 열기</span>
+          </a>
+        </li>
+        <li>
+          <a class="item" href="2027_JDHS_Susi_Applications.html">
+            <div>
+              <h3>저동고 수시 지원 현황</h3>
+              <p class="desc">저동고 3학년이 어떤 전형으로 지원했는지 정리한 교내 자료입니다.</p>
+              <div class="meta"><span class="tag">비밀번호 필요</span><span>2027학년도</span><span>2026.10.14 올림</span><span>용량 0.1MB</span></div>
+            </div>
+            <span class="open">지원 현황 열기</span>
+          </a>
+        </li>
+      </ul>
+
+      <details class="older">
+        <summary>이전 판 2개</summary>
+        <ul class="list">
+          <li>
+            <a class="item" href="2028%20HwangBuJang_Susisystem_jeodong.html">
+              <div>
+                <h3>2027·2028 수시 통합 상담 시스템 (Vol.25)</h3>
+                <p class="desc">위 통합 상담 시스템의 앞선 판입니다.</p>
+                <div class="meta"><span>2026.09.29 올림</span><span class="heavy">용량 21.6MB</span></div>
+              </div>
+              <span class="open">이전 판 열기</span>
+            </a>
+          </li>
+          <li>
+            <a class="item" href="HBujang_2028_SusiSangDamsys..html">
+              <div>
+                <h3>황부장 2028 수시 상담시스템 (실속버전, 먼저 올린 파일)</h3>
+                <p class="desc">같은 날 먼저 올린 실속버전입니다.</p>
+                <div class="meta"><span>2026.11.13 올림</span><span>용량 3.9MB</span></div>
+              </div>
+              <span class="open">이전 판 열기</span>
+            </a>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="group" id="plan" aria-labelledby="h-plan">
+    <div class="wrap">
+      <h2 id="h-plan">대입 전형</h2>
+      <p>대학별 입학전형 시행계획을 지도에서 찾아봅니다.</p>
+      <ul class="list">
+        <li>
+          <a class="item" href="2028daehaksystem.html">
+            <div>
+              <h3>2028 대입 시행계획 지도</h3>
+              <p class="desc">지역을 고르면 그 지역 대학의 전형이 열립니다. 110개 대학의 시행계획 원문에서 뽑았고, 전형유형별 2027년과 2028년 변화도 비교합니다.</p>
+              <div class="meta"><span>2028학년도</span><span>2026.09.26 올림</span><span>용량 2.9MB</span></div>
+            </div>
+            <span class="open">지도 열기</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="group" id="interview" aria-labelledby="h-interview">
+    <div class="wrap">
+      <h2 id="h-interview">면접 연습</h2>
+      <p>실제 면접장 순서대로 연습하거나, 문항과 예시 답변을 읽으며 준비합니다. 소리를 켜고 여세요.</p>
+      <ul class="list">
+        <li>
+          <a class="item" href="2027_%EC%88%98%EC%8B%9C_%EC%98%88%EB%B9%84%EB%A9%B4%EC%A0%91_%EC%A0%80%EB%8F%99%EA%B3%A0%ED%99%A9%EB%B6%80%EC%9E%A5.html">
+            <div>
+              <h3>2027학년도 대입 수시 예비 면접</h3>
+              <p class="desc">노크부터 착석까지 면접장 입장을 재현한 뒤, 시간을 재는 실전 연습과 차분히 읽는 공부 모드 중 하나를 고릅니다.</p>
+              <div class="meta"><span>2027학년도</span><span>2026.09.26 올림</span><span>용량 5.3MB</span></div>
+            </div>
+            <span class="open">예비 면접 시작</span>
+          </a>
+        </li>
+        <li>
+          <a class="item" href="SNU_MMI_Full.html">
+            <div>
+              <h3>서울대 의대 면접 대비 시스템</h3>
+              <p class="desc">여러 면접실을 차례로 도는 서울대 의과대학 면접 방식을 대기실부터 그대로 따라갑니다.</p>
+              <div class="meta"><span>2026.10.02 올림</span><span>용량 2.0MB</span></div>
+            </div>
+            <span class="open">면접장 들어가기</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="group" id="goip" aria-labelledby="h-goip">
+    <div class="wrap">
+      <h2 id="h-goip">고입 상담</h2>
+      <p>중학생과 학부모가 고등학교를 고를 때 쓰는 도구입니다.</p>
+      <ul class="list">
+        <li>
+          <a class="item" href="hschoolsystem.html">
+            <div>
+              <h3>황부장 고입 상담 시스템</h3>
+              <p class="desc">경기 25개 지역 492개교의 편제표를 분석했습니다. 편제표 읽는 법과 고교학점제 용어 안내가 함께 있습니다.</p>
+              <div class="meta"><span>2026, 2027학년도 입학</span><span>2026.11.06 올림</span><span>용량 4.0MB</span></div>
+            </div>
+            <span class="open">고입 상담 열기</span>
+          </a>
+        </li>
+        <li>
+          <a class="item" href="HwangBuJang_HighSchool_Selector_Goyang.html">
+            <div>
+              <h3>황부장 고교 선택 분석기</h3>
+              <p class="desc">학생 정보를 넣으면 고양시 일반계 30개교를 비교하고 맞는 학교를 추천합니다.</p>
+              <div class="meta"><span>고양시</span><span>2026.11.02 올림</span><span>용량 0.4MB</span></div>
+            </div>
+            <span class="open">고교 비교하기</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>각 자료의 입결, 일정, 전형 내용은 자료 안에 적힌 학년도와 출처를 기준으로 합니다. 상담 전에 대학 입학처 원문을 꼭 확인해 주세요.</p>
+    <p class="sign">made by Hbujang</p>
+  </div>
+</footer>
+
+</body>
+</html>
