@@ -70,7 +70,7 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/10;background:#000;border-rad
 .rank td.rl,.rank td.rs{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rank td.rs{font-weight:700}
 .rank tr.me td{background:light-dark(#fbe7e4,#3a1f20)}
-.rank td.empty{color:var(--mute);text-align:center;padding:18px 4px}
+.rank tr.vac td{color:var(--mute)}.rank tr.vac td.rn{font-size:14px}
 .rmsg{margin:0 4px 10px;font:400 17px "Do Hyeon",sans-serif;color:var(--red)}
 .rmsg:empty{display:none}
 button:focus-visible{outline:3px solid #2f6fd6;outline-offset:3px}
@@ -137,6 +137,7 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-bottom-
    <tr><td data-l="종목">사격</td><td data-l="조작">날아가는 접시가 왼쪽 조준틀에 들어오면 A, 오른쪽 조준틀이면 B. 조준틀마다 라운드당 한 발</td><td data-l="기록과 점수">접시 10개, 정중앙일수록 보너스</td></tr>
   </tbody>
  </table>
+ <p>명예의 전당에는 정상적으로 플레이한 기록만 올라갑니다. 게임에서 나올 수 없는 점수, 너무 짧은 경기 시간, 자동 연타 프로그램으로 보이는 기록은 순위에 들어가지 않아요.</p>
  <p>한 판(6종목)이 끝나면 조금 더 어려운 다음 단계에 도전할 수 있어요. 1단계부터 5단계까지 단계마다 출발 반응, 바람, 과녁 크기, 접시 속도, 키퍼 실력이 올라갑니다. 5단계를 종합 금메달로 끝내면 레전드로 기록됩니다.</p>
  <p>키보드: <kbd>Z</kbd> 또는 <kbd>←</kbd> = A, <kbd>X</kbd> 또는 <kbd>→</kbd> = B, <kbd>스페이스</kbd> 또는 <kbd>↑</kbd> = 점프. 종목별 900점 이상 금, 750점 이상 은, 600점 이상 동. 종합은 5,100점 금, 4,300점 은, 3,500점 동.</p>
 </section>
@@ -237,7 +238,7 @@ function runEv(len,hurd){
  init(){Object.assign(this,{x:0,v:0,t:0,gt:0,p:0,st:'pre',pt:0,fs:0,last:'',air:0,stum:0,hs:hx.map(x=>({x,d:0})),fin:0,msg:'',wait:rnd(1,1.9),cam:-70,rx:0,taps:0,hits:0,res:null})},
  start(){this.st='ready';this.pt=0;SFX.beep()},
  tap(k){if(this.st==='ready'||this.st==='set'){this.fs++;SFX.bad();if(this.fs>=2){this.st='dq';this.res={rec:'실격',pts:0,note:'부정 출발 2회'}}else{this.st='fs';this.pt=0}return}
-  if(this.st!=='run'||this.air>0)return;const same=k===this.last;this.v=Math.min(VM,this.v+(same?.18:.55));this.last=k;this.taps++;SFX.step()},
+  if(this.st!=='run'||this.air>0)return;const same=k===this.last;this.v=Math.min(VM,this.v+(same?.18:.55));this.last=k;this.taps++;logTap();SFX.step()},
  A(){this.tap('a')},B(){this.tap('b')},
  down(){if(this.st==='run'&&hurd&&this.air<=0){this.air=AIR;SFX.jump()}},
  airH(){if(this.air<=0)return 0;const u=1-this.air/AIR;return 4*u*(1-u)},
@@ -278,7 +279,7 @@ function ljEv(){const B=36,L=LV(),KD=.42*(1+.05*L),AR=70+12*L;return{
  init(){this.att=[];this.i=0;this.res=null;this.reset();this.st='pre'},
  reset(){Object.assign(this,{x:0,v:0,p:0,st:'ready',pt:0,last:'',cam:-70,ang:0,D:0,u:0,dist:0,tx:0,msg:''})},
  start(){this.st='ready';this.pt=0},
- tap(k){if(this.st!=='run')return;this.v=Math.min(VM,this.v+(k===this.last?.18:.55));this.last=k;SFX.step()},
+ tap(k){if(this.st!=='run')return;this.v=Math.min(VM,this.v+(k===this.last?.18:.55));this.last=k;logTap();SFX.step()},
  A(){this.tap('a')},B(){this.tap('b')},
  down(){if(this.st!=='run')return;if(this.x>B){this.foul('발판을 밟고 넘었어요');return}this.st='angle';this.ang=0;this.tx=this.x;SFX.beep()},
  up(){if(this.st==='angle')this.launch()},
@@ -503,7 +504,9 @@ function play(i){const d=EV[i],e=d.make();e.init();
   up(){if(this.ph==='play'&&e.up)e.up()}};
  setPad({x:'시작',xs:`${G.lv}단계 ${d.n}`})}
 
-function startGame(lv){G.lv=lv;G.res=[];panel('pad');play(0)}
+function startGame(lv){G.lv=lv;G.res=[];G.taps=[];G.token=null;panel('pad');play(0);if(SCORE_API)fetch(SCORE_API+'?a=start').then(r=>r.json()).then(d=>{if(d&&d.token)G.token=d.token}).catch(()=>{})}
+function logTap(){(G.taps||(G.taps=[])).push(performance.now())}
+function tapStats(){const ts=G.taps||[],iv=[];for(let i=1;i<ts.length;i++){const d=ts[i]-ts[i-1];if(d<500)iv.push(d)}const m=iv.reduce((a,b)=>a+b,0)/(iv.length||1),sd=Math.sqrt(iv.reduce((a,b)=>a+(b-m)**2,0)/(iv.length||1));let mx=0,j=0;for(let i=0;i<ts.length;i++){while(ts[i]-ts[j]>1000)j++;mx=Math.max(mx,i-j+1)}return{n:ts.length,max:mx,cv:m?Math.round(sd/m*1000)/1000:0}}
 const title={p:0,update(dt){this.p+=dt*1.9},
  draw(){stadium(now*70,{cheer:1});R(0,20,W,52,'rgba(10,8,30,.62)');T('8비트 종합 경기',W/2,46,{s:30,a:'center',c:'#fff'});T('6종목 · 5단계 도전 · 마지막 금메달은 레전드',W/2,64,{s:11,a:'center',c:'#ffe08a'});
   athlete(150,186,G.ch,'run',this.p,2.1);
@@ -519,7 +522,7 @@ function final(){const tot=G.res.reduce((s,r)=>s+r.pts,0),m=tmed(tot),lv=G.lv,le
  $('hist').innerHTML=[1,2,3,4,5].map(k=>{const h=G.hist[k];return`<span class="hc ${MK[h]||''} ${k===lv?'now':''}">${k}단계 ${h||'-'}</span>`}).join('');
  $('finT').textContent=(legend?'레전드 등극! 5단계 종합 금메달':`${lv}단계 ${m?`종합 ${m}메달`:'완주'}`)+(nb?' · 새 최고 기록':'');
  $('retry').textContent=`${lv}단계 다시`;$('next').textContent=lv<5?`${lv+1}단계 도전`:'1단계부터';
- panel('fin');submitScore({name:G.ch.name,country:C[G.ci].n,lv,total:tot,medal:m,ev:G.res.map(r=>r.pts),t:Date.now()});
+ panel('fin');submitScore({name:G.ch.name,country:C[G.ci].n,lv,total:tot,medal:m,ev:G.res.map(r=>r.pts),t:Date.now(),token:G.token,tap:tapStats()});
  if(m){SFX.fan();if(legend)setTimeout(SFX.fan,1700)}else SFX.step();
  if(legend)for(let i=0;i<70;i++)cf.push({x:rnd(0,W),y:rnd(-200,0),vy:rnd(18,40),ph:rnd(0,6),c:pick(['#f5c518','#ff6b6b','#7fd1ff','#9cff7f','#ffffff','#ff9de2'])});
  const burst=(x,y,c,n)=>{for(let i=0;i<n;i++){const a=i/n*6.283,v=rnd(22,50)*(legend?1.25:1);fw.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,c:i%3?c:'#fff'})}};
@@ -566,21 +569,25 @@ const SCORE_API='https://script.google.com/macros/s/AKfycbzWsLo1JvE_1zp5dfH_SFQ5
 const BKEY='hb8-board';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function lbLocal(){try{const a=JSON.parse(localStorage.getItem(BKEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
-function topOf(list,n=20){const m={};for(const r of list){if(!r||!r.name)continue;const k=String(r.name);if(!m[k]||Number(r.total)>Number(m[k].total))m[k]=r}return Object.values(m).sort((a,b)=>b.total-a.total||(a.t||0)-(b.t||0)).slice(0,n)}
+function topOf(list,n=20){return list.filter(r=>r&&r.name).sort((a,b)=>b.total-a.total||(a.t||0)-(b.t||0)).slice(0,n)}
 function saveLocal(r){try{localStorage.setItem(BKEY,JSON.stringify(topOf(lbLocal().concat([r]),50)))}catch(e){}}
 let meKey=null;
 function renderBoard(list,src){
- $('bsrc').textContent=src==='all'?'모든 참가자의 기록입니다. 한 사람당 가장 높은 총점 한 줄만 보여 줍니다.':src==='load'?'전체 순위를 불러오는 중입니다.':SCORE_API?'지금은 전체 순위에 연결하지 못해 이 기기의 기록만 보여 줍니다.':'이 기기에서 한 기록입니다. 한 사람당 가장 높은 총점 한 줄만 보여 줍니다.';
- $('rank').innerHTML=list.length?list.map((r,i)=>`<tr class="${meKey&&r.name===meKey.name&&Number(r.total)===meKey.total?'me':''}"><td class="rr">${i<3?`<span class="md ${['g','s','b'][i]}">${i+1}</span>`:i+1}</td><td class="rn"><b>${esc(r.name)}</b><small>${esc(r.country||'')}</small></td><td class="rl">${Number(r.lv)||1}단계</td><td class="rs">${(Number(r.total)||0).toLocaleString()}</td></tr>`).join(''):'<tr><td class="empty" colspan="4">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요.</td></tr>'}
+ $('bsrc').textContent=src==='all'?'모든 참가자가 한 판씩 끝낸 기록입니다. 같은 사람이 여러 번 해도 기록은 모두 남습니다.':src==='load'?'전체 순위를 불러오는 중입니다.':SCORE_API?'지금은 전체 순위에 연결하지 못해 이 기기의 기록만 보여 줍니다.':'이 기기에서 한 기록입니다. 같은 사람이 여러 번 해도 기록은 모두 남습니다.';
+ const mi=meKey?list.findIndex(r=>r.name===meKey.name&&Number(r.total)===meKey.total):-1;
+ $('rank').innerHTML=Array.from({length:20},(_,i)=>{const r=list[i],no=i<3?`<span class="md ${['g','s','b'][i]}">${i+1}</span>`:i+1;
+  return r?`<tr class="${i===mi?'me':''}"><td class="rr">${no}</td><td class="rn"><b>${esc(r.name)}</b><small>${esc(r.country||'')}</small></td><td class="rl">${Number(r.lv)||1}단계</td><td class="rs">${(Number(r.total)||0).toLocaleString()}</td></tr>`
+   :`<tr class="vac"><td class="rr">${no}</td><td class="rn" colspan="3">빈자리</td></tr>`}).join('')}
 function loadBoard(){if(!SCORE_API){renderBoard(topOf(lbLocal()),'local');return}
  renderBoard(topOf(lbLocal()),'load');
  fetch(SCORE_API).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw 0;renderBoard(d.top||[],'all')}).catch(()=>renderBoard(topOf(lbLocal()),'local'))}
-function submitScore(rec){saveLocal(rec);meKey=rec;
- const done=(list,src)=>{renderBoard(list,src);const i=list.findIndex(r=>r.name===rec.name&&Number(r.total)===rec.total),own=list.find(r=>r.name===rec.name);G.rank=i+1;
-  $('rankMsg').textContent=i>=0?`명예의 전당 ${i+1}등에 올랐어요${src==='all'?'':' (이 기기 순위)'}`:own?`${rec.name} 선수의 최고 기록 ${Number(own.total).toLocaleString()}점이 순위표에 있어요`:'이번 기록은 20등 밖이에요. 다시 도전해 보세요'};
+function submitScore(rec){const{token,tap,...keep}=rec;saveLocal(keep);meKey=rec;
+ const done=(list,src)=>{renderBoard(list,src);const i=list.findIndex(r=>r.name===rec.name&&Number(r.total)===rec.total);G.rank=i+1;
+  $('rankMsg').textContent=i>=0?`명예의 전당 ${i+1}등에 올랐어요${src==='all'?'':' (이 기기 순위)'}`:'이번 기록은 20등 밖이에요. 다시 도전해 보세요'};
  if(!SCORE_API){done(topOf(lbLocal()),'local');return}
  $('rankMsg').textContent='전체 순위에 기록을 보내는 중입니다';
- fetch(SCORE_API,{method:'POST',body:JSON.stringify(rec)}).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw 0;done(d.top||[],'all')}).catch(()=>done(topOf(lbLocal()),'local'))}
+ fetch(SCORE_API,{method:'POST',body:JSON.stringify(rec)}).then(r=>r.json()).then(d=>{if(!d)throw 0;if(d.ok){done(d.top||[],'all');return}if(!d.error)throw 0;
+  renderBoard(d.top||[],'all');G.rank=0;$('rankMsg').textContent='이번 기록은 순위에 올라가지 않았어요. '+({score:'게임에서 나올 수 없는 점수예요.',token:'경기 시작 확인이 안 됐어요. 인터넷 연결을 확인하고 다시 시작해 주세요.',fast:'경기 시간이 너무 짧아요.',taps:'버튼 연타가 사람 손 같지 않아요(자동 연타 의심).'}[d.error]||'기록 확인을 통과하지 못했어요.')}).catch(()=>done(topOf(lbLocal()),'local'))}
 $('bref').addEventListener('click',loadBoard);
 loadBoard();
 $('snd').addEventListener('click',e=>{mute=!mute;e.currentTarget.textContent=mute?'소리 끔':'소리 켬';e.currentTarget.setAttribute('aria-pressed',String(!mute));au()});
