@@ -58,6 +58,21 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/10;background:#000;border-rad
 .hc.g,.hc.s,.hc.b{color:#1a1a1a;border-color:transparent}
 .hc.now{box-shadow:0 0 0 2px var(--red)}
 .fin .row button{font-size:17px}
+.board{margin:26px 4px 0}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.board h2{font:400 24px/1.1 "Do Hyeon",sans-serif;margin:0}
+.bsrc{font-size:14px;color:var(--mute);margin:4px 0 8px}
+.rank{width:100%;border-collapse:collapse;font-size:15px}
+.rank td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.rank td.rr{width:2.8em;text-align:center;font:400 18px "Do Hyeon",sans-serif}
+.rank td.rn b{font-weight:600}
+.rank td.rn small{color:var(--mute);margin-left:6px;font-size:13px;white-space:nowrap}
+.rank td.rl,.rank td.rs{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rank td.rs{font-weight:700}
+.rank tr.me td{background:light-dark(#fbe7e4,#3a1f20)}
+.rank td.empty{color:var(--mute);text-align:center;padding:18px 4px}
+.rmsg{margin:0 4px 10px;font:400 17px "Do Hyeon",sans-serif;color:var(--red)}
+.rmsg:empty{display:none}
 button:focus-visible{outline:3px solid #2f6fd6;outline-offset:3px}
 .sum{width:100%;border-collapse:collapse;font-size:15px}
 .sum td{padding:6px 4px;border-bottom:1px solid var(--line)}
@@ -98,10 +113,16 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-bottom-
   <div id="fin" class="fin" hidden>
    <p id="finT">대회 결과</p>
    <div class="hist" id="hist"></div>
+   <p class="rmsg" id="rankMsg"></p>
    <table class="sum" id="sum"></table>
    <div class="row"><button class="ghost" id="back">선수 바꾸기</button><button class="ghost" id="retry">다시</button><button class="primary" id="next">다음 단계</button></div>
   </div>
  </div>
+</section>
+<section class="board" aria-labelledby="bh">
+ <div class="bhead"><h2 id="bh">명예의 전당 TOP 20</h2><button class="snd" id="bref">새로 고침</button></div>
+ <p class="bsrc" id="bsrc"></p>
+ <table class="rank"><tbody id="rank"></tbody></table>
 </section>
 <section class="help">
  <h2>종목과 조작</h2>
@@ -490,7 +511,7 @@ const title={p:0,update(dt){this.p+=dt*1.9},
   if(best)T(`최고 총점 ${best.t.toLocaleString()} · ${best.nm}`,W-6,195,{s:10,a:'right',c:'#ffe08a'})},
  A(){choose((G.ci+C.length-1)%C.length)},B(){choose((G.ci+1)%C.length)},down(){startGame(1)}};
 
-function final(){const tot=G.res.reduce((s,r)=>s+r.pts,0),m=tmed(tot),lv=G.lv,legend=lv===5&&m==='금',cpu=[rival(),rival(),rival()];let nb=false;
+function final(){const tot=G.res.reduce((s,r)=>s+r.pts,0),m=tmed(tot),lv=G.lv,legend=lv===5&&m==='금',cpu=[rival(),rival(),rival()];let nb=false;G.rank=0;
  G.hist[lv]=m||'완주';
  if(!best||tot>best.t){best={t:tot,nm:G.ch.name};nb=true;try{localStorage.setItem('hb8-best',JSON.stringify(best))}catch(e){}}
  const spots={'금':0,'은':1,'동':2}[m],fw=[],rk=[],cf=[];let lastBoom=0;
@@ -498,7 +519,7 @@ function final(){const tot=G.res.reduce((s,r)=>s+r.pts,0),m=tmed(tot),lv=G.lv,le
  $('hist').innerHTML=[1,2,3,4,5].map(k=>{const h=G.hist[k];return`<span class="hc ${MK[h]||''} ${k===lv?'now':''}">${k}단계 ${h||'-'}</span>`}).join('');
  $('finT').textContent=(legend?'레전드 등극! 5단계 종합 금메달':`${lv}단계 ${m?`종합 ${m}메달`:'완주'}`)+(nb?' · 새 최고 기록':'');
  $('retry').textContent=`${lv}단계 다시`;$('next').textContent=lv<5?`${lv+1}단계 도전`:'1단계부터';
- panel('fin');
+ panel('fin');submitScore({name:G.ch.name,country:C[G.ci].n,lv,total:tot,medal:m,ev:G.res.map(r=>r.pts),t:Date.now()});
  if(m){SFX.fan();if(legend)setTimeout(SFX.fan,1700)}else SFX.step();
  if(legend)for(let i=0;i<70;i++)cf.push({x:rnd(0,W),y:rnd(-200,0),vy:rnd(18,40),ph:rnd(0,6),c:pick(['#f5c518','#ff6b6b','#7fd1ff','#9cff7f','#ffffff','#ff9de2'])});
  const burst=(x,y,c,n)=>{for(let i=0;i<n;i++){const a=i/n*6.283,v=rnd(22,50)*(legend?1.25:1);fw.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,c:i%3?c:'#fff'})}};
@@ -524,7 +545,7 @@ function final(){const tot=G.res.reduce((s,r)=>s+r.pts,0),m=tmed(tot),lv=G.lv,le
     for(let i=0;i<s.length;i++)T(s[i],x0+i*z,28+Math.round(Math.sin(now*6+i*.7)*2),{n:1,s:z,a:'center',c:['#f5c518','#fff2a8','#ffd24a'][(i+Math.floor(now*8))%3]});
     T(`${G.ch.name}, 전설이 탄생했습니다`,W/2,46,{s:12,a:'center',c:'#fff'})}
    else{R(0,0,W,24,'rgba(0,0,0,.45)');T(m?`${lv}단계 종합 ${m}메달`:`${lv}단계 완주`,W/2,18,{s:17,a:'center',c:m?MC[m]:'#fff'})}
-   T(`${G.ch.name} · ${lv}단계 총점 ${tot.toLocaleString()}`,W/2,194,{s:12,a:'center'})},
+   T(`${G.ch.name} · ${lv}단계 총점 ${tot.toLocaleString()}`,W/2,G.rank?186:194,{s:12,a:'center'});if(G.rank)T(`명예의 전당 ${G.rank}등`,W/2,198,{s:11,a:'center',c:'#ffe08a'})},
   down(){next()}}}
 function next(){startGame(G.lv<5?G.lv+1:1);if(G.lv===1)G.hist={}}
 
@@ -539,6 +560,29 @@ $('go').addEventListener('click',()=>{au();G.hist={};startGame(1)});
 $('retry').addEventListener('click',()=>{au();startGame(G.lv)});
 $('next').addEventListener('click',()=>{au();next()});
 $('back').addEventListener('click',()=>{panel('sel');scene=title});
+
+/* ---------- leaderboard (Google Sheets Apps Script web app) ---------- */
+const SCORE_API='';
+const BKEY='hb8-board';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function lbLocal(){try{const a=JSON.parse(localStorage.getItem(BKEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function topOf(list,n=20){const m={};for(const r of list){if(!r||!r.name)continue;const k=String(r.name);if(!m[k]||Number(r.total)>Number(m[k].total))m[k]=r}return Object.values(m).sort((a,b)=>b.total-a.total||(a.t||0)-(b.t||0)).slice(0,n)}
+function saveLocal(r){try{localStorage.setItem(BKEY,JSON.stringify(topOf(lbLocal().concat([r]),50)))}catch(e){}}
+let meKey=null;
+function renderBoard(list,src){
+ $('bsrc').textContent=src==='all'?'모든 참가자의 기록입니다. 한 사람당 가장 높은 총점 한 줄만 보여 줍니다.':src==='load'?'전체 순위를 불러오는 중입니다.':SCORE_API?'지금은 전체 순위에 연결하지 못해 이 기기의 기록만 보여 줍니다.':'이 기기에서 한 기록입니다. 한 사람당 가장 높은 총점 한 줄만 보여 줍니다.';
+ $('rank').innerHTML=list.length?list.map((r,i)=>`<tr class="${meKey&&r.name===meKey.name&&Number(r.total)===meKey.total?'me':''}"><td class="rr">${i<3?`<span class="md ${['g','s','b'][i]}">${i+1}</span>`:i+1}</td><td class="rn"><b>${esc(r.name)}</b><small>${esc(r.country||'')}</small></td><td class="rl">${Number(r.lv)||1}단계</td><td class="rs">${(Number(r.total)||0).toLocaleString()}</td></tr>`).join(''):'<tr><td class="empty" colspan="4">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요.</td></tr>'}
+function loadBoard(){if(!SCORE_API){renderBoard(topOf(lbLocal()),'local');return}
+ renderBoard(topOf(lbLocal()),'load');
+ fetch(SCORE_API).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw 0;renderBoard(d.top||[],'all')}).catch(()=>renderBoard(topOf(lbLocal()),'local'))}
+function submitScore(rec){saveLocal(rec);meKey=rec;
+ const done=(list,src)=>{renderBoard(list,src);const i=list.findIndex(r=>r.name===rec.name&&Number(r.total)===rec.total),own=list.find(r=>r.name===rec.name);G.rank=i+1;
+  $('rankMsg').textContent=i>=0?`명예의 전당 ${i+1}등에 올랐어요${src==='all'?'':' (이 기기 순위)'}`:own?`${rec.name} 선수의 최고 기록 ${Number(own.total).toLocaleString()}점이 순위표에 있어요`:'이번 기록은 20등 밖이에요. 다시 도전해 보세요'};
+ if(!SCORE_API){done(topOf(lbLocal()),'local');return}
+ $('rankMsg').textContent='전체 순위에 기록을 보내는 중입니다';
+ fetch(SCORE_API,{method:'POST',body:JSON.stringify(rec)}).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw 0;done(d.top||[],'all')}).catch(()=>done(topOf(lbLocal()),'local'))}
+$('bref').addEventListener('click',loadBoard);
+loadBoard();
 $('snd').addEventListener('click',e=>{mute=!mute;e.currentTarget.textContent=mute?'소리 끔':'소리 켬';e.currentTarget.setAttribute('aria-pressed',String(!mute));au()});
 
 function press(k){au();if(!scene)return;if(k==='a')scene.A&&scene.A();else if(k==='b')scene.B&&scene.B();else scene.down&&scene.down()}
