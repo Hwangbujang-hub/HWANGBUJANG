@@ -562,7 +562,7 @@ $('next').addEventListener('click',()=>{au();next()});
 $('back').addEventListener('click',()=>{panel('sel');scene=title});
 
 /* ---------- leaderboard (Google Sheets Apps Script web app) ---------- */
-const SCORE_API='';
+const SCORE_API='https://script.google.com/macros/s/AKfycbzWsLo1JvE_1zp5dfH_SFQ5mKHlmbYFNl9F0OvrNMhIBfyjiqWkD_HxeoLjwodMtns1/exec';
 const BKEY='hb8-board';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function lbLocal(){try{const a=JSON.parse(localStorage.getItem(BKEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
