@@ -73,6 +73,7 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/10;background:#000;border-rad
 .rank tr.vac td{color:var(--mute)}.rank tr.vac td.rn{font-size:14px}
 .rmsg{margin:0 4px 10px;font:400 17px "Do Hyeon",sans-serif;color:var(--red)}
 .rmsg:empty{display:none}
+.nmw{margin:8px 4px 0}
 button:focus-visible{outline:3px solid #2f6fd6;outline-offset:3px}
 .sum{width:100%;border-collapse:collapse;font-size:15px}
 .sum td{padding:6px 4px;border-bottom:1px solid var(--line)}
@@ -103,6 +104,7 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-bottom-
    <p>국가를 고르세요</p>
    <div class="grid" id="grid"></div>
    <label class="nm"><span>선수 이름</span><input id="nm" maxlength="10" placeholder="비워 두면 자동 이름" autocomplete="off" enterkeyhint="done"></label>
+   <p class="rmsg nmw" id="nmWarn" role="alert"></p>
    <div class="row"><button class="ghost" id="reroll">모습 다시 만들기</button><button class="primary" id="go">1단계 시작</button></div>
   </div>
   <div id="pad" class="pad" hidden>
@@ -137,7 +139,7 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-bottom-
    <tr><td data-l="종목">사격</td><td data-l="조작">날아가는 접시가 왼쪽 조준틀에 들어오면 A, 오른쪽 조준틀이면 B. 조준틀마다 라운드당 한 발</td><td data-l="기록과 점수">접시 10개, 정중앙일수록 보너스</td></tr>
   </tbody>
  </table>
- <p>명예의 전당에는 정상적으로 플레이한 기록만 올라갑니다. 게임에서 나올 수 없는 점수, 너무 짧은 경기 시간, 자동 연타 프로그램으로 보이는 기록은 순위에 들어가지 않아요.</p>
+ <p>명예의 전당에는 정상적으로 플레이한 기록만 올라갑니다. 게임에서 나올 수 없는 점수, 너무 짧은 경기 시간, 자동 연타 프로그램으로 보이는 기록, 사이트 주소나 욕설·혐오 표현이 들어간 이름은 순위에 들어가지 않아요.</p>
  <p>한 판(6종목)이 끝나면 조금 더 어려운 다음 단계에 도전할 수 있어요. 1단계부터 5단계까지 단계마다 출발 반응, 바람, 과녁 크기, 접시 속도, 키퍼 실력이 올라갑니다. 5단계를 종합 금메달로 끝내면 레전드로 기록됩니다.</p>
  <p>키보드: <kbd>Z</kbd> 또는 <kbd>←</kbd> = A, <kbd>X</kbd> 또는 <kbd>→</kbd> = B, <kbd>스페이스</kbd> 또는 <kbd>↑</kbd> = 점프. 종목별 900점 이상 금, 750점 이상 은, 600점 이상 동. 종합은 5,100점 금, 4,300점 은, 3,500점 동.</p>
 </section>
@@ -556,10 +558,13 @@ function choose(i){G.ci=i;G.ch=makeChar(i,true);document.querySelectorAll('.cty'
 const grid=$('grid');grid.innerHTML=C.map((c,i)=>`<button class="cty" data-i="${i}" aria-pressed="false"><canvas width="48" height="32"></canvas><span>${c.n}</span></button>`).join('');
 grid.querySelectorAll('.cty').forEach(b=>{flag(b.querySelector('canvas').getContext('2d'),0,0,2,C[+b.dataset.i].f);b.addEventListener('click',()=>{au();choose(+b.dataset.i)})});
 const nm=$('nm');nm.value=G.custom;
-nm.addEventListener('input',()=>{G.custom=nm.value.trim().slice(0,10);G.ch.name=G.custom||G.ch.gen;try{localStorage.setItem('hb8-name',G.custom)}catch(e){}});
+nm.addEventListener('input',()=>{G.custom=nm.value.trim().slice(0,10);G.ch.name=G.custom||G.ch.gen;try{localStorage.setItem('hb8-name',G.custom)}catch(e){}if($('nmWarn').textContent)nameCheck()});
 nm.addEventListener('keydown',e=>{if(e.key==='Enter')nm.blur()});
 $('reroll').addEventListener('click',()=>{au();choose(G.ci)});
-$('go').addEventListener('click',()=>{au();G.hist={};startGame(1)});
+const BANNED=['시발', '씨발', '씨바', '시바', '씹', 'ㅅㅂ', 'ㅆㅂ', 'ㅄ', '병신', '븅신', 'ㅂㅅ', '좆', '존나', '졸라', 'ㅈㄴ', '개새', '개색', '개세', '새끼', '섹스', '야동', '보지', '자지', '니미', '느금', '엄창', '애미', '애비', '지랄', 'ㅈㄹ', '미친', '꺼져', '닥쳐', '빤스', '팬티', '똥', '히틀러', '나치', '일베', '운지', '노무', '메갈', '한남', '김치녀', '틀딱', '애자', 'fuck', 'shit', 'bitch', 'sex', 'porn', 'nigg', 'hitler', 'nazi'],LINK=/(https?:|www\.|\.(com|net|org|kr|ly|io|me|co|gg|xyz|to|be)\b|bit\.?ly|tinyurl|닷컴|[\/\\@])/i;
+function nameOk(n){n=String(n||'').trim();if(!n||LINK.test(n))return false;const f=n.toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g,'').replace(/[0-9]/g,'');return!BANNED.some(w=>f.includes(w))}
+function nameCheck(){const ok=nameOk(G.ch.name);$('nmWarn').textContent=ok?'':'이 이름은 명예의 전당에 올릴 수 없어요. 사이트 주소나 욕설·혐오 표현이 없는 이름으로 바꿔 주세요.';return ok}
+$('go').addEventListener('click',()=>{au();if(!nameCheck()){nm.focus();return}G.hist={};startGame(1)});
 $('retry').addEventListener('click',()=>{au();startGame(G.lv)});
 $('next').addEventListener('click',()=>{au();next()});
 $('back').addEventListener('click',()=>{panel('sel');scene=title});
@@ -587,7 +592,7 @@ function submitScore(rec){const{token,tap,...keep}=rec;saveLocal(keep);meKey=rec
  if(!SCORE_API){done(topOf(lbLocal()),'local');return}
  $('rankMsg').textContent='전체 순위에 기록을 보내는 중입니다';
  fetch(SCORE_API,{method:'POST',body:JSON.stringify(rec)}).then(r=>r.json()).then(d=>{if(!d)throw 0;if(d.ok){done(d.top||[],'all');return}if(!d.error)throw 0;
-  renderBoard(d.top||[],'all');G.rank=0;$('rankMsg').textContent='이번 기록은 순위에 올라가지 않았어요. '+({score:'게임에서 나올 수 없는 점수예요.',token:'경기 시작 확인이 안 됐어요. 인터넷 연결을 확인하고 다시 시작해 주세요.',fast:'경기 시간이 너무 짧아요.',taps:'버튼 연타가 사람 손 같지 않아요(자동 연타 의심).'}[d.error]||'기록 확인을 통과하지 못했어요.')}).catch(()=>done(topOf(lbLocal()),'local'))}
+  renderBoard(d.top||[],'all');G.rank=0;$('rankMsg').textContent='이번 기록은 순위에 올라가지 않았어요. '+({name:'이름에 쓸 수 없는 말이 들어 있어요.',score:'게임에서 나올 수 없는 점수예요.',token:'경기 시작 확인이 안 됐어요. 인터넷 연결을 확인하고 다시 시작해 주세요.',fast:'경기 시간이 너무 짧아요.',taps:'버튼 연타가 사람 손 같지 않아요(자동 연타 의심).'}[d.error]||'기록 확인을 통과하지 못했어요.')}).catch(()=>done(topOf(lbLocal()),'local'))}
 $('bref').addEventListener('click',loadBoard);
 loadBoard();
 $('snd').addEventListener('click',e=>{mute=!mute;e.currentTarget.textContent=mute?'소리 끔':'소리 켬';e.currentTarget.setAttribute('aria-pressed',String(!mute));au()});
