@@ -907,8 +907,8 @@ $('sSum').addEventListener('click',()=>{au();setSeason('summer')});$('sWin').add
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BOOKS=[
  {t:'황부장의 면접 과학',u:'https://bookk.co.kr/bookStore/6afa91984d3e3f7d3d893a71',img:'https://file.bookk.co.kr/books/20261117/6afa8d162f86b78bcf2e44e0/thumbnails/1794879462252.jpg',c:'#1d4e89'},
- {t:'황부장의 2028 대입 통합과학 준비하기',u:'',img:'',c:'#2e7d4f'},
- {t:'황부장의 초등부터 고등까지 과학 이어 달리기',u:'',img:'',c:'#c2571a'}];
+ {t:'황부장의 2028 대입 통합과학 준비하기',u:'https://bookk.co.kr/bookStore/6b04e2b3cc7d7d773e95ffc0',img:'https://file.bookk.co.kr/books/20261125/6b04defc9ac313960b47b245/thumbnails/1795569741136.jpg',c:'#2e7d4f'},
+ {t:'황부장의 초등부터 고등까지 과학 이어 달리기',u:'https://bookk.co.kr/bookStore/6afb17ec815950a5787dabd2',img:'https://file.bookk.co.kr/books/20261117/6afa9c7e180c15391cd8a94a/thumbnails/1794891321512.jpg',c:'#c2571a'}];
 $('blist').innerHTML=BOOKS.map((b,i)=>{const cov=`<span class="cov" style="--bc:${b.c}"><span class="fb"><small>황부장</small>${esc(b.t.replace(/^황부장의 /,''))}</span>${b.img?`<img src="${b.img}" alt="${esc(b.t)} 표지" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`;
  return b.u?`<a class="book" href="${b.u}" target="_blank" rel="noopener">${cov}<span class="bt">${esc(b.t)}</span><span class="buy">부크크에서 구입</span></a>`:`<div class="book soon">${cov}<span class="bt">${esc(b.t)}</span><span class="buy">판매 링크 준비 중</span></div>`}).join('');
 
