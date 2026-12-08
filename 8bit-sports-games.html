@@ -60,6 +60,9 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/10;background:#000;border-rad
 .fin .row button{font-size:17px}
 .board{margin:26px 4px 0}
 .stage{display:grid;gap:18px;align-items:start}
+.stat{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 4px 12px;font-size:14px;color:var(--mute)}
+.stat span{padding:3px 10px;border-radius:14px;background:var(--shell);border:1px solid var(--line);white-space:nowrap}
+.stat b{color:var(--ink);font-variant-numeric:tabular-nums}
 .books{margin:0 4px}
 .books h2{font:400 22px/1.1 "Do Hyeon",sans-serif;margin:0}
 .books>p{font-size:14px;color:var(--mute);margin:4px 0 10px}
@@ -117,6 +120,7 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-bottom-
 <body>
 <main class="wrap">
 <header><div><h1>8비트 종합 경기 대회</h1><p>하계·동계 대회를 고르고 국가를 정하면 선수가 만들어집니다. 6종목 총점으로 메달을 받아요.</p></div><button class="snd" id="snd" aria-pressed="true">소리 켬</button></header>
+<p class="stat" id="stat" hidden><span>오늘 접속자 <b id="sT">0</b>명</span><span>누적 접속자 <b id="sA">0</b>명</span><span>누적 플레이 <b id="sP">0</b>판</span></p>
 <div class="stage">
 <section class="console" aria-label="게임기">
  <div class="screen"><canvas id="cv" aria-label="게임 화면"></canvas></div>
@@ -836,7 +840,7 @@ function play(i){const d=EVL()[i],e=d.make();e.init();
  setPad({x:'시작',xs:`${G.lv}단계 ${d.n}`})}
 
 function newCamp(){G.camp=Date.now().toString(36)+Math.random().toString(36).slice(2,8);G.cum={};G.hist={}}
-function startGame(lv){G.lv=lv;G.res=[];G.taps=[];G.token=null;panel('pad');play(0);if(SCORE_API)fetch(SCORE_API+'?a=start').then(r=>r.json()).then(d=>{if(d&&d.token)G.token=d.token}).catch(()=>{})}
+function startGame(lv){G.lv=lv;G.res=[];G.taps=[];G.token=null;panel('pad');play(0);if(SCORE_API)fetch(SCORE_API+'?a=start').then(r=>r.json()).then(d=>{if(d&&d.token)G.token=d.token;showStats(d&&d.stats)}).catch(()=>{})}
 function begin(){if(!nameCheck()){panel('sel');scene=title;nm.focus();return}newCamp();startGame(1)}
 function logTap(){(G.taps||(G.taps=[])).push(performance.now())}
 function tapStats(){const ts=G.taps||[],iv=[];for(let i=1;i<ts.length;i++){const d=ts[i]-ts[i-1];if(d<500)iv.push(d)}const m=iv.reduce((a,b)=>a+b,0)/(iv.length||1),sd=Math.sqrt(iv.reduce((a,b)=>a+(b-m)**2,0)/(iv.length||1));let mx=0,j=0;for(let i=0;i<ts.length;i++){while(ts[i]-ts[j]>1000)j++;mx=Math.max(mx,i-j+1)}return{n:ts.length,max:mx,cv:m?Math.round(sd/m*1000)/1000:0}}
@@ -938,6 +942,9 @@ function submitScore(rec){const{token,tap,...keep}=rec;saveLocal(keep);bSeason=r
  fetch(SCORE_API,{method:'POST',body:JSON.stringify(rec)}).then(r=>r.json()).then(d=>{if(!d)throw 0;if(d.ok){done(d.top||[],'all');return}if(!d.error)throw 0;
   renderBoard(d.top||[],'all');G.rank=0;$('rankMsg').textContent='이번 기록은 순위에 올라가지 않았어요. '+({name:'이름에 쓸 수 없는 말이 들어 있어요.',score:'게임에서 나올 수 없는 점수예요.',token:'경기 시작 확인이 안 됐어요. 인터넷 연결을 확인하고 다시 시작해 주세요.',fast:'경기 시간이 너무 짧아요.',taps:'버튼 연타가 사람 손 같지 않아요(자동 연타 의심).'}[d.error]||'기록 확인을 통과하지 못했어요.')}).catch(()=>done(agg(lbLocal(rec.season)),'local'))}
 $('bref').addEventListener('click',loadBoard);
+function showStats(st){if(!st||st.total==null)return;$('stat').hidden=false;$('sT').textContent=Number(st.today||0).toLocaleString();$('sA').textContent=Number(st.total||0).toLocaleString();$('sP').textContent=Number(st.plays||0).toLocaleString()}
+if(SCORE_API){let n=0,d=0;try{if(!localStorage.getItem('hb8-vid')){localStorage.setItem('hb8-vid','1');n=1}const t=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);if(localStorage.getItem('hb8-vday')!==t){localStorage.setItem('hb8-vday',t);d=1}}catch(e){}
+ fetch(SCORE_API+'?a=visit&n='+n+'&d='+d).then(r=>r.json()).then(x=>showStats(x&&x.stats)).catch(()=>{})}
 $('tS').addEventListener('click',()=>{bSeason='summer';loadBoard()});$('tW').addEventListener('click',()=>{bSeason='winter';loadBoard()});
 loadBoard();
 $('snd').addEventListener('click',e=>{mute=!mute;e.currentTarget.textContent=mute?'소리 끔':'소리 켬';e.currentTarget.setAttribute('aria-pressed',String(!mute));au()});
