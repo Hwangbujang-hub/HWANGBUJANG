@@ -539,6 +539,13 @@ footer{background:var(--bg);border-top:1px solid var(--line);color:var(--ink3)}
   .fact:first-child{padding-left:36px}
   .tabs{justify-content:center}
 }
+
+/* 간결한 첫 화면 */
+.mast-in{padding-top:88px;padding-bottom:72px}
+.mast h1,.tagline{animation:rise .8s cubic-bezier(.16,1,.3,1) both}
+.tagline{margin-top:10px}
+.note p.src{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+@media (max-width:720px){.mast-in{padding-top:44px;padding-bottom:40px}}
 @media print{.topbar,.localnav,.facts,.tagline{display:none!important}.mast-in{padding:0}.mast h1{font-size:18px}.cover,.tbl-wrap,.note,.box{box-shadow:none}}
 </style>
 </head>
@@ -558,13 +565,6 @@ footer{background:var(--bg);border-top:1px solid var(--line);color:var(--ink3)}
   <div class="mast-in">
     <h1>황부장 2027학년도 수시 예비번호 조회</h1>
     <p class="tagline">작년에 몇 번까지 돌았나?</p>
-    <p class="lede">2027학년도 수시 합격자 발표를 기다리는 동안, 작년(2026학년도)에 학과(모집단위)별로 예비번호가 몇 번까지 돌았는지(충원 결과) 확인합니다. 대학과 전형을 고르거나 학과명으로 찾아보세요.</p>
-    <div class="facts">
-      <div class="fact"><b class="num" id="sUniv">0</b><span>충원 자료가 있는 대학</span></div>
-      <div class="fact"><b class="num" id="sRows">0</b><span>모집단위·전형</span></div>
-      <div class="fact"><b class="num" id="sDir">0</b><span>입학처 바로가기</span></div>
-    </div>
-    <p class="dateline">자료 기준일 2026년 12월 9일. 2026학년도 충원 결과는 각 대학 입학처 수시 입시결과와 대학어디가(학점나비 재수록), 2027학년도 경쟁률은 받은 경쟁률 엑셀과 진학어플라이·유웨이·대학 입학처의 마감 경쟁률입니다.</p>
   </div>
   <nav class="localnav">
     <div class="tabs" role="tablist">
@@ -644,8 +644,8 @@ footer{background:var(--bg);border-top:1px solid var(--line);color:var(--ink3)}
           <li>2027학년도 모집인원, 수능최저, 전형 방법이 바뀐 학과는 작년 결과를 그대로 적용하기 어렵습니다.</li>
           <li>모집인원이 적은 학과는 해마다 충원 폭이 크게 흔들립니다.</li>
         </ul></div>
-      <div class="note"><h3>수록 범위</h3>
-        <p>대학이 공개한 2026학년도 수시 입시결과 PDF에서 표를 직접 읽어 수록했습니다. 입결을 이미지로만 공개한 대학과 충원 정보를 싣지 않은 대학은 '대학 목록' 탭에 따로 표시했습니다. 빠진 대학은 '자료 추가' 탭에서 직접 넣을 수 있습니다. 정시·실기·특기자 결과는 제외했습니다. 2027학년도 수시 합격자 발표는 12월 18일까지이고 충원 합격은 12월 말까지 이어지므로, 올해 충원 결과는 대학이 공개한 뒤에 반영할 수 있습니다. 대학이 직접 공개한 입결 PDF가 없거나 충원 정보가 부족한 대학은 대학어디가에 공개된 2026학년도 충원 인원(학점나비 재수록 자료)을 기준으로 했고, 이 경우 지원인원은 모집인원 × 경쟁률로 계산한 값입니다.</p></div>
+      <div class="note"><h3>수록 범위</h3><div>
+        <p>대학이 공개한 2026학년도 수시 입시결과 PDF에서 표를 직접 읽어 수록했습니다. 입결을 이미지로만 공개한 대학과 충원 정보를 싣지 않은 대학은 '대학 목록' 탭에 따로 표시했습니다. 빠진 대학은 '자료 추가' 탭에서 직접 넣을 수 있습니다. 정시·실기·특기자 결과는 제외했습니다. 2027학년도 수시 합격자 발표는 12월 18일까지이고 충원 합격은 12월 말까지 이어지므로, 올해 충원 결과는 대학이 공개한 뒤에 반영할 수 있습니다. 대학이 직접 공개한 입결 PDF가 없거나 충원 정보가 부족한 대학은 대학어디가에 공개된 2026학년도 충원 인원(학점나비 재수록 자료)을 기준으로 했고, 이 경우 지원인원은 모집인원 × 경쟁률로 계산한 값입니다.</p><p class="src">자료 기준일 2026년 12월 9일. 2026학년도 충원 결과는 각 대학 입학처 수시 입시결과와 대학어디가(학점나비 재수록), 2027학년도 경쟁률은 받은 경쟁률 엑셀과 진학어플라이·유웨이·대학 입학처의 마감 경쟁률입니다.</p></div></div>
     </div>
   </section>
 
@@ -734,9 +734,10 @@ function rebuild(){
   loadUser().forEach(r => ROWS.push(norm([r.u,r.c,r.j,r.unit,r.mo,r.ji,r.v], r.k, "user")));
   ROWS.forEach((r,i) => r.i = i);
   const univs = [...new Set(ROWS.map(r => r.u))];
-  document.getElementById("sUniv").textContent = univs.length;
-  document.getElementById("sRows").textContent = fmt(ROWS.length);
-  document.getElementById("sDir").textContent = D.dirs.filter(d => d.u).length;
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setTxt("sUniv", univs.length);
+  setTxt("sRows", fmt(ROWS.length));
+  setTxt("sDir", D.dirs.filter(d => d.u).length);
   const sel = document.getElementById("uSel"), cur = sel.value;
   if (typeof renderCover === 'function' && document.getElementById('cvChips')) setTimeout(renderCover);
   const byR = {}; univs.forEach(u => (byR[regionOf[u] || "직접 추가"] = byR[regionOf[u] || "직접 추가"] || []).push(u));
@@ -1104,20 +1105,6 @@ rebuild(); render(); setBarH();
     document.getElementById("vUsers").textContent=f(u);
     document.getElementById("vHits").textContent=f(v);
     document.getElementById("visit").classList.remove("wait");
-  });
-})();
-</script>
-<script>
-/* 첫 화면 숫자가 차오르는 효과 (동작 줄이기 설정이면 생략) */
-(function(){
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  ["sUniv","sRows","sDir"].forEach(function(id,k){
-    var el=document.getElementById(id); if(!el)return;
-    var end=Number(String(el.textContent).replace(/[^0-9]/g,""))||0; if(!end)return;
-    var t0=null,dur=1100+k*150;
-    function step(t){ if(t0===null)t0=t; var x=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-x,4);
-      el.textContent=Math.round(end*e).toLocaleString("ko-KR"); if(x<1)requestAnimationFrame(step); }
-    el.textContent="0"; setTimeout(function(){requestAnimationFrame(step)},240+k*60);
   });
 })();
 </script>
