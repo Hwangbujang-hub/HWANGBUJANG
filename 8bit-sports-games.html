@@ -135,7 +135,7 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-bottom-
 <body>
 <main class="wrap">
 <header><div><h1>8비트 종합 경기 대회</h1><p>하계·동계 대회를 고르고 국가를 정하면 선수가 만들어집니다. 하계 8종목, 동계 7종목 총점으로 메달을 받아요.</p></div><button class="snd" id="snd" aria-pressed="true">소리 켬</button></header>
-<p class="stat" id="stat" hidden><span>오늘 접속자 <b id="sT">0</b>명</span><span>누적 접속자 <b id="sA">0</b>명</span><span>누적 플레이 <b id="sP">0</b>판</span></p>
+<p class="stat" id="stat" hidden><span>오늘 접속자 <b id="sT">0</b>명</span><span>누적 접속자 <b id="sA">0</b>명</span><span>누적 접속 <b id="sH">0</b>회</span><span>누적 플레이 <b id="sP">0</b>판</span></p>
 <div class="stage">
 <section class="console" aria-label="게임기">
  <div class="screen"><canvas id="cv" aria-label="게임 화면"></canvas></div>
@@ -1322,7 +1322,7 @@ function submitScore(rec){const{token,tap,...keep}=rec;saveLocal(keep);bSeason=r
  fetch(SCORE_API,{method:'POST',body:JSON.stringify(rec)}).then(r=>r.json()).then(d=>{if(!d)throw 0;if(d.top)keepTop(rec.season,d.top);if(d.ok){done(d.top||[],'all');return}if(!d.error)throw 0;
   renderBoard(d.top||[],'all');G.rank=0;$('rankMsg').textContent='이번 기록은 순위에 올라가지 않았어요. '+({name:'이름에 쓸 수 없는 말이 들어 있어요.',score:'게임에서 나올 수 없는 점수예요.',token:'경기 시작 확인이 안 됐어요. 인터넷 연결을 확인하고 다시 시작해 주세요.',fast:'경기 시간이 너무 짧아요.',taps:'버튼 연타가 사람 손 같지 않아요(자동 연타 의심).'}[d.error]||'기록 확인을 통과하지 못했어요.')}).catch(()=>done(agg(lbLocal(rec.season)),'local'))}
 $('bref').addEventListener('click',loadBoard);
-function showStats(st,keep=1){if(!st||st.total==null)return;if(keep)try{localStorage.setItem('hb8-stats',JSON.stringify(st))}catch(e){}$('stat').hidden=false;$('sT').textContent=Number(st.today||0).toLocaleString();$('sA').textContent=Number(st.total||0).toLocaleString();$('sP').textContent=Number(st.plays||0).toLocaleString()}
+function showStats(st,keep=1){if(!st||st.total==null)return;if(keep)try{localStorage.setItem('hb8-stats',JSON.stringify(st))}catch(e){}$('stat').hidden=false;$('sT').textContent=Number(st.today||0).toLocaleString();$('sA').textContent=Number(st.total||0).toLocaleString();$('sH').textContent=Number(st.hits!=null?st.hits:st.total||0).toLocaleString();$('sP').textContent=Number(st.plays||0).toLocaleString()}
 if(SCORE_API){let n=0,d=0;try{if(!localStorage.getItem('hb8-vid')){localStorage.setItem('hb8-vid','1');n=1}const t=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);if(localStorage.getItem('hb8-vday')!==t){localStorage.setItem('hb8-vday',t);d=1}}catch(e){}
  try{showStats(JSON.parse(localStorage.getItem('hb8-stats')||'null'),0)}catch(e){}
  const getJ=u=>fetch(u).then(r=>r.json()).then(x=>{if(!x||!x.stats)throw 0;return x.stats});
