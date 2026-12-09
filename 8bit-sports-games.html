@@ -64,26 +64,26 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/10;background:#000;border-rad
 .stat{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 4px 12px;font-size:14px;color:var(--mute)}
 .stat span{padding:3px 10px;border-radius:14px;background:var(--shell);border:1px solid var(--line);white-space:nowrap}
 .stat b{color:var(--ink);font-variant-numeric:tabular-nums}
-.books{margin:0 4px}
-.books h2{font:400 22px/1.1 "Do Hyeon",sans-serif;margin:0}
-.books>p{font-size:14px;color:var(--mute);margin:4px 0 10px}
-.blist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.book{display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none;border-radius:10px;padding:6px;border:1px solid var(--line);background:var(--shell)}
+.books{margin:30px 4px 0;padding-top:14px;border-top:1px solid var(--line);text-align:center}
+.books h2{font:400 16px/1.1 "Do Hyeon",sans-serif;margin:0}
+.books>p{font-size:12px;color:var(--mute);margin:3px 0 8px}
+.blist{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.book{display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;max-width:210px;text-align:left;color:var(--ink);text-decoration:none;border-radius:8px;padding:4px 8px 4px 4px;border:1px solid var(--line);background:var(--shell)}
+.book .cov{width:42px;grid-row:1/3}
 a.book:hover .cov,a.book:focus-visible .cov{transform:translateY(-3px);box-shadow:0 10px 18px rgba(0,0,0,.25)}
 a.book:focus-visible{outline:3px solid #2f6fd6;outline-offset:2px}
 .cov{position:relative;display:block;aspect-ratio:3/4;border-radius:4px 8px 8px 4px;overflow:hidden;background:var(--bc);box-shadow:0 4px 10px rgba(0,0,0,.2);transition:transform .15s,box-shadow .15s}
 .cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
-.fb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 8px;color:#fff;font:400 15px/1.15 "Do Hyeon",sans-serif;text-wrap:balance;border-left:6px solid rgba(0,0,0,.18)}
-.fb small{font-size:12px;opacity:.85}
-.bt{font:400 14px/1.2 "Do Hyeon",sans-serif;text-wrap:balance}
-.buy{font-size:13px;font-weight:700;color:var(--red)}
+.fb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 3px;color:#fff;font:400 8px/1.1 "Do Hyeon",sans-serif;text-wrap:balance;border-left:3px solid rgba(0,0,0,.18)}
+.fb small{font-size:7px;opacity:.85}
+.bt{font:400 12px/1.2 "Do Hyeon",sans-serif;text-wrap:balance}
+.buy{font-size:11px;font-weight:700;color:var(--red)}
 .soon .buy{color:var(--mute);font-weight:400}
 .seg,.btabs{display:flex;gap:6px;margin:0 4px 10px}
 .btabs{margin:8px 0 4px}
 .seg button,.btabs button{flex:1;height:44px;border-radius:22px;border:2px solid var(--line);background:transparent;color:var(--ink);font:400 17px "Do Hyeon",sans-serif;cursor:pointer}
 .seg button[aria-pressed=true],.btabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .help h3{font:400 18px "Do Hyeon",sans-serif;margin:16px 0 4px}
-@media(min-width:980px){.wrap{max-width:1120px}.stage{grid-template-columns:minmax(0,1fr) 230px}.blist{grid-template-columns:1fr}.book{flex-direction:row;align-items:center;gap:10px}.book .cov{width:84px;flex:none}.book{display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto auto;column-gap:10px}.book .cov{grid-row:1/3}}
 .bhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .board h2{font:400 24px/1.1 "Do Hyeon",sans-serif;margin:0}
 .bsrc{font-size:14px;color:var(--mute);margin:4px 0 8px}
@@ -163,11 +163,6 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-bottom-
   </div>
  </div>
 </section>
-<aside class="books" aria-labelledby="bkh">
- <h2 id="bkh">황부장의 책</h2>
- <p>표지를 누르면 부크크에서 책을 살 수 있어요.</p>
- <div class="blist" id="blist"></div>
-</aside>
 </div>
 <section class="board" aria-labelledby="bh">
  <div class="bhead"><h2 id="bh">명예의 전당 TOP 20</h2><button class="snd" id="bref">새로 고침</button></div>
@@ -209,6 +204,11 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-bottom-
  <p>한 판(하계 8종목, 동계 7종목)이 끝나면 조금 더 어려운 다음 단계에 도전할 수 있어요. 1단계부터 5단계까지 단계마다 출발 반응, 바람, 과녁 크기, 접시·표적 속도, 키퍼·골리 실력, 코스 굽이가 어려워집니다. 5단계를 종합 금메달로 끝내면 레전드로 기록됩니다.</p>
  <p>키보드: <kbd>Z</kbd> 또는 <kbd>←</kbd> = A, <kbd>X</kbd> 또는 <kbd>→</kbd> = B, <kbd>스페이스</kbd> 또는 <kbd>↑</kbd> = 점프. 종목별 900점 이상 금, 750점 이상 은, 600점 이상 동. 종합은 하계 6,800점 금 · 5,700점 은 · 4,700점 동, 동계 5,950점 금 · 5,000점 은 · 4,100점 동.</p>
 </section>
+<aside class="books" aria-labelledby="bkh">
+ <h2 id="bkh">황부장의 책</h2>
+ <p>표지를 누르면 부크크에서 책을 살 수 있어요.</p>
+ <div class="blist" id="blist"></div>
+</aside>
 </main>
 <script>
 {
