@@ -546,7 +546,28 @@ footer{background:var(--bg);border-top:1px solid var(--line);color:var(--ink3)}
 .tagline{margin-top:10px}
 .note p.src{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
 @media (max-width:720px){.mast-in{padding-top:44px;padding-bottom:40px}}
-@media print{.topbar,.localnav,.facts,.tagline{display:none!important}.mast-in{padding:0}.mast h1{font-size:18px}.cover,.tbl-wrap,.note,.box{box-shadow:none}}
+
+/* 첫 화면 모션 */
+.mast{position:relative}
+.mast-in{position:relative;overflow:hidden;isolation:isolate}
+.hero-copy{position:relative;z-index:1;will-change:transform,opacity}
+.ticker{position:absolute;inset:0;z-index:0;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none;
+  --m1:linear-gradient(to bottom,transparent,black 22%,black 78%,transparent);
+  --m2:linear-gradient(to right,black,rgba(0,0,0,.28) 24%,rgba(0,0,0,.28) 76%,black);
+  -webkit-mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-image:var(--m1),var(--m2);mask-composite:intersect}
+.ticker .col{display:flex;flex-direction:column;gap:22px;animation:drift var(--dur,60s) linear infinite;animation-delay:var(--off,0s)}
+.ticker.paused .col{animation-play-state:paused}
+.ticker span{font-size:15px;font-weight:600;letter-spacing:-.01em;color:color-mix(in srgb,var(--ink) 8%,transparent);font-variant-numeric:tabular-nums;transition:color .6s,transform .6s;white-space:nowrap}
+.ticker span.on{color:var(--fill);font-weight:700;transform:scale(1.5)}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.split .w{display:inline-block;white-space:nowrap}
+.split .c{display:inline-block;animation:charup .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 32ms)}
+@keyframes charup{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
+h1.split{animation:none}
+.hero-copy .tagline{animation-delay:var(--tag-delay,.08s)}
+@media (max-width:720px){.ticker .col:nth-child(n+7){display:none}.ticker span{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.ticker{display:none}.split .c{animation:none}}
+@media print{.topbar,.localnav,.facts,.tagline,.ticker{display:none!important}.mast-in{padding:0}.mast h1{font-size:18px}.cover,.tbl-wrap,.note,.box{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -562,9 +583,11 @@ footer{background:var(--bg);border-top:1px solid var(--line);color:var(--ink3)}
       </div>
     </div>
   </div>
-  <div class="mast-in">
-    <h1>황부장 2027학년도 수시 예비번호 조회</h1>
-    <p class="tagline">작년에 몇 번까지 돌았나?</p>
+  <div class="mast-in" id="hero">
+    <div class="hero-copy" id="heroCopy">
+      <h1 id="heroTitle">황부장 2027학년도 수시 예비번호 조회</h1>
+      <p class="tagline">작년에 몇 번까지 돌았나?</p>
+    </div>
   </div>
   <nav class="localnav">
     <div class="tabs" role="tablist">
@@ -1106,6 +1129,58 @@ rebuild(); render(); setBarH();
     document.getElementById("vHits").textContent=f(v);
     document.getElementById("visit").classList.remove("wait");
   });
+})();
+</script>
+<script>
+/* 첫 화면 모션: 제목 글자 차오르기, 예비번호 흐름, 스크롤 반응 */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var hero=document.getElementById("hero"), copy=document.getElementById("heroCopy"), h1=document.getElementById("heroTitle");
+  if(!hero||!copy||!h1)return;
+  /* 1) 제목을 글자 단위로 나눠 차례로 떠오르게 */
+  var text=h1.textContent, i=0;
+  h1.setAttribute("aria-label",text);
+  h1.innerHTML=text.split(" ").map(function(w){
+    return '<span class="w" aria-hidden="true">'+Array.from(w).map(function(ch){return '<span class="c" style="--i:'+(i++)+'">'+ch+'</span>'}).join("")+'</span>';
+  }).join(" ");
+  h1.classList.add("split");
+  copy.style.setProperty("--tag-delay",(i*32+260)+"ms");
+  /* 2) 뒤에서 천천히 올라가는 예비번호 */
+  var tk=document.createElement("div"); tk.className="ticker"; tk.setAttribute("aria-hidden","true");
+  var cols=12, html="";
+  for(var c=0;c<cols;c++){
+    var nums=[]; for(var k=0;k<14;k++)nums.push(1+Math.floor(Math.random()*(k%3===0?240:60)));
+    var list=nums.concat(nums).map(function(n){return "<span>"+n+"번</span>"}).join("");
+    html+='<div class="col" style="--dur:'+(46+Math.random()*34).toFixed(1)+'s;--off:-'+(Math.random()*40).toFixed(1)+'s">'+list+"</div>";
+  }
+  tk.innerHTML=html; hero.insertBefore(tk,hero.firstChild);
+  /* 한 번호에 파란 불이 들어왔다 꺼짐 */
+  var spans=tk.querySelectorAll("span"), lit=null;
+  function glow(){
+    if(document.hidden||tk.classList.contains("paused"))return;
+    var hr=hero.getBoundingClientRect(), pick=null;
+    for(var t=0;t<60&&!pick;t++){
+      var sp=spans[Math.floor(Math.random()*spans.length)], r=sp.getBoundingClientRect();
+      var cx=r.left+r.width/2-hr.left;
+      if(r.width&&r.top>hr.top+hr.height*.25&&r.bottom<hr.bottom-hr.height*.25&&(cx<hr.width*.2||cx>hr.width*.8))pick=sp;
+    }
+    if(lit)lit.classList.remove("on");
+    if(pick){pick.classList.add("on");lit=pick;setTimeout(function(){pick.classList.remove("on")},2200)}
+  }
+  setTimeout(function(){glow();setInterval(glow,3200)},1600);
+  /* 화면 밖이면 멈춤 */
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){tk.classList.toggle("paused",!es[0].isIntersecting)}).observe(hero);
+  }
+  /* 3) 스크롤하면 제목이 살짝 작아지며 물러남 */
+  var ticking=false;
+  function onScroll(){
+    ticking=false;
+    var h=hero.offsetHeight||1, y=Math.min(Math.max(window.scrollY,0),h), p=y/h;
+    copy.style.transform="translateY("+(p*h*0.18).toFixed(1)+"px) scale("+(1-p*0.06).toFixed(4)+")";
+    copy.style.opacity=(1-p*0.85).toFixed(3);
+  }
+  addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 })();
 </script>
 </body>
