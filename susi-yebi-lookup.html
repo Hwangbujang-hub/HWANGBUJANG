@@ -582,6 +582,28 @@ footer{background:var(--k);color:var(--y);border-top:3px solid var(--k);font-siz
   thead th{background:#eee!important;color:#000!important}
   body{background:#fff}
 }
+
+/* 한 줄 제목 배치 */
+.hero-in{display:block;padding:24px 28px 30px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.hero-top .mark{margin:0}
+.hero h1{white-space:nowrap;font-size:clamp(34px,5.3vw,76px);line-height:1.1}
+.hero h1 .lite{font-size:.36em;margin-left:.4em;vertical-align:.35em}
+.hero-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-top:6px}
+.hero-txt{min-width:0;flex:1 1 auto}
+.nav-in.tabs{margin:0 auto;padding:10px 28px}
+@media (max-width:900px){.nav-in.tabs{padding:10px 18px}}
+.hero-bot .stats{flex:none}
+@media (max-width:900px){
+  .hero-in{padding:20px 18px 24px}
+  .hero-bot{flex-direction:column;align-items:flex-start;gap:18px}
+  .hero-bot .stats{justify-content:flex-start}
+}
+@media (max-width:720px){
+  .hero h1{white-space:normal;font-size:44px}
+  .hero h1 .lite{font-size:15px;margin:10px 0 0;vertical-align:middle}
+  .hero-top{flex-direction:column;align-items:flex-start;gap:10px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -589,17 +611,19 @@ footer{background:var(--k);color:var(--y);border-top:3px solid var(--k);font-siz
 
 <header class="mast hero">
   <div class="hero-in">
-    <div class="hero-l">
+    <div class="hero-top">
       <div class="mark"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M2 2l8 9-8 9M11 2l8 9-8 9M20 2l8 9-8 9" fill="none" stroke="#0e0e0e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="eyebrow">HwangBuJang · 2027 Susi Waitlist</span></div>
-      <h1>황부장 <em>2027</em> 수시<br>예비번호 조회<span class="lite">작년에 몇 번까지 돌았나?</span></h1>
-      <p class="lede">2027학년도 수시 합격자 발표를 기다리는 동안, 작년(2026학년도)에 학과별로 예비번호가 몇 번까지 돌았는지 확인합니다. 대학과 전형을 고르거나 학과명으로 찾아보세요.</p>
-      <p class="dateline">자료 기준일 2026년 12월 9일. 2026학년도 충원 결과는 각 대학 입학처 수시 입시결과와 대학어디가(학점나비 재수록), 2027학년도 경쟁률은 받은 경쟁률 엑셀과 진학어플라이·유웨이·대학 입학처의 마감 경쟁률입니다.</p>
-    </div>
-    <div class="hero-r">
       <div class="visit wait" id="visit" aria-live="polite">
         <span>오늘 접속자<b id="vToday">-</b>명</span>
         <span>누적 접속자<b id="vUsers">-</b>명</span>
         <span>누적 접속<b id="vHits">-</b>회</span>
+      </div>
+    </div>
+    <h1>황부장 <em>2027</em> 수시 예비번호 조회<span class="lite">작년에 몇 번까지 돌았나?</span></h1>
+    <div class="hero-bot">
+      <div class="hero-txt">
+        <p class="lede">2027학년도 수시 합격자 발표를 기다리는 동안, 작년(2026학년도)에 학과별로 예비번호가 몇 번까지 돌았는지 확인합니다. 대학과 전형을 고르거나 학과명으로 찾아보세요.</p>
+        <p class="dateline">자료 기준일 2026년 12월 9일. 2026학년도 충원 결과는 각 대학 입학처 수시 입시결과와 대학어디가(학점나비 재수록), 2027학년도 경쟁률은 받은 경쟁률 엑셀과 진학어플라이·유웨이·대학 입학처의 마감 경쟁률입니다.</p>
       </div>
       <div class="stats">
         <div class="stat"><b class="num" id="sUniv">0</b><span>충원 자료 대학</span></div>
