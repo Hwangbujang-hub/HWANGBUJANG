@@ -604,6 +604,17 @@ footer{background:var(--k);color:var(--y);border-top:3px solid var(--k);font-siz
   .hero h1 .lite{font-size:15px;margin:10px 0 0;vertical-align:middle}
   .hero-top{flex-direction:column;align-items:flex-start;gap:10px}
 }
+
+/* 안내 카드: 위 세 칸 + 아래 긴 수록 범위 */
+.notes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.notes .note:last-child{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start;padding:14px 22px}
+.notes .note:last-child h3{margin:2px 0 0;white-space:nowrap}
+.notes .note:last-child p{line-height:1.6}
+@media (max-width:900px){
+  .notes{grid-template-columns:1fr}
+  .notes .note:last-child{display:block;padding:18px}
+  .notes .note:last-child h3{margin-bottom:10px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
