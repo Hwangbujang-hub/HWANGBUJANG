@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>저동고 수시 지원 현황</title>
+<title>저동고 수시 지원·정시 성적 현황</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -260,7 +260,48 @@ table.full tr:hover td{background:#fff8e1}
 .thanks .ty{font-family:var(--title);font-size:clamp(40px,5vw,70px);color:var(--chalk);line-height:1}
 .thanks .made{font-family:var(--hand);font-size:38px;color:var(--chalk-y)}
 
+/* ===== 2부 정시 ===== */
+.jnote{font-size:14px;opacity:.85;margin-top:14px;line-height:1.5}
+.j1grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.j1grid .panel h3{margin:0 0 12px}
+.gt{display:flex;gap:4px;align-items:flex-end;border-bottom:3px solid var(--ink);flex-wrap:wrap}
+.gt button{border:2px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;padding:10px 20px;background:#f1ece0;color:var(--sub);font-weight:900;font-size:16px;cursor:pointer;transform:translateY(3px);transition:background-color .2s,color .2s,padding .2s}
+.gt button.on{background:#fff;color:var(--ink);padding-top:14px;box-shadow:inset 0 5px 0 var(--c)}
+.gt button:focus-visible,.seg-btns button:focus-visible,.tabs button:focus-visible{outline:3px solid #f9b923;outline-offset:2px}
+.j2body{background:#fff;border:3px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;padding:22px 24px}
+.j2grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;align-items:end;height:250px;border-bottom:2px solid var(--ink);padding:0 4px}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.col .cv{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.col b{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--c);transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 50ms)}
+.in .col b{transform:scaleY(1)}
+.cgl{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;padding:6px 4px 0;font-size:13px;color:var(--sub);text-align:center}
+.heatwrap{overflow-x:auto}
+table.heat{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+table.heat th{font-size:13px;color:var(--sub);font-weight:700;padding:6px 4px;text-align:center}
+table.heat th:first-child{text-align:left}
+table.heat td{padding:7px 4px;text-align:center;border:2px solid #fff;border-radius:4px}
+table.heat td:first-child{text-align:left;font-weight:900;white-space:nowrap;padding-right:10px}
+table.heat td.hot{color:#fff;font-weight:700}
+.heatcap{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.5}
+.j3grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.j3grid h3,.j3wide h3{margin:0 0 10px;font-family:var(--hand);font-weight:400;font-size:30px;color:var(--chalk-y)}
+.j3grid .bar{font-size:14.5px}
+.j3grid .sm{font-family:var(--hand);font-size:23px;color:#cfe0d6;margin-top:10px;line-height:1.2}
+.j3wide{margin-top:26px}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 34px}
+.twocol .bar{font-size:14.5px;grid-template-columns:96px 1fr 150px}
+.j5grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:start}
+.j5grid .bar{font-size:16px}
+.j5side{font-family:var(--hand);font-size:clamp(24px,2vw,30px);line-height:1.3;color:var(--chalk)}
+.j5side b{font-weight:400;color:var(--chalk-y)}
+.j5side p{margin:0 0 16px}
+.icard .bars.wide .bar{grid-template-columns:var(--lw) 1fr 112px}
+.seg-btns.dark button{border-color:var(--chalk);background:transparent}
+.seg-btns.dark button.on{background:var(--chalk);color:var(--board)}
+
 @media (max-width:1100px){
+  .j2grid,.j3grid,.j5grid{grid-template-columns:minmax(0,1fr)}
   .s2grid,.s3grid{grid-template-columns:1fr}
   .kgrid{grid-template-columns:1fr 1fr}
   .g3{grid-template-columns:1fr}
@@ -284,6 +325,17 @@ table.full tr:hover td{background:#fff8e1}
   .topbar .brand span{display:none}
   .k .num{font-size:40px}
   .intro-copy{top:6vh}
+  .cols,.cgl{gap:4px}
+  .col .cv{font-size:11.5px}
+  .twocol{grid-template-columns:minmax(0,1fr)}
+  .twocol .bar{grid-template-columns:84px 1fr 128px;font-size:13.5px}
+  .gt button{padding:8px 12px;font-size:14px}
+  .j2body{padding:16px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .pop{opacity:1;transform:none}
+  .col b{transform:none}
 }
 </style>
 </head>
@@ -362,7 +414,7 @@ table.full tr:hover td{background:#fff8e1}
   </div>
 
   <form class="login" id="login" autocomplete="off">
-    <div class="t">2027학년도 대입 수시 지원 현황</div>
+    <div class="t">2027학년도 대입 수시 지원·정시 성적 현황</div>
     <div class="s">학부모 연수 자료 · 저동고등학교 3학년부</div>
     <div class="row">
       <input id="pw" type="password" inputmode="numeric" maxlength="8" placeholder="비밀번호를 입력하세요" aria-label="비밀번호">
@@ -377,7 +429,7 @@ table.full tr:hover td{background:#fff8e1}
 <!-- ================= APP ================= -->
 <div id="app">
   <div class="topbar">
-    <div class="brand"><b>저동고</b><span>2027학년도 대입 수시 지원 현황 · 학부모 연수</span></div>
+    <div class="brand"><b>저동고</b><span>2027학년도 대입 수시 지원·정시 성적 현황, 학부모 연수</span></div>
     <button class="tb-btn" id="fsBtn" type="button">발표 모드 (전체화면)</button>
   </div>
   <nav class="dots" id="dots"></nav>
@@ -460,10 +512,89 @@ table.full tr:hover td{background:#fff8e1}
     </div>
   </section>
 
-  <!-- S6 -->
-  <section class="slide notebook" id="s6" data-name="전체 대학 명단">
+  <!-- J1 -->
+  <section class="slide wall" id="j1" data-name="수능 성적 한눈에">
     <div class="inner">
-      <div class="period pop"><span class="pno">6교시</span><h2>지원 대학 전체 명단</h2><span class="hand">대학명이나 지역으로 찾아보세요</span></div>
+      <div class="board">
+        <div class="period pop"><span class="pno">6교시</span><h2>영어가 가장 든든하고, 국어·수학이 숙제입니다</h2><span class="hand">2부 정시, 2027 수능 성적표로 본 우리 학교</span></div>
+        <div class="kgrid" id="jk"></div>
+        <div class="panel pop" style="--d:.9;margin-top:28px">
+          <h3>영역별 3등급 이내 비율</h3>
+          <div class="bars" id="jTop3" style="--lw:150px"></div>
+        </div>
+        <div class="jnote">2027학년도 대학수학능력시험 성적일람표(1~11반 225명) 기준. 모든 영역 결시 6명을 빼고 응시자 219명으로 집계. 탐구는 과목 단위 집계.</div>
+        <div class="tray"><i style="left:12%;width:60px;background:#fff"></i><i style="left:16%;width:44px;background:#9fd3f0"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- J2 -->
+  <section class="slide notebook" id="j2" data-name="영역별 등급 분포">
+    <div class="inner">
+      <div class="period pop"><span class="pno">7교시</span><h2>국어·수학은 5~6등급, 영어는 2~3등급에 가장 많습니다</h2><span class="hand">영역 탭을 눌러 보세요</span></div>
+      <div class="pop" style="--d:.15">
+        <div class="gt" id="jTabs" role="tablist"></div>
+        <div class="j2body" id="jBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- J3 -->
+  <section class="slide wall" id="j3" data-name="선택과목과 탐구">
+    <div class="inner">
+      <div class="board">
+        <div class="period pop"><span class="pno">8교시</span><h2>탐구는 사회탐구 2과목이 10명 중 8명입니다</h2><span class="hand">국어·수학 선택과목과 탐구 조합</span></div>
+        <div class="j3grid" id="jSel"></div>
+        <div class="j3wide pop" style="--d:.6">
+          <h3>탐구 과목별 응시 인원과 평균 백분위</h3>
+          <div class="twocol" id="jTam"></div>
+        </div>
+        <div class="jnote">선택과목별 평균 차이는 그 과목을 고른 학생 집단의 차이입니다. 과목이 쉽고 어렵다는 뜻으로 읽지 않습니다. 응시 10명 미만 과목은 인원만 적었습니다.</div>
+        <div class="tray"><i style="left:70%;width:56px;background:#fff"></i><i style="left:75%;width:40px;background:#f5a3b5"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- J4 -->
+  <section class="slide notebook" id="j4" data-name="수능 최저 충족">
+    <div class="inner">
+      <div class="period pop"><span class="pno">9교시</span><h2>2개 합 7은 절반 가까이, 3개 합 7은 열 명 중 한 명이 안 됩니다</h2><span class="hand">수시 수능 최저학력기준, 몇 명이 넘었을까</span></div>
+      <div class="cards4" id="jMin"></div>
+      <div class="note" style="margin-top:22px;color:var(--sub);opacity:1">국어, 수학, 영어, 탐구(잘 본 1과목) 등급 가운데 가장 좋은 2개 또는 3개의 합으로 계산. 응시자 219명 기준. 한국사 기준, 탐구 2과목 평균, 지정 영역은 대학마다 달라서 반영하지 않은 대략값입니다.</div>
+    </div>
+  </section>
+
+  <!-- J5 -->
+  <section class="slide wall" id="j5" data-name="정시 성적대">
+    <div class="inner">
+      <div class="board">
+        <div class="period pop"><span class="pno">10교시</span><h2>정시 성적은 국수영탐 평균 4~5등급대가 가장 두껍습니다</h2><span class="hand">우리 학교 학생들은 어디에 모여 있을까</span></div>
+        <div class="seg-btns dark pop" id="jBandBtns" style="--d:.1"><button class="on" data-k="g" type="button">평균 등급 기준</button><button data-k="p" type="button">평균 백분위 기준</button></div>
+        <div class="j5grid">
+          <div class="pop" style="--d:.25"><div class="bars" id="jBand" style="--lw:110px"></div></div>
+          <div class="j5side pop" style="--d:.45" id="jBandSide"></div>
+        </div>
+        <div class="jnote" id="jBandNote"></div>
+        <div class="tray"><i style="left:40%;width:60px;background:#fff"></i><i style="left:45%;width:42px;background:#f6d365"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 -->
+  <section class="slide wall" id="s7" data-name="종례">
+    <div class="inner">
+      <div class="board">
+        <div class="period pop"><span class="pno">종례</span><h2>오늘 꼭 기억할 여섯 가지</h2></div>
+        <div class="sum" id="sum"></div>
+        <div class="thanks pop" style="--d:.9"><div class="ty">감사합니다</div><div class="made">made by HA샘</div></div>
+        <div class="tray"><i style="left:40%;width:60px;background:#fff"></i><i style="left:45%;width:42px;background:#b9e4a5"></i></div>
+      </div>
+    </div>
+  </section>
+  <!-- 부록 -->
+  <section class="slide notebook" id="s6" data-name="부록: 수시 지원 대학 명단">
+    <div class="inner">
+      <div class="period pop"><span class="pno">부록</span><h2>수시 지원 대학 전체 명단</h2><span class="hand">대학명이나 지역으로 찾아보세요</span></div>
       <div class="pop" style="--d:.15">
         <div class="tools">
           <input id="q" type="search" placeholder="대학명 검색 (예: 강원대, 서울)">
@@ -476,17 +607,6 @@ table.full tr:hover td{background:#fff8e1}
     </div>
   </section>
 
-  <!-- S7 -->
-  <section class="slide wall" id="s7" data-name="종례">
-    <div class="inner">
-      <div class="board">
-        <div class="period pop"><span class="pno">종례</span><h2>오늘 꼭 기억할 네 가지</h2></div>
-        <div class="sum" id="sum"></div>
-        <div class="thanks pop" style="--d:.9"><div class="ty">감사합니다</div><div class="made">made by HA샘</div></div>
-        <div class="tray"><i style="left:40%;width:60px;background:#fff"></i><i style="left:45%;width:42px;background:#b9e4a5"></i></div>
-      </div>
-    </div>
-  </section>
 </div>
 
 <script>
@@ -628,9 +748,9 @@ function renderTop(n){
   }).join('');
   reset(box); play(box);
 }
-document.querySelector('.seg-btns').addEventListener('click',e=>{
+document.querySelector('#s5 .seg-btns').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
-  document.querySelectorAll('.seg-btns button').forEach(x=>x.classList.toggle('on',x===b));
+  e.currentTarget.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
   renderTop(+b.dataset.n);
 });
 
@@ -647,6 +767,113 @@ function renderList(){
 }
 ['input','change'].forEach(ev=>[byId('q'),rf,byId('sf')].forEach(el=>el.addEventListener(ev,renderList)));
 
+/* ---------- 2부 정시: 2027 수능 성적일람표 집계값 (개인별 점수 없음) ---------- */
+const J = {
+  total:225, absent:6, took:219,
+  order:['국어','수학','영어','한국사','탐구'],
+  col:{'국어':'#26457a','수학':'#2a8c82','영어':'#e08a2c','한국사':'#9b59a8','탐구':'#5b7a3a'},
+  dist:{'국어':[1,10,14,33,45,52,42,15,7],'수학':[1,3,14,28,36,48,37,27,6],'영어':[15,49,57,43,23,16,8,8,0],'한국사':[28,23,22,21,38,45,28,11,3],'탐구':[15,9,38,43,112,81,73,40,18]},
+  avg:{'국어':{grd:5.5,pct:41.0},'수학':{grd:5.8,pct:37.4},'영어':{grd:3.6},'한국사':{grd:4.5},'탐구':{grd:5.5,pct:40.2}},
+  sel:{
+    '국어':{base:219,items:[['화법과 작문',184,39.0],['언어와 매체',35,51.8]]},
+    '수학':{base:200,items:[['확률과 통계',157,33.3],['미적분',41,54.2],['기하',2,null]],none:19}
+  },
+  tamType:[['사회탐구 2과목',181],['사탐+과탐',24],['과학탐구 2과목',9],['탐구 1과목 이하',5]],
+  tamSubj:[['생활과윤리',132,43.2],['사회·문화',113,36.9],['윤리와사상',68,44.4],['세계지리',19,32.8],['한국지리',16,31.3],['동아시아사',13,43.5],['정치와법',13,36.9],['지구과학I',13,35.5],['생명과학I',12,63.5],['세계사',11,38.5],['지구과학II',6,null],['화학I',5,null],['물리학I',4,null],['경제',2,null],['생명과학II',2,null]],
+  min2:[[4,30],[5,54],[6,75],[7,105]],
+  min3:[[7,17],[8,32],[9,44],[10,63]],
+  jn:196, jexcl:23, gavg:5.09, pmed:40.2,
+  gband:[['2등급대',9],['3등급대',28],['4등급대',56],['5등급대',48],['6등급대',32],['7등급 이하',23]],
+  pband:[['80 이상',5],['70~80',14],['60~70',26],['50~60',29],['40~50',26],['30~40',31],['20~30',25],['20 미만',40]]
+};
+const jsum = a => a.reduce((s,v)=>s+v,0);
+const jTop3 = k => jsum(J.dist[k].slice(0,3));
+
+/* J1 */
+const engTop = jTop3('영어'), engN = jsum(J.dist['영어']);
+const soc2 = J.tamType[0][1];
+byId('jk').innerHTML = [
+  ['수능 응시', J.took, '명', `결시 ${J.absent}명 제외`],
+  ['영어 3등급 이내', engTop, '명', `응시자의 ${pct(engTop,engN)}%`],
+  ['국수영탐 평균', J.gavg, '등급', `${J.jn}명 기준`],
+  ['사회탐구 2과목', soc2, '명', `응시자의 ${pct(soc2,J.took)}%`]
+].map((k,i)=>`<div class="k pop" style="--d:${.3+i*.15}"><div class="lab">${k[0]}</div><div class="num"><span data-count="${k[1]}" ${String(k[1]).includes('.')?'data-dec="2"':''}>0</span><small>${k[2]}</small></div><div class="sub">${k[3]}</div></div>`).join('');
+const t3 = J.order.map(k=>[k, jTop3(k), jsum(J.dist[k])]).sort((a,b)=>b[1]/b[2]-a[1]/a[2]);
+const t3c = ['#f6d365','#9fd3f0','#f5a3b5','#c9b6f2','#b9e4a5'];
+byId('jTop3').innerHTML = t3.map(([k,v,n],i)=>`<div class="bar" style="--i:${i}"><span class="nm">${k}${k==='탐구'?' (과목)':''}</span><span class="tr"><b style="background:${t3c[i]}" data-w="${(v/n*100).toFixed(2)}"></b></span><span class="v">${pct(v,n)}%<em>${fmt(v)}/${fmt(n)}</em></span></div>`).join('');
+
+/* J2 */
+function jInsight(k){
+  const d = J.dist[k], n = jsum(d), mx = Math.max(...d), mg = d.indexOf(mx)+1, a = J.avg[k];
+  const top = `3등급 이내는 <b>${fmt(jTop3(k))}${k==='탐구'?'과목':'명'}(${pct(jTop3(k),n)}%)</b>`;
+  const unit = k==='탐구'?'과목':'명';
+  if(k==='영어') return `영어는 절대평가라 <b>${mg}등급(${mx}명)</b>이 가장 많습니다. ${top}으로 다섯 영역 가운데 가장 높아요.`;
+  if(k==='한국사') return `한국사는 <b>${mg}등급(${mx}명)</b>이 가장 많고, ${top}입니다. 대부분의 대학이 정시에서 가산점이나 감점으로만 씁니다.`;
+  return `${k}${k==='수학'?'은':'는'} <b>${mg}등급(${mx}${unit})</b>이 가장 많고, ${top}입니다. 평균 백분위 ${a.pct}, 평균 등급 ${a.grd}.`;
+}
+function jHeat(){
+  const rows = J.order.map(k=>{
+    const d = J.dist[k], n = jsum(d);
+    return `<tr><td>${k}</td>${d.map(v=>{const r=v/n; const a=Math.round(Math.min(1,r/0.3)*85); return `<td class="${a>48?'hot':''}" style="background:color-mix(in srgb, ${J.col[k]} ${a}%, #f4efe2)">${v}</td>`;}).join('')}<td style="font-weight:700">${n}</td></tr>`;
+  }).join('');
+  return `<div class="heatwrap"><table class="heat" aria-label="영역별 등급 인원표"><thead><tr><th>영역</th>${[1,2,3,4,5,6,7,8,9].map(g=>`<th>${g}</th>`).join('')}<th>계</th></tr></thead><tbody>${rows}</tbody></table></div><div class="heatcap">칸 색이 진할수록 그 영역에서 차지하는 비율이 큽니다. 수학 미응시 19명, 탐구는 과목 단위(${fmt(jsum(J.dist['탐구']))}과목).</div>`;
+}
+byId('jTabs').innerHTML = J.order.map((k,i)=>`<button type="button" role="tab" data-k="${k}" class="${i?'':'on'}" style="--c:${J.col[k]}" aria-selected="${i?'false':'true'}">${k}</button>`).join('');
+function renderJ2(k){
+  const d = J.dist[k], mx = Math.max(...d), c = J.col[k], body = byId('jBody');
+  body.style.setProperty('--c',c);
+  body.innerHTML = `<div class="insight">${jInsight(k)}</div>
+    <div class="j2grid">
+      <div><div class="cols" role="img" aria-label="${k} 등급별 인원 막대그래프">${d.map((v,i)=>`<div class="col"><span class="cv">${v}</span><b style="--i:${i};height:${(v/mx*86).toFixed(1)}%"></b></div>`).join('')}</div>
+        <div class="cgl">${d.map((v,i)=>`<span>${i+1}등급</span>`).join('')}</div></div>
+      <div>${jHeat()}</div>
+    </div>`;
+  reset(body); play(body);
+}
+byId('jTabs').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  byId('jTabs').querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});
+  renderJ2(b.dataset.k);
+});
+
+/* J3 */
+const SELC = ['#f6d365','#9fd3f0','#f5a3b5','#b9e4a5'];
+const selBox = (title, items, base, foot, d) => `<div class="pop" style="--d:${d}"><h3>${title}</h3><div class="bars" style="--lw:118px">${items.map((x,j)=>barHTML(x[0],x[1],base,SELC[j],j,base,'명')).join('')}</div>${foot?`<div class="sm">${foot}</div>`:''}</div>`;
+const sk = J.sel['국어'], sm = J.sel['수학'];
+byId('jSel').innerHTML =
+  selBox('국어 선택', sk.items, sk.base, `평균 백분위<br>화법과 작문 ${sk.items[0][2]}, 언어와 매체 ${sk.items[1][2]}`, .2) +
+  selBox('수학 선택', sm.items, sm.base, `평균 백분위<br>확률과 통계 ${sm.items[0][2]}, 미적분 ${sm.items[1][2]}<br>수학 미응시 ${sm.none}명`, .35) +
+  selBox('탐구 조합', J.tamType, J.took, `과학탐구를 한 과목이라도 고른 학생<br>${J.tamType[1][1]+J.tamType[2][1]}명, ${pct(J.tamType[1][1]+J.tamType[2][1],J.took)}%`, .5);
+const TMX = J.tamSubj[0][1];
+byId('jTam').innerHTML = J.tamSubj.map((t,i)=>`<div class="bar" style="--i:${i}"><span class="nm">${t[0]}</span><span class="tr"><b style="background:${/과학/.test(t[0])?'#9fd3f0':'#f6d365'}" data-w="${(t[1]/TMX*100).toFixed(2)}"></b></span><span class="v">${t[1]}명<em>${t[2]===null?'':'백분위 '+t[2]}</em></span></div>`).join('');
+
+/* J4 */
+const minCard = (title, list, n, c, d, memo) => `<div class="icard pop" style="--c:${c};--d:${d}">
+  <div class="h"><h3>${title}</h3></div>
+  <div class="bars wide" style="--lw:86px">${list.map(([k,v],j)=>barHTML(`${n}개 합 ${k}`,v,J.took,c,j,J.took,'명')).join('')}</div>
+  <div class="memo">${memo}</div></div>`;
+byId('jMin').innerHTML =
+  minCard('2개 영역 등급 합', J.min2, 2, '#26457a', .2, `2개 합 7 이내 ${J.min2[3][1]}명, 응시자의 ${pct(J.min2[3][1],J.took)}%`) +
+  minCard('3개 영역 등급 합', J.min3, 3, '#e08a2c', .35, `3개 합 7 이내는 ${J.min3[0][1]}명, 합 10까지 넓혀야 ${J.min3[3][1]}명`);
+
+/* J5 */
+function renderBand(kind){
+  const list = kind==='g' ? J.gband : J.pband, mx = Math.max(...list.map(x=>x[1]));
+  const box = byId('jBand');
+  box.innerHTML = list.map((x,i)=>barHTML(x[0],x[1],mx,i===list.findIndex(y=>y[1]===mx)?'#f6d365':'#9fd3f0',i,J.jn,'명')).join('');
+  const g45 = J.gband[2][1]+J.gband[3][1];
+  byId('jBandSide').innerHTML = kind==='g'
+    ? `<p>국어, 수학, 영어, 탐구 2과목의 평균 등급으로 나누면 <b>4~5등급대가 ${g45}명</b>, ${pct(g45,J.jn)}%입니다.</p><p>3등급대까지는 <b>${J.gband[0][1]+J.gband[1][1]}명</b>, ${pct(J.gband[0][1]+J.gband[1][1],J.jn)}%입니다.</p>`
+    : `<p>국어, 수학, 탐구 2과목 백분위의 평균으로 나누면 가운데 학생이 <b>${J.pmed}</b>입니다.</p><p>정시는 대학마다 표준점수와 백분위, 반영 비율이 달라 이 값은 위치를 보는 참고용입니다.</p>`;
+  byId('jBandNote').textContent = `국어, 수학, 탐구 2과목을 모두 응시한 ${J.jn}명 기준. 수학 미응시 등 ${J.jexcl}명은 제외. ${kind==='g'?'평균 등급은 국어, 수학, 영어, 탐구 2과목 5개 등급의 평균.':'평균 백분위는 국어, 수학, 탐구 2과목 4개 백분위의 평균.'}`;
+  reset(box); play(box);
+}
+byId('jBandBtns').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  byId('jBandBtns').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  renderBand(b.dataset.k);
+});
+
 /* ---------- S7 summary ---------- */
 const dk = deep.find(d=>d.name==='논술');
 const seoul = D.regions.find(r=>r[0]==='서울')[1];
@@ -654,7 +881,9 @@ byId('sum').innerHTML = [
   `학생부 위주 전형(교과+종합)이 <b>${pct(stud,TOTAL)}%</b>, 수시의 중심은 학생부`,
   `수도권 대학 지원 <b>${pct(metro,TOTAL)}%</b>, 서울만 <b>${fmt(seoul)}건</b>`,
   `교과는 지역을 넓게, 논술은 수도권 <b>${pct(zoneSum(dk.region,'수도권'),dk.total)}%</b> 집중`,
-  `가장 많이 지원한 대학은 <b>${topUni[1]}</b> ${topUni[2]}건`
+  `가장 많이 지원한 대학은 <b>${topUni[1]}</b> ${topUni[2]}건`,
+  `수능 영어 3등급 이내 <b>${pct(engTop,engN)}%</b>, 국어와 수학은 5~6등급이 가장 많음`,
+  `수능 최저 2개 합 7 충족 <b>${J.min2[3][1]}명</b>, 정시 평균은 <b>4~5등급대</b>가 중심`
 ].map((t,i)=>`<div class="pop" style="--d:${.2+i*.18}">${t}</div>`).join('');
 
 /* ---------- navigation ---------- */
@@ -675,7 +904,7 @@ byId('fsBtn').addEventListener('click',toggleFS);
 document.addEventListener('fullscreenchange',()=>byId('fsBtn').textContent=document.fullscreenElement?'전체화면 끝내기':'발표 모드 (전체화면)');
 
 function startApp(){
-  renderDeep(0); renderTop(10); renderList(); showRegion('서울');
+  renderDeep(0); renderTop(10); renderList(); showRegion('서울'); renderJ2('국어'); renderBand('g');
   const io = new IntersectionObserver(es=>es.forEach(en=>{
     const i = slides.indexOf(en.target);
     if(en.isIntersecting){
