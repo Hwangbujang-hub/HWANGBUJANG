@@ -650,6 +650,7 @@ table.t tr.sub td{border-top:0}
   #sbreport .ft{margin-top:2mm;font-size:7pt;color:#333;display:flex;justify-content:space-between;gap:6mm}
   #sbreport .ft span:last-child{white-space:nowrap;font-weight:800}
 }
+.msug{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.msug .chip{font-size:12px;padding:3px 9px}.msug .chip small{font-weight:900;opacity:.7}.msug-l{width:100%;font-size:12px;font-weight:800;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -718,7 +719,7 @@ table.t tr.sub td{border-top:0}
        <div class="field"><label class="lbl" for="ff">분야</label><select id="ff"></select></div>
      </div>
      <div class="field"><label class="lbl" for="fu">대학명</label><input id="fu" type="search" placeholder="건국대, 한양" list="ulist"><datalist id="ulist"></datalist></div>
-     <div class="field"><label class="lbl" for="fm">학과 키워드</label><input id="fm" type="search" placeholder="컴퓨터, 간호 (쉼표로 여러 개)"></div>
+     <div class="field"><label class="lbl" for="fm">학과 키워드</label><input id="fm" type="search" placeholder="예: 컴퓨터공학과, 컴공, 간호"><div class="msug" id="fmsug" aria-live="polite"></div></div>
      <div class="row2">
        <div class="field"><label class="lbl" for="fz">2028 수능최저</label><select id="fz"><option value="">전체</option><option value="y">있음</option><option value="n">없음</option><option value="ok">충족·근접만</option><option value="ok2">충족만</option></select></div>
        <div class="field"><label class="lbl" for="fbias">판정 성향</label><select id="fbias"><option value="-0.03">보수적</option><option value="0" selected>표준</option><option value="0.03">적극적</option></select></div>
@@ -1146,11 +1147,11 @@ const RGOK={ALL:null,S:new Set(['S']),SM:new Set(['S','M']),SMJ:new Set(['S','M'
 const RGN={ALL:'',S:'서울',SM:'서울+수도권',SMJ:'서울+수도권+거점국립대'};
 const ENG=/공학|공과|기계|전기|전자|컴퓨터|소프트웨어|반도체|신소재|재료|금속|건축|토목|건설|환경공|산업공|산업경영공|항공|우주|조선|해양공|에너지|로봇|자동차|모빌리티|정보통신|통신|시스템|인공지능|데이터사이언스|배터리|디스플레이|원자력|화공|고분자|섬유|설비|제어|메카트로닉스|전자공|스마트|IT|ICT/;
 const HEALTH=/물리치료|작업치료|임상병리|방사선|치위생|치기공|응급구조|보건|언어치료|언어청각|청각|재활|안경광학|의료|의무기록|스포츠의학|운동처방|치료학|임상/;
-const NOTENG=/의예|의학과|치의|한의|약학|수의|간호/;
-function fieldOk(r,f){if(!f)return true;const m=String(r.m||'');if(f==='공학')return ENG.test(m)&&!NOTENG.test(m)&&!/교육|자유전공|전공자율|자율전공/.test(m);if(f==='보건')return HEALTH.test(m)&&!NOTENG.test(m);return r.f===f;}
+const NOTENG=/의예|의학과|치의|한의|약학|수의|간호/;const LAW=/법학|법률|법무|법과|공법|경찰행정법/;
+function fieldOk(r,f){if(!f)return true;const m=String(r.m||'');if(f==='공학')return ENG.test(m)&&!NOTENG.test(m)&&!/교육|자유전공|전공자율|자율전공/.test(m);if(f==='보건')return HEALTH.test(m)&&!NOTENG.test(m);if(f==='법학')return LAW.test(m);return r.f===f;}
 const fields=[...new Set(R.map(r=>r.f).filter(Boolean))];
-const FORDER=['의대','치대','한의대','약대','수의대','한약','간호','보건','교대','과기원','공학','sw/AI','경영','경제','계약','지거국'];
-fields.push('공학','보건');
+const FORDER=['의대','치대','한의대','약대','수의대','한약','간호','보건','교대','과기원','공학','sw/AI','법학','경영','경제','계약','지거국'];
+fields.push('공학','보건','법학');
 fields.sort((a,b)=>(FORDER.indexOf(a)+99)%999-(FORDER.indexOf(b)+99)%999);
 $('#ff').add(new Option('전체',''));fields.forEach(f=>$('#ff').add(new Option(f==='계약'?'계약학과':f==='한약'?'한약학':f,f)));
 const ul=$('#ulist');[...UNIS].sort((a,b)=>a.localeCompare(b,'ko')).forEach(u=>{const o=document.createElement('option');o.value=u;ul.appendChild(o)});
@@ -1178,7 +1179,7 @@ function syncUI(){
   $$('#scale button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ST.scale));
   $$('#fg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ST.g));
   $$('#ft .chip').forEach(b=>b.setAttribute('aria-pressed',ST.t.includes(b.dataset.v)));
-  grpSel.value=ST.rg||'ALL';$('#ff').value=ST.f;$('#fu').value=ST.u;$('#fm').value=ST.m;$('#fz').value=ST.z;$('#fbias').value=String(ST.bias);
+  grpSel.value=ST.rg||'ALL';$('#ff').value=ST.f;$('#fu').value=ST.u;$('#fm').value=ST.m;if(typeof renderMsug==='function')renderMsug();$('#fz').value=ST.z;$('#fbias').value=String(ST.bias);
   $('#fhide').checked=ST.hide;$('#fnocut').checked=ST.nocut;$('#sname').value=store.get('name','');rangeSync();fsum();
   $$('#sb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ST.sb));$$('#cs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ST.cs));
 }
@@ -1195,7 +1196,8 @@ function bind(){
   $('#fg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ST.g=b.dataset.v;ST.lim=60;save();syncUI();convLine();renderList();});
   $('#ft').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.v;ST.t=ST.t.includes(v)?ST.t.filter(x=>x!==v):ST.t.concat(v);ST.lim=60;save();syncUI();renderList();});
   const on=(id,k,ev)=>$(id).addEventListener(ev||'change',e=>{ST[k]=e.target.type==='checkbox'?e.target.checked:(k==='bias'?parseFloat(e.target.value):e.target.value);ST.lim=60;save();fsum();later();});
-  on('#fgrp','rg');on('#ff','f');on('#fz','z');on('#fbias','bias');on('#fhide','hide');on('#fnocut','nocut');on('#fu','u','input');on('#fm','m','input');
+  on('#fgrp','rg');on('#ff','f');on('#fz','z');on('#fbias','bias');on('#fhide','hide');on('#fnocut','nocut');on('#fu','u','input');on('#fm','m','input');$('#fm').addEventListener('input',()=>{ST.mx=false;save();renderMsug()});
+  $('#fmsug').addEventListener('click',e=>{const b=e.target.closest('[data-mx]');const c=e.target.closest('[data-mclr]');if(!b&&!c)return;if(b){ST.mprev=ST.m;ST.m=b.dataset.mx;ST.mx=true}else{ST.m=ST.mprev||'';ST.mx=false}$('#fm').value=ST.m;if(typeof renderMsug==='function')renderMsug();ST.lim=60;save();fsum();renderMsug();renderList()});
   $('#sname').addEventListener('input',e=>store.set('name',e.target.value));
   $('#sb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ST.sb=b.dataset.v;save();syncUI();renderList();});
   $('#cs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ST.cs=b.dataset.v;save();syncUI();renderList();});
@@ -1205,8 +1207,32 @@ function bind(){
   if(window.matchMedia('(max-width:960px)').matches){$('#fdet').open=false;$('#reset2').style.display='inline-flex';}
 }
 
+
+/* 비슷한 학과 찾기 */
+const MSYN=[['컴퓨터','소프트웨어','SW','인공지능','AI','정보보호','사이버보안','보안','전산','데이터사이언스'],['전자','전기','반도체','정보통신','통신','디스플레이'],['기계','자동차','로봇','메카트로닉스','항공','모빌리티'],['화학공학','화공','화학생명공학','화학생물공학','고분자','에너지','배터리','이차전지'],['신소재','재료','금속','나노','소재'],['건축','실내건축','토목','건설','도시공학','환경공학'],['산업공학','산업경영','시스템경영'],['경영','회계','세무','마케팅','경영정보','기업'],['경제','금융','경제금융','국제통상','무역'],['무역','국제통상','통상','물류'],['행정','공공','공공인재','정책','경찰'],['법학','법률','법무','법과'],['정치외교','정치','외교','국제관계','국제학'],['미디어','언론','신문방송','커뮤니케이션','저널리즘','광고','홍보'],['심리','상담'],['사회복지','복지','청소년','가족'],['국어국문','국문','국어','문예창작','한국어'],['영어영문','영문','영어','영미'],['중어중문','중문','중국어','중국'],['일어일문','일문','일본어','일본'],['사학','역사','고고','문화재'],['철학','윤리'],['유아교육','보육','아동'],['간호'],['물리치료','작업치료','재활'],['임상병리','의생명'],['식품영양','식품','영양','조리','외식'],['생명과학','생물','바이오','생명공학','분자생물'],['화학','응용화학'],['물리','응용물리','천문','우주'],['수학','통계','수리','응용수학','정보통계'],['지구','대기','해양','지질','기후','환경'],['의예','의학'],['약학','제약'],['수의','동물'],['체육','스포츠','운동','레저'],['디자인','시각디자인','산업디자인','미술','공예'],['음악','작곡','성악','실용음악'],['연극','영화','공연','연기','방송연예'],['호텔','관광','항공서비스'],['패션','의류','섬유'],['부동산','지리','도시']];
+const MABBR={'컴공':'컴퓨터공학','전전':'전기전자','전자전기':'전기전자','기공':'기계공학','화공':'화학공학','신방':'신문방송','산공':'산업공학','정외':'정치외교','사복':'사회복지','물치':'물리치료','유교':'유아교육','식영':'식품영양','시디':'시각디자인','산디':'산업디자인','국문':'국어국문','영문':'영어영문','중문':'중어중문','일문':'일어일문','소웨':'소프트웨어','신소재':'신소재공학'};
+const mcore=q=>{q=String(q||'').replace(/\s+/g,'');q=MABBR[q]||q;const c=q.replace(/(전공|계열|대학|과|부)$/,'');return c||q};
+const mcore2=c=>c.length>=3&&/학$/.test(c)?c.slice(0,-1):c;
+const bigr=s=>{const a=[];for(let i=0;i<s.length-1;i++)a.push(s.slice(i,i+2));return a};
+function dice(a,b){const A=bigr(a),B=bigr(b);if(!A.length||!B.length)return 0;const m=new Map();A.forEach(x=>m.set(x,(m.get(x)||0)+1));let c=0;B.forEach(x=>{const k=m.get(x);if(k){c++;m.set(x,k-1)}});return 2*c/(A.length+B.length)}
+const MTC=new Map();
+function mTerms(q){if(MTC.has(q))return MTC.get(q);const c=mcore2(mcore(q));const t=new Set([c]);
+  let best=0;const sc=MSYN.map(g=>{let m=0;for(const w of g){if(c===w||c.includes(w)||(c.length>=3&&w.includes(c)))m=Math.max(m,Math.min(w.length,c.length))}best=Math.max(best,m);return m});
+  MSYN.forEach((g,i)=>{if(best>=2&&sc[i]===best)g.forEach(w=>t.add(w))});
+  const r=[...t].filter(w=>w.length>=2||/^[A-Z]{2,}$/.test(w));MTC.set(q,r);return r}
+function mHit(m,q){const s=String(m||'');if(!q)return 0;if(s.includes(q))return 3;const c=mcore(q),c2=mcore2(c),ss=s.replace(/\s+/g,'');if(c.length>=2&&ss.includes(c))return 3;if(c2.length>=2&&ss.includes(c2))return 3;
+  if(mTerms(q).some(w=>s.includes(w)))return 2;
+  if(c2.length>=3){const toks=s.split(/[\s,()·/\[\]]+/).filter(Boolean).map(x=>mcore2(mcore(x)));if(toks.some(t=>dice(t,c2)>=0.6))return 1}return 0}
+const MNAMES=new Set(R.map(r=>r.m).filter(Boolean));
+function mQuery(){const raw=String(ST.m||'').trim();if(!raw)return null;if(ST.mx&&MNAMES.has(raw))return {exact:raw};return {qs:raw.split(/[,\s]+/).map(s=>s.trim()).filter(Boolean)}}
+function mOk(r,MQ){if(!MQ)return true;if(MQ.exact)return r.m===MQ.exact;return MQ.qs.some(q=>mHit(r.m,q)>0)}
+function renderMsug(){const el=$('#fmsug');if(!el)return;const MQ=mQuery();if(!MQ||MQ.exact){el.innerHTML=MQ&&MQ.exact?`<span class="msug-l">이 학과만 보는 중</span><button type="button" class="chip" data-mclr="1">비슷한 학과 다시 보기</button>`:'';return}
+  const cnt=new Map();for(const r of R){if(!r.m)continue;let best=0;for(const q of MQ.qs){const h=mHit(r.m,q);if(h>best)best=h}if(best){const k=r.m;const o=cnt.get(k)||{n:0,h:0,u:new Set()};o.n++;o.h=Math.max(o.h,best);o.u.add(r.u);cnt.set(k,o)}}
+  const L=[...cnt.entries()].sort((a,b)=>b[1].h-a[1].h||b[1].u.size-a[1].u.size||a[0].length-b[0].length).slice(0,18);
+  el.innerHTML=L.length?`<span class="msug-l">비슷한 학과 ${cnt.size}개 · 눌러서 하나만 보기</span>`+L.map(([k,o])=>`<button type="button" class="chip" data-mx="${esc(k)}">${esc(k.length>22?k.slice(0,21)+'…':k)} <small>${o.u.size}</small></button>`).join(''):`<span class="msug-l">비슷한 학과를 찾지 못했습니다. 다른 이름으로 넣어 보세요.</span>`;
+}
 function filtered(){
-  const uq=canon(ST.u), mq=ST.m.split(/[,\s]+/).map(s=>s.trim()).filter(Boolean);
+  const uq=canon(ST.u), MQ=mQuery();
   const gs=RGOK[ST.rg||'ALL'];
   const out=[];
   for(const r of R){
@@ -1215,7 +1241,7 @@ function filtered(){
     if(gs&&!gs.has(r.rg))continue;
     if(ST.f&&!fieldOk(r,ST.f))continue;
     if(uq&&!canon(r.u).includes(uq)&&!canon(r.un).includes(uq))continue;
-    if(mq.length&&!mq.some(q=>(r.m||'').includes(q)))continue;
+    if(!mOk(r,MQ))continue;
     r.mz=evalMin(r,MG);
     if(ST.z){const h=hasMin(r.z[0]);if(ST.z==='y'&&h!==true)continue;if(ST.z==='n'&&h!==false)continue;if(ST.z==='ok'&&r.mz&&r.mz.st==='미충족')continue;if(ST.z==='ok2'&&r.mz&&(r.mz.st==='미충족'||r.mz.st==='근접'))continue;}
     if(ST.hide&&(r.a28==='폐지'||r.a28===0))continue;
