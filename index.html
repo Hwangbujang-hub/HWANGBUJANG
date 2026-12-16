@@ -3,496 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title>황부장 대입 상담 자료실</title>
-<meta name="description" content="저동고 3학년부 황부장이 만든 수시 상담, 대입 전형, 면접, 고입 상담 도구 모음">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  :root{
-    --color-paper: oklch(99.5% 0.003 100);
-    --color-paper-2: oklch(97% 0.004 100);
-    --color-paper-3: oklch(94% 0.006 100);
-    --color-ink: oklch(16% 0 0);
-    --color-ink-2: oklch(28% 0 0);
-    --color-muted: oklch(44% 0 0);
-    --color-rule: oklch(89% 0.004 100);
-    --color-rule-strong: oklch(78% 0.006 100);
-    --color-accent: oklch(50% 0.095 188);
-    --color-accent-ink: oklch(99.5% 0.003 100);
-    --color-accent-soft: oklch(93% 0.05 190);
-    --color-focus: oklch(50% 0.095 188);
-    --radius-card: 12px;
-    --radius-pill: 999px;
-    --font-body: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    --wrap: 1040px;
-  }
-
-  *{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%; overflow-x:clip; scroll-behavior:smooth; scroll-padding-top:24px;}
-  body{
-    margin:0;
-    overflow-x:clip;
-    background:var(--color-paper);
-    color:var(--color-ink);
-    font-family:var(--font-body);
-    font-size:16px;
-    line-height:1.7;
-    word-break:keep-all;
-    overflow-wrap:break-word;
-    -webkit-font-smoothing:antialiased;
-  }
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
-
-  a{color:inherit;}
-  a:focus-visible, summary:focus-visible{
-    outline:3px solid var(--color-focus);
-    outline-offset:3px;
-  }
-  .wrap{max-width:var(--wrap); margin:0 auto; padding:0 24px;}
-
-  /* 머리 */
-  .top{
-    padding:72px 0 40px;
-    border-bottom:1px solid var(--color-rule);
-  }
-  h1{
-    margin:0;
-    font-size:clamp(30px, 5vw, 46px);
-    font-weight:800;
-    line-height:1.25;
-    letter-spacing:-0.02em;
-    min-width:0;
-    overflow-wrap:break-word;
-  }
-  .lead{
-    margin:16px 0 0;
-    max-width:38em;
-    font-size:18px;
-    color:var(--color-ink-2);
-  }
-  .jump{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    margin:32px 0 0;
-    padding:0;
-    list-style:none;
-  }
-  .jump a{
-    display:inline-flex;
-    align-items:center;
-    min-height:44px;
-    padding:0 18px;
-    border:1px solid var(--color-rule-strong);
-    border-radius:var(--radius-pill);
-    background:var(--color-paper);
-    font-size:15px;
-    font-weight:600;
-    text-decoration:none;
-    white-space:nowrap;
-  }
-  .jump a:hover{background:var(--color-paper-2);}
-  .jump .count{
-    margin-left:8px;
-    color:var(--color-muted);
-    font-weight:500;
-    font-variant-numeric:tabular-nums;
-  }
-
-  /* 묶음 */
-  .group{padding:64px 0 0;}
-  .group + .group{padding-top:88px;}
-  .group h2{
-    margin:0;
-    font-size:26px;
-    font-weight:800;
-    line-height:1.3;
-    letter-spacing:-0.01em;
-  }
-  .group > .wrap > p{
-    margin:8px 0 0;
-    max-width:38em;
-    color:var(--color-muted);
-  }
-
-  .list{
-    margin:24px 0 0;
-    padding:0;
-    list-style:none;
-    border-top:1px solid var(--color-rule);
-  }
-  .list li{border-bottom:1px solid var(--color-rule);}
-
-  .item{
-    display:grid;
-    grid-template-columns:minmax(0, 1fr) auto;
-    align-items:center;
-    gap:12px 32px;
-    padding:24px 16px;
-    margin:0 -16px;
-    border-radius:var(--radius-card);
-    text-decoration:none;
-  }
-  .item:hover{background:var(--color-paper-2);}
-  .item:hover .open{background:var(--color-accent); color:var(--color-accent-ink); border-color:var(--color-accent);}
-
-  .item h3{
-    margin:0;
-    font-size:19px;
-    font-weight:700;
-    line-height:1.4;
-    min-width:0;
-  }
-  .item .desc{
-    margin:6px 0 0;
-    max-width:40em;
-    color:var(--color-ink-2);
-  }
-  .meta{
-    display:flex;
-    flex-wrap:wrap;
-    gap:4px 16px;
-    margin:10px 0 0;
-    font-size:14px;
-    color:var(--color-muted);
-    font-variant-numeric:tabular-nums;
-  }
-  .tag{
-    display:inline-flex;
-    align-items:center;
-    padding:0 10px;
-    border:1px solid var(--color-rule-strong);
-    border-radius:var(--radius-pill);
-    color:var(--color-ink-2);
-    font-weight:600;
-  }
-  .heavy{color:var(--color-ink-2);}
-
-  .open{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    min-height:44px;
-    padding:0 22px;
-    border:1px solid var(--color-accent);
-    border-radius:var(--radius-pill);
-    color:var(--color-accent);
-    font-size:15px;
-    font-weight:700;
-    white-space:nowrap;
-  }
-
-  /* 이전 판 */
-  .older{
-    margin:8px 0 0;
-  }
-  .older summary{
-    display:flex;
-    align-items:center;
-    min-height:56px;
-    cursor:pointer;
-    font-weight:700;
-    color:var(--color-ink-2);
-    list-style:none;
-  }
-  .older summary::-webkit-details-marker{display:none;}
-  .older summary::before{
-    content:"";
-    width:8px; height:8px;
-    margin:0 14px 0 4px;
-    border-right:2px solid currentColor;
-    border-bottom:2px solid currentColor;
-    transform:rotate(-45deg);
-  }
-  .older[open] summary::before{transform:rotate(45deg);}
-  .older .list{margin-top:0;}
-
-  /* 꼬리 */
-  .foot{
-    margin-top:120px;
-    padding:40px 0 56px;
-    border-top:1px solid var(--color-rule);
-    background:var(--color-paper-2);
-    font-size:14px;
-    color:var(--color-muted);
-  }
-  .foot p{margin:0 0 6px; max-width:44em;}
-  .foot .sign{margin-top:16px; color:var(--color-ink-2); font-weight:600;}
-
-  @media (max-width: 640px){
-    .top{padding:48px 0 32px;}
-    .lead{font-size:17px;}
-    .item{grid-template-columns:minmax(0, 1fr); padding:20px 12px; margin:0 -12px;}
-    .open{justify-self:start;}
-    .group{padding-top:48px;}
-    .group + .group{padding-top:64px;}
-  }
-
-  @media print{
-    .jump, .open{display:none;}
-    .foot{background:none;}
-    .older .list{display:block;}
-    a.item::after{content:" (" attr(href) ")"; font-size:12px; color:var(--color-muted);}
-  }
+:root{--paper:oklch(99.5% 0.003 100);--paper-2:oklch(97% 0.004 100);--ink:oklch(16% 0 0);--muted:oklch(44% 0 0);--rule:oklch(89% 0.004 100);
+--accent:oklch(50% 0.095 188);--accent-ink:oklch(99.5% 0.003 100);--err:oklch(52% 0.16 28);
+--font:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:oklch(17% 0.004 100);--paper-2:oklch(21% 0.005 100);--ink:oklch(94% 0.003 100);--muted:oklch(72% 0.004 100);
+--rule:oklch(32% 0.006 100);--accent:oklch(74% 0.09 188);--accent-ink:oklch(17% 0.004 100);--err:oklch(72% 0.13 28);color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--font);word-break:keep-all;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:380px;background:var(--paper-2);border:1px solid var(--rule);border-radius:12px;padding:30px 26px 24px;display:grid;gap:14px}
+h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em}
+p{margin:0;color:var(--muted);font-size:14px}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;font-size:17px;letter-spacing:.2em;color:inherit;padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:600;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;white-space:nowrap}
+button[disabled]{opacity:.6;cursor:wait}
+.msg{font-size:14px;min-height:1.4em;color:var(--muted)}
+.msg.err{color:var(--err)}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <h1>황부장 대입 상담 자료실</h1>
-    <p class="lead">저동고 3학년부에서 만든 수시 상담, 대입 전형, 면접 연습, 고입 상담 도구 12가지와 선생님용 학교 업무 도구 1가지, 쉬어 가는 게임 1가지입니다. 필요한 자료를 누르면 바로 열립니다.</p>
-    <ul class="jump" aria-label="자료 묶음으로 이동">
-      <li><a href="#susi">수시 상담<span class="count">7</span></a></li>
-      <li><a href="#plan">대입 전형<span class="count">1</span></a></li>
-      <li><a href="#interview">면접 연습<span class="count">2</span></a></li>
-      <li><a href="#goip">고입 상담<span class="count">2</span></a></li>
-      <li><a href="#work">학교 업무<span class="count">1</span></a></li>
-      <li><a href="#rest">쉬어 가기<span class="count">1</span></a></li>
-    </ul>
-  </div>
-</header>
-
-<main>
-
-  <section class="group" id="susi" aria-labelledby="h-susi">
-    <div class="wrap">
-      <h2 id="h-susi">수시 상담</h2>
-      <p>내신 등급으로 지원 가능한 대학과 전형을 찾는 상담 도구입니다.</p>
-      <ul class="list">
-        <li>
-          <a class="item" href="susi-yebi-lookup.html">
-            <div>
-              <h3>황부장 2027학년도 수시 예비번호 조회</h3>
-              <p class="desc">작년에 몇 번까지 돌았나? 대학이 공개한 2026학년도 수시 입시결과에서 학과별로 예비번호가 몇 번까지 돌았는지 모았습니다. 대학과 전형, 학과명으로 찾고 2027학년도 경쟁률과 함께 봅니다.</p>
-              <div class="meta"><span>2026학년도 충원 결과</span><span>2026.12.09 업데이트</span><span>용량 2.6MB</span></div>
-            </div>
-            <span class="open">예비번호 조회</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="2028%20HwangBuJang_Susi_Vol17.html">
-            <div>
-              <h3>2027·2028 수시 통합 상담 시스템</h3>
-              <p class="desc">성적을 넣으면 등급을 변환하고(경기진협, 부산 자료 교차 검증) 합격 가능권 대학을 추천합니다. 2028학년도 시행계획 변화도 함께 봅니다.</p>
-              <div class="meta"><span>2027, 2028학년도</span><span>2026.10.13 올림</span><span class="heavy">용량 21.7MB, 휴대폰 데이터로는 여는 데 시간이 걸립니다</span></div>
-            </div>
-            <span class="open">상담 시스템 열기</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="HBujang_2028_SusiSangDamsys..html.html">
-            <div>
-              <h3>황부장 2028 수시 상담시스템 (실속버전)</h3>
-              <p class="desc">2028학년도 수시 입결과 전형 자료를 합쳐 만든 실속 상담판입니다. 등급 변환, 맞춤 탐색, 최저 길찾기, 생기부 진단, 지원 8장, 대학별 분석을 담았습니다.</p>
-              <div class="meta"><span>2028학년도</span><span>2026.12.02 업데이트</span><span>용량 6.0MB</span></div>
-            </div>
-            <span class="open">실속버전 열기</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="jeongsi-2027/">
-            <div>
-              <h3>정시상담(저동고)</h3>
-              <p class="desc">2027 수능 실채점 표준점수와 등급을 넣으면 정시 모집단위마다 배치 판정을 보여 줍니다. 학생 목록, 지원 학과 담기, 군별 포트폴리오, PDF 상담 리포트를 담았습니다.</p>
-              <div class="meta"><span class="tag">비밀번호 필요</span><span>2027학년도</span><span>2026.12.16 올림</span><span>용량 4.8MB</span></div>
-            </div>
-            <span class="open">정시 상담 열기</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="HBujang_2028_JeongsiSangDamsys.html">
-            <div>
-              <h3>황부장 2028 정시 상담시스템</h3>
-              <p class="desc">모의고사 원점수로 2028 정시 모집단위마다 지원 가능성을 판정합니다. 성적 입력, 배치 판정, 지원 3장, 대학별 분석을 담았습니다. 비밀번호가 있어야 열립니다.</p>
-              <div class="meta"><span>2028학년도</span><span>2026.12.07 올림</span><span>용량 3.0MB</span></div>
-            </div>
-            <span class="open">정시 상담 열기</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="counseling-line.html">
-            <div>
-              <h3>황부장 대입상담 시스템 2027</h3>
-              <p class="desc">2027학년도 수시전형 대입상담 카드입니다.</p>
-              <div class="meta"><span class="tag">이름 입력 필요</span><span>2027학년도</span><span>2026.09.26 올림</span><span>용량 0.7MB</span></div>
-            </div>
-            <span class="open">상담 카드 열기</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="nursing-counseling.html">
-            <div>
-              <h3>황부장 간호대 상담 시스템 2027</h3>
-              <p class="desc">간호학과 지원을 생각하는 학생을 위한 상담 자료입니다.</p>
-              <div class="meta"><span>2027학년도</span><span>2026.09.26 올림</span><span>용량 0.1MB</span></div>
-            </div>
-            <span class="open">간호대 상담 열기</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="2027_JDHS_Susi_Applications.html">
-            <div>
-              <h3>저동고 수시 지원 현황</h3>
-              <p class="desc">저동고 3학년이 어떤 전형으로 지원했는지 정리한 교내 자료입니다.</p>
-              <div class="meta"><span class="tag">비밀번호 필요</span><span>2027학년도</span><span>2026.10.14 올림</span><span>용량 0.1MB</span></div>
-            </div>
-            <span class="open">지원 현황 열기</span>
-          </a>
-        </li>
-      </ul>
-
-      <details class="older">
-        <summary>이전 판 2개</summary>
-        <ul class="list">
-          <li>
-            <a class="item" href="2028%20HwangBuJang_Susisystem_jeodong.html">
-              <div>
-                <h3>2027·2028 수시 통합 상담 시스템 (Vol.25)</h3>
-                <p class="desc">위 통합 상담 시스템의 앞선 판입니다.</p>
-                <div class="meta"><span>2026.09.29 올림</span><span class="heavy">용량 21.6MB</span></div>
-              </div>
-              <span class="open">이전 판 열기</span>
-            </a>
-          </li>
-        </ul>
-      </details>
-    </div>
-  </section>
-
-  <section class="group" id="plan" aria-labelledby="h-plan">
-    <div class="wrap">
-      <h2 id="h-plan">대입 전형</h2>
-      <p>대학별 입학전형 시행계획을 지도에서 찾아봅니다.</p>
-      <ul class="list">
-        <li>
-          <a class="item" href="2028daehaksystem.html">
-            <div>
-              <h3>2028 대입 시행계획 지도</h3>
-              <p class="desc">지역을 고르면 그 지역 대학의 전형이 열립니다. 110개 대학의 시행계획 원문에서 뽑았고, 전형유형별 2027년과 2028년 변화도 비교합니다.</p>
-              <div class="meta"><span>2028학년도</span><span>2026.09.26 올림</span><span>용량 2.9MB</span></div>
-            </div>
-            <span class="open">지도 열기</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="group" id="interview" aria-labelledby="h-interview">
-    <div class="wrap">
-      <h2 id="h-interview">면접 연습</h2>
-      <p>실제 면접장 순서대로 연습하거나, 문항과 예시 답변을 읽으며 준비합니다. 소리를 켜고 여세요.</p>
-      <ul class="list">
-        <li>
-          <a class="item" href="2027_%EC%88%98%EC%8B%9C_%EC%98%88%EB%B9%84%EB%A9%B4%EC%A0%91_%EC%A0%80%EB%8F%99%EA%B3%A0%ED%99%A9%EB%B6%80%EC%9E%A5.html">
-            <div>
-              <h3>2027학년도 대입 수시 예비 면접</h3>
-              <p class="desc">노크부터 착석까지 면접장 입장을 재현한 뒤, 시간을 재는 실전 연습과 차분히 읽는 공부 모드 중 하나를 고릅니다.</p>
-              <div class="meta"><span>2027학년도</span><span>2026.09.26 올림</span><span>용량 5.3MB</span></div>
-            </div>
-            <span class="open">예비 면접 시작</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="SNU_MMI_Full.html">
-            <div>
-              <h3>서울대 의대 면접 대비 시스템</h3>
-              <p class="desc">여러 면접실을 차례로 도는 서울대 의과대학 면접 방식을 대기실부터 그대로 따라갑니다.</p>
-              <div class="meta"><span>2026.10.02 올림</span><span>용량 2.0MB</span></div>
-            </div>
-            <span class="open">면접장 들어가기</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="group" id="goip" aria-labelledby="h-goip">
-    <div class="wrap">
-      <h2 id="h-goip">고입 상담</h2>
-      <p>중학생과 학부모가 고등학교를 고를 때 쓰는 도구입니다.</p>
-      <ul class="list">
-        <li>
-          <a class="item" href="hschoolsystem.html">
-            <div>
-              <h3>황부장 고입 상담 시스템</h3>
-              <p class="desc">경기 25개 지역 492개교의 편제표를 분석했습니다. 편제표 읽는 법과 고교학점제 용어 안내가 함께 있습니다.</p>
-              <div class="meta"><span>2026, 2027학년도 입학</span><span>2026.11.06 올림</span><span>용량 4.0MB</span></div>
-            </div>
-            <span class="open">고입 상담 열기</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="HwangBuJang_HighSchool_Selector_Goyang.html">
-            <div>
-              <h3>황부장 고교 선택 분석기</h3>
-              <p class="desc">학생 정보를 넣으면 고양시 일반계 30개교를 비교하고 맞는 학교를 추천합니다.</p>
-              <div class="meta"><span>고양시</span><span>2026.11.02 올림</span><span>용량 0.4MB</span></div>
-            </div>
-            <span class="open">고교 비교하기</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="group" id="work" aria-labelledby="h-work">
-    <div class="wrap">
-      <h2 id="h-work">학교 업무</h2>
-      <p>선생님이 학교 업무에 쓰는 도구입니다. 학교 자료는 각자 컴퓨터에서 넣어 씁니다.</p>
-      <ul class="list">
-        <li>
-          <a class="item" href="sugyegye-helper.html">
-            <div>
-              <h3>수업계 업무 도우미</h3>
-              <p class="desc">컴시간알리미 시간표 불러오기와 자동 생성, 결보강, 정기고사 감독 배정, 신학년 학급편성, 2·3학년 선택과목 타임 편성, 학기 중 전입·전출·자퇴·유예 반영을 한 화면에서 합니다. 편제표는 학교 한글·엑셀 파일을 불러오거나 직접 넣습니다. 학생 자료는 브라우저 안에서만 계산하고 저장하지 않습니다.</p>
-              <div class="meta"><span class="tag">비밀번호 필요</span><span>교사용, PC 권장</span><span>2026.12.04 올림</span><span>용량 1.4MB</span></div>
-            </div>
-            <span class="open">도우미 열기</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="sugyegye-input-template.xlsx" download>
-            <div>
-              <h3>수업계 업무 도우미 입력 양식</h3>
-              <p class="desc">기본설정, 창체시간, 교사, 수업배정, 편제표, 학생명렬, 고사일정, 감독제외 시트가 든 빈 엑셀 양식입니다. 학기마다 채워 도우미에서 불러옵니다.</p>
-              <div class="meta"><span>엑셀 파일</span><span>2026.12.04 올림</span><span>용량 0.02MB</span></div>
-            </div>
-            <span class="open">양식 내려받기</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="group" id="rest" aria-labelledby="h-rest">
-    <div class="wrap">
-      <h2 id="h-rest">쉬어 가기</h2>
-      <p>공부하다 머리 식힐 때 하는 게임입니다.</p>
-      <ul class="list">
-        <li>
-          <a class="item" href="8bit-sports-games.html">
-            <div>
-              <h3>8비트 종합 경기 대회</h3>
-              <p class="desc">하계 8종목(100m·허들·멀리뛰기·양궁·페널티킥·사격·높이뛰기·장대높이뛰기)과 동계 7종목(스피드스케이트·컬링·아이스하키·스키점프·순록 표적 사격·봅슬레이·쇼트트랙) 중 골라 도전합니다. 5단계 누적 점수로 명예의 전당에 오르고, 마지막을 금메달로 끝내면 레전드가 됩니다.</p>
-              <div class="meta"><span>폰·PC</span><span>2026.12.02 올림</span><span>용량 0.1MB</span></div>
-            </div>
-            <span class="open">게임 시작</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p>각 자료의 입결, 일정, 전형 내용은 자료 안에 적힌 학년도와 출처를 기준으로 합니다. 상담 전에 대학 입학처 원문을 꼭 확인해 주세요.</p>
-    <p class="sign">made by Hbujang</p>
-  </div>
-</footer>
-
+<!-- 첫 화면 내용은 비밀번호로 암호화되어 있습니다. 고칠 때는 tools/lock_index.py 를 쓰세요. -->
+<form class="card" id="f" autocomplete="off">
+  <h1>황부장 대입 상담 자료실</h1>
+  <p>비밀번호를 입력하세요.</p>
+  <div class="row"><input type="password" id="pw" inputmode="numeric" aria-label="비밀번호" autocomplete="off" required autofocus><button id="go" type="submit">들어가기</button></div>
+  <div class="msg" id="msg" role="alert"></div>
+</form>
+<script>
+const D={"salt": "lo+gB+AHDgU+HUwq9xzxKA==", "iv": "+nZ1Fi03FpxDNZgX", "it": 600000};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(pw){
+  const enc=new TextEncoder();
+  const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(D.salt),iterations:D.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const ct=b64(document.getElementById('ct').textContent.trim());
+  const gz=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(D.iv)},key,ct);
+  return await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+}
+const SK='jaryosil.unlock';
+const f=document.getElementById('f'),msg=document.getElementById('msg'),go=document.getElementById('go'),pw=document.getElementById('pw');
+function show(html){document.open();document.write(html);document.close();}
+async function tryOpen(v,remember){
+  go.disabled=true;msg.className='msg';msg.textContent='여는 중입니다…';
+  try{const html=await open_(v);if(remember){try{sessionStorage.setItem(SK,v)}catch(_){}}show(html);return true}
+  catch(err){try{sessionStorage.removeItem(SK)}catch(_){}go.disabled=false;msg.textContent='';return false}
+}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==='undefined'){msg.className='msg err';msg.textContent='이 브라우저에서는 열 수 없습니다. 크롬, 엣지, 사파리 최신 버전으로 열어 주세요.';go.disabled=true}
+else{let saved=null;try{saved=sessionStorage.getItem(SK)}catch(_){}
+  if(saved)tryOpen(saved,false);}
+f.addEventListener('submit',async e=>{e.preventDefault();const v=pw.value.trim();if(!v)return;
+  if(!(await tryOpen(v,true))){msg.className='msg err';msg.textContent='비밀번호가 맞지 않습니다.';pw.value='';pw.focus()}});
+setTimeout(()=>pw.focus(),0);
+</script>
+<script type="text/plain" id="ct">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</script>
 </body>
 </html>
