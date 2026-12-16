@@ -584,6 +584,12 @@ th.pc,td.pc{background:var(--pred-tint)}
   td.c-pred .mob .pred{display:inline;font-size:13px}
 }
 @media print{.topbar,.localnav,.facts,.tagline,.ticker{display:none!important}.mast-in{padding:0}.mast h1{font-size:18px}.cover,.tbl-wrap,.note,.box{box-shadow:none}}
+.extras{margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.extras .game-link,.extras .shelf{justify-self:auto}
+.foot-in{grid-template-columns:1fr}
+.foot-made{grid-column:1/-1}
+@media (max-width:720px){.extras{flex-direction:column;align-items:stretch}.extras .shelf{align-items:flex-start}}
+@media print{.extras{display:none!important}}
 </style>
 </head>
 <body>
@@ -669,6 +675,17 @@ th.pc,td.pc{background:var(--pred-tint)}
     <div id="results"></div>
     <div class="more" id="more" hidden><button class="btn" id="moreBtn"></button></div>
 
+    <div class="extras">
+    <a class="game-link" href="8bit-sports-games.html" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect class="pb" x="1" y="5" width="14" height="7"/><rect class="pb" x="2" y="4" width="12" height="1"/><rect class="pb" x="2" y="12" width="4" height="1"/><rect class="pb" x="10" y="12" width="4" height="1"/><rect class="pd" x="3" y="7" width="3" height="1"/><rect class="pd" x="4" y="6" width="1" height="3"/><rect class="p1" x="10" y="7" width="1" height="1"/><rect class="p2" x="12" y="7" width="1" height="1"/><rect class="p3" x="11" y="8" width="1" height="1"/><rect class="p4" x="11" y="6" width="1" height="1"/></svg>
+      <span><small>잠깐 쉬어 가기</small><b>8비트 종합 경기 대회</b></span>
+    </a>
+    <div class="shelf">
+      <span class="shelf-t">황부장 전자책, 부크크에서 판매 중</span>
+      <div class="shelf-row" id="shelf"></div>
+    </div>
+    </div>
+
     <div class="notes">
       <div class="note"><h3>예비 도달 숫자 읽는 법</h3>
         <ul>
@@ -730,15 +747,7 @@ th.pc,td.pc{background:var(--pred-tint)}
 
 <footer>
   <div class="foot-in">
-    <a class="game-link" href="8bit-sports-games.html" target="_blank" rel="noopener">
-      <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect class="pb" x="1" y="5" width="14" height="7"/><rect class="pb" x="2" y="4" width="12" height="1"/><rect class="pb" x="2" y="12" width="4" height="1"/><rect class="pb" x="10" y="12" width="4" height="1"/><rect class="pd" x="3" y="7" width="3" height="1"/><rect class="pd" x="4" y="6" width="1" height="3"/><rect class="p1" x="10" y="7" width="1" height="1"/><rect class="p2" x="12" y="7" width="1" height="1"/><rect class="p3" x="11" y="8" width="1" height="1"/><rect class="p4" x="11" y="6" width="1" height="1"/></svg>
-      <span><small>잠깐 쉬어 가기</small><b>8비트 종합 경기 대회</b></span>
-    </a>
     <div class="foot-made">made by Hbujang</div>
-    <div class="shelf">
-      <span class="shelf-t">황부장 전자책, 부크크에서 판매 중</span>
-      <div class="shelf-row" id="shelf"></div>
-    </div>
   </div>
 </footer>
 
