@@ -590,6 +590,17 @@ th.pc,td.pc{background:var(--pred-tint)}
 .foot-made{grid-column:1/-1}
 @media (max-width:720px){.extras{flex-direction:column;align-items:stretch}.extras .shelf{align-items:flex-start}}
 @media print{.extras{display:none!important}}
+.cwband{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:2px 0 14px;font-size:12.5px;color:var(--ink2)}
+.cwband b{color:var(--ink);font-weight:700;margin-right:2px}
+.cwband .cwsrc{font-size:11px;color:var(--ink3)}
+.cwchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line2);border-radius:6px;padding:2px 8px;background:var(--surface)}
+.cwchip.phone{color:var(--rust)}
+th.cw,td.cw{min-width:150px}
+.cwcell{display:flex;flex-direction:column;gap:2px;font-size:12.5px}
+.cwcell .cwr b{font-variant-numeric:tabular-nums}
+.cwcell .cwwait{color:var(--rust);font-weight:700;margin-top:2px}
+.cwcell .cwpending{color:var(--ink3)}
+@media print{th.cw,td.cw,.cwband{display:none!important}}
 </style>
 </head>
 <body>
@@ -769,11 +780,15 @@ D.dirs.forEach(d => regionOf[d.n] = d.r);
 const urlOf = {};
 D.dirs.forEach(d => urlOf[d.n] = d.u);
 
+
+const CW_SCHED = {"동아대학교": {"rounds": [{"r": "1차(최초)", "d": "2026-12-18", "t": "14:00", "m": "web"}, {"r": "2차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "3차", "d": "2026-12-24", "t": "21:00", "m": "web"}, {"r": "4차", "d": "2026-12-26", "t": "17:00", "m": "web"}, {"r": "5차", "d": "2026-12-27", "t": "14:00", "m": "phone"}, {"r": "6차", "d": "2026-12-28", "t": "17:30", "m": "phone"}, {"r": "7차(최종)", "d": "2026-12-29", "t": "09:00", "m": "phone"}], "board": "http://ent.donga.ac.kr/", "source": "http://ent.donga.ac.kr/admission/html/rolling/noticeView.asp?BOARD_IDX=31438"}, "한동대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "2차", "d": "2026-12-26", "t": "11:00", "m": "web"}, {"r": "3차 이후", "d": "2026-12-29", "t": "18:00", "m": "phone"}], "board": "https://admissions.handong.edu/inform/notice/", "source": "https://admissions.handong.edu/inform/notice/?mode=view&id=52856"}, "남부대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "09:00", "m": "web"}, {"r": "2차", "d": "2026-12-24", "t": "19:00", "m": "web"}, {"r": "3차", "d": "2026-12-25", "t": "18:00", "m": "web"}, {"r": "4차", "d": "2026-12-26", "t": "17:00", "m": "web"}, {"r": "5차", "d": "2026-12-27", "t": "17:00", "m": "web"}, {"r": "6차", "d": "2026-12-28", "t": "13:00", "m": "web"}, {"r": "7차", "d": "2026-12-28", "t": "19:00", "m": "web"}, {"r": "8차 이후", "d": "2026-12-29", "t": "18:00", "m": "phone"}], "board": "https://ipsi.nambu.ac.kr/", "source": "https://ipsi.nambu.ac.kr/board/IPSI_BOARD_007/boardView.do?menuCd=ipsi005001&bdId=BD_00000000000111101"}, "동양대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "09:00", "m": "web"}], "board": "https://ipsi.dyu.ac.kr/information/information_01/", "source": "https://ipsi.dyu.ac.kr/information/information_01/?mod=document&uid=4149"}, "아신대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": null, "m": "web"}, {"r": "최종", "d": "2026-12-29", "t": null, "m": "web"}], "board": "https://www.acts.ac.kr/modules/board/bd_list.asp?id=univ_admission&left=admi7", "source": "https://www.acts.ac.kr/admission/design/admission0102.asp?oa=2&left=admi3"}, "중원대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "09:00", "m": "phone"}, {"r": "2차", "d": "2026-12-25", "t": "09:00", "m": "phone"}, {"r": "3차", "d": "2026-12-26", "t": "13:00", "m": "phone"}, {"r": "4차", "d": "2026-12-27", "t": "13:00", "m": "phone"}, {"r": "실시간 충원(5차~)", "d": "2026-12-28", "t": "00:00", "m": "phone"}], "board": "https://ipsi.jwu.ac.kr/boards/notice", "source": "https://ipsi.jwu.ac.kr/boards/notice/25652"}, "가톨릭대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "20:00", "m": "web"}, {"r": "2차", "d": "2026-12-27", "t": "20:00", "m": "web"}, {"r": "3차", "d": "2026-12-28", "t": "13:00", "m": "web"}, {"r": "4차", "d": "2026-12-28", "t": "18:00", "m": "phone"}, {"r": "5차", "d": "2026-12-29", "t": "11:00", "m": "phone"}, {"r": "최종", "d": "2026-12-29", "t": "15:00", "m": "phone"}], "board": "https://ipsi.catholic.ac.kr/", "source": "https://ipsi.catholic.ac.kr/detail.do?menuurl=n5%2FP1yX8Zyh%2Fvtvla1KeyA%3D%3D&board_seq=39245&pageNo=1&categoryid=1&userpwd="}, "강릉원주대학교": {"rounds": [{"r": "최초", "d": "2026-12-18", "t": "15:00", "m": "web"}, {"r": "1차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "2차", "d": "2026-12-26", "t": "10:00", "m": "web"}, {"r": "3차", "d": "2026-12-27", "t": "10:00", "m": "web"}, {"r": "4차", "d": "2026-12-28", "t": "10:00", "m": "phone"}, {"r": "5차(최종)", "d": "2026-12-29", "t": "10:00", "m": "phone"}], "board": "https://admission.kangwon.ac.kr/admission/bbs/1147/list.do", "source": "https://admission.kangwon.ac.kr/admission/bbs/1147/detail.do?pstSn=2185"}, "경상국립대학교": {"rounds": [{"r": "최초", "d": "2026-12-18", "t": "16:00", "m": "web"}, {"r": "1차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "2차", "d": "2026-12-28", "t": "10:00", "m": "web"}, {"r": "3차", "d": "2026-12-29", "t": "10:00", "m": "web"}], "board": "https://www.gnu.ac.kr/new/na/ntt/selectNttList.do?mi=4934&bbsId=1941", "source": "https://www.gnu.ac.kr/new/na/ntt/selectNttInfo.do?mi=4934&bbsId=1941&nttSn=9719262"}, "군산대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "11:00", "m": "web"}, {"r": "2차", "d": "2026-12-25", "t": "11:00", "m": "web"}, {"r": "3차", "d": "2026-12-26", "t": "11:00", "m": "web"}, {"r": "4차", "d": "2026-12-27", "t": "11:00", "m": "web"}, {"r": "5차", "d": "2026-12-28", "t": "11:00", "m": "web"}, {"r": "6차", "d": "2026-12-29", "t": "11:00", "m": "web"}, {"r": "7차(최종)", "d": "2026-12-29", "t": "16:00", "m": "web"}], "board": "https://www.kunsan.ac.kr/iphak", "source": "https://www.kunsan.ac.kr/iphak (수시모집 공지사항 게시판 내 '2027학년도 신입생 수시모집 문서등록 안내')"}, "공주교육대학교": {"rounds": [{"r": "최초", "d": "2026-12-18", "t": "14:00", "m": "web"}, {"r": "1차", "d": "2026-12-24", "t": "14:00", "m": "web"}, {"r": "2차", "d": "2026-12-28", "t": "11:00", "m": "web"}, {"r": "3차(최종)", "d": "2026-12-29", "t": "00:00", "m": "web"}], "board": "https://www.gjue.ac.kr/html/ipsi/index.html", "source": "https://www.gjue.ac.kr/ipsi/article/BBSMSTR_000000000011/13055"}, "동덕여자대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "14:00", "m": "web"}, {"r": "2차", "d": "2026-12-25", "t": "14:00", "m": "web"}, {"r": "3차", "d": "2026-12-26", "t": "14:00", "m": "web"}, {"r": "4차(최종)", "d": "2026-12-28", "t": "00:00", "m": "web"}], "board": "https://ipsi.dongduk.ac.kr", "source": "https://ipsi.dongduk.ac.kr (입학도우미>공지사항, 2026-11-17 게시, 정확한 게시물 URL은 JS 기반 사이트라 확인 불가)"}, "목포가톨릭대학교": {"rounds": [{"r": "1차", "d": "2026-12-23", "t": "19:00", "m": "web"}, {"r": "2차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "3차", "d": "2026-12-24", "t": "18:00", "m": "web"}, {"r": "4차", "d": "2026-12-28", "t": "10:00", "m": "web"}, {"r": "5차", "d": "2026-12-28", "t": "18:00", "m": "web"}, {"r": "6차", "d": "2026-12-29", "t": "10:00", "m": "web"}, {"r": "7차", "d": "2026-12-29", "t": "15:00", "m": "web"}, {"r": "8차(최종)", "d": "2026-12-29", "t": "17:00", "m": "web"}], "board": "https://www.mcu.ac.kr/ipsi", "source": "https://www.mcu.ac.kr/ipsi/bb/bbBoard.php?action=view&pageID=ipsi0501000000&boardID=IPSI_NOTICE&SEQ=18808832"}, "서울대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "14:00", "m": "web"}, {"r": "2차(최종)", "d": "2026-12-28", "t": "14:00", "m": "web"}], "board": "https://admission.snu.ac.kr/undergraduate/notice", "source": "https://admission.snu.ac.kr/undergraduate/notice?md=v&bbsidx=180884"}, "성균관대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "00:00", "m": "web"}, {"r": "2차", "d": "2026-12-25", "t": "00:00", "m": "web"}, {"r": "3차", "d": "2026-12-27", "t": "00:00", "m": "web"}, {"r": "4차", "d": "2026-12-28", "t": "00:00", "m": "web"}, {"r": "5차", "d": "2026-12-28", "t": "18:00", "m": "phone"}, {"r": "6차 이후(최종)", "d": "2026-12-29", "t": "12:00", "m": "phone"}], "board": "https://admission.skku.edu/admission/html/rolling/noticeView.html", "source": "https://admission.skku.edu/admission/html/rolling/noticeView.html (2026-12-17 게시)"}, "순천향대학교": {"rounds": [{"r": "충원 1차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "충원 2차", "d": "2026-12-26", "t": "14:00", "m": "web"}, {"r": "충원 3차", "d": "2026-12-27", "t": "14:00", "m": "web"}, {"r": "충원 4차", "d": "2026-12-28", "t": "14:00", "m": "phone"}, {"r": "충원 5차(최종)", "d": "2026-12-29", "t": "09:00", "m": "phone"}], "board": "https://ipsi.sch.ac.kr", "source": "https://ipsi.sch.ac.kr/detail.do?board_seq=13720"}, "영남대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "2차", "d": "2026-12-24", "t": "21:00", "m": "web"}, {"r": "3차", "d": "2026-12-25", "t": "17:00", "m": "web"}, {"r": "4차", "d": "2026-12-26", "t": "17:00", "m": "web"}, {"r": "5차", "d": "2026-12-27", "t": "15:00", "m": "web"}, {"r": "6차", "d": "2026-12-28", "t": "15:00", "m": "phone"}, {"r": "7차(최종)", "d": "2026-12-29", "t": "13:00", "m": "phone"}], "board": "https://enter.yu.ac.kr", "source": "https://enter.yu.ac.kr/10000007?mode=view&bbs_seq=2365"}, "창원대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "2차", "d": "2026-12-25", "t": "10:00", "m": "web"}, {"r": "3차", "d": "2026-12-26", "t": "10:00", "m": "web"}, {"r": "4차", "d": "2026-12-28", "t": "10:00", "m": "phone"}, {"r": "5차(최종)", "d": "2026-12-29", "t": "00:00", "m": "phone"}], "board": "https://www.changwon.ac.kr/ipsi", "source": "https://www.changwon.ac.kr/ipsi/main.do?intro=OFF"}, "홍익대학교(세종)": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "14:00", "m": "web"}, {"r": "2차", "d": "2026-12-26", "t": "14:00", "m": "web"}, {"r": "3차", "d": "2026-12-27", "t": "14:00", "m": "web"}, {"r": "4차", "d": "2026-12-28", "t": "11:00", "m": "phone"}, {"r": "5차(최종)", "d": "2026-12-29", "t": "11:00", "m": "phone"}], "board": "https://www.hongik.ac.kr/kr/admission/notice-admission.do", "source": "https://www.hongik.ac.kr/kr/admission/notice-admission.do?mode=view&articleNo=161680"}, "공주대학교": {"rounds": [{"r": "최초", "d": "2026-12-18", "t": "18:00", "m": "web"}, {"r": "1차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "2차", "d": "2026-12-24", "t": "21:00", "m": "web"}, {"r": "3차", "d": "2026-12-28", "t": "10:00", "m": "phone"}, {"r": "4차", "d": "2026-12-29", "t": "09:00", "m": "phone"}, {"r": "5차", "d": "2026-12-29", "t": "14:00", "m": "phone"}], "board": "https://pims.jinhakapply.com/Pass/PassList.aspx?Code=A2C1C40ECB", "source": "https://www.kongju.ac.kr/sites/KNU/index.do"}, "대구대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "12:00", "m": "web"}, {"r": "2차", "d": "2026-12-25", "t": "15:00", "m": "web"}, {"r": "3차", "d": "2026-12-26", "t": "15:00", "m": "web"}, {"r": "4차", "d": "2026-12-27", "t": "11:00", "m": "phone"}, {"r": "5차", "d": "2026-12-27", "t": "17:00", "m": "phone"}, {"r": "6차", "d": "2026-12-28", "t": "11:00", "m": "phone"}, {"r": "7차", "d": "2026-12-28", "t": "17:00", "m": "phone"}, {"r": "8차", "d": "2026-12-29", "t": "11:00", "m": "phone"}], "board": "https://ipsi.daegu.ac.kr/kor/article/ATCL2", "source": "https://ipsi.daegu.ac.kr/kor/article/ATCL21/23566"}, "강원대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "2차", "d": "2026-12-26", "t": "10:00", "m": "web"}, {"r": "3차", "d": "2026-12-27", "t": "10:00", "m": "web"}, {"r": "4차", "d": "2026-12-28", "t": "10:00", "m": "phone"}, {"r": "5차", "d": "2026-12-29", "t": "10:00", "m": "phone"}, {"r": "최종", "d": "2026-12-30", "t": "18:00", "m": "web"}], "board": "https://www.kangwon.ac.kr/admission/bbs/1147/list.do?pageIndex=1&searchCl1=1&pageItm=10&searchOrderSort=0&searchGbn=0", "source": "https://www.kangwon.ac.kr/admission/bbs/1147/detail.do?pstSn=2185&pageIndex=1&searchCl1=1&pageItm=10&searchOrderSort=0&searchGbn=0"}, "금오공과대학교": {"rounds": [{"r": "1차", "d": "2026-12-23", "t": "18:00", "m": "web"}, {"r": "2차", "d": "2026-12-24", "t": "18:00", "m": "web"}, {"r": "3차", "d": "2026-12-26", "t": "14:00", "m": "phone"}, {"r": "4차", "d": "2026-12-28", "t": "18:00", "m": "phone"}, {"r": "5차(최종)", "d": "2026-12-29", "t": "18:00", "m": "phone"}], "board": "https://iphak.kumoh.ac.kr/ipsi/sub010201.do", "source": "https://iphak.kumoh.ac.kr/ipsi/sub010201.do?mode=view&articleNo=584533&article.offset=0&articleLimit=10"}, "대구한의대학교": {"rounds": [{"r": "1차", "d": "2026-12-23", "t": "20:00", "m": "web"}, {"r": "2차", "d": "2026-12-24", "t": "09:00", "m": "web"}, {"r": "3차", "d": "2026-12-25", "t": "13:00", "m": "web"}, {"r": "4차", "d": "2026-12-26", "t": "13:00", "m": "web"}, {"r": "5차", "d": "2026-12-27", "t": "11:00", "m": "web"}, {"r": "6차", "d": "2026-12-27", "t": "17:00", "m": "web"}], "board": "https://www.dhu.ac.kr/admission", "source": "https://www.dhu.ac.kr/admission/sub.htm?nav_code=ibs1636526816&mode=view&idx=1504229"}, "목포해양대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "2차", "d": "2026-12-27", "t": "10:00", "m": "web"}, {"r": "3차", "d": "2026-12-28", "t": "15:00", "m": "web"}, {"r": "4차", "d": "2026-12-29", "t": "10:00", "m": "web"}, {"r": "5차", "d": "2026-12-29", "t": "18:00", "m": "web"}], "board": "https://www.mmu.ac.kr/admission/board/245", "source": "https://www.mmu.ac.kr/admission/board/245/read/90543"}, "서울신학대학교": {"rounds": [{"r": "2차", "d": "2026-12-24", "t": "11:00", "m": "web"}, {"r": "3차", "d": "2026-12-24", "t": "16:00", "m": "web"}, {"r": "4차", "d": "2026-12-26", "t": "11:00", "m": "web"}, {"r": "5차", "d": "2026-12-26", "t": "14:00", "m": "web"}, {"r": "6차", "d": "2026-12-26", "t": "17:00", "m": "web"}, {"r": "7차", "d": "2026-12-26", "t": "20:00", "m": "web"}, {"r": "최종", "d": "2026-12-28", "t": "10:00", "m": "phone"}], "board": "https://ipsi.stu.ac.kr/", "source": "https://ipsi.stu.ac.kr/"}, "세명대학교": {"rounds": [{"r": "실시간충원(전체)", "d": "2026-12-24", "t": "10:00", "m": "web"}], "board": "https://www.semyung.ac.kr/cop/bbs/BBSMSTR_000000000350/selectBoardArticle.do", "source": "https://www.semyung.ac.kr/cop/bbs/BBSMSTR_000000000350/selectBoardArticle.do?nttId=489410"}, "신라대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "2차", "d": "2026-12-25", "t": "14:00", "m": "web"}, {"r": "3차", "d": "2026-12-26", "t": "14:00", "m": "web"}, {"r": "4차", "d": "2026-12-27", "t": "13:00", "m": "phone"}], "board": "https://ipsi.silla.ac.kr", "source": "https://ipsi.silla.ac.kr/intro_20261221.html"}, "한국해양대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "2차", "d": "2026-12-28", "t": "16:00", "m": "web"}, {"r": "3차", "d": "2026-12-29", "t": "11:00", "m": "web"}, {"r": "4차", "d": "2026-12-29", "t": "18:00", "m": "phone"}], "board": "https://www.kmou.ac.kr/ipsi", "source": "https://www.kmou.ac.kr/index/intro/view.jsp?site=kmou&page=1"}, "한양대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "10:00", "m": "web"}, {"r": "2차", "d": "2026-12-24", "t": "18:00", "m": "web"}, {"r": "3차", "d": "2026-12-26", "t": "13:00", "m": "web"}, {"r": "4차", "d": "2026-12-27", "t": "13:00", "m": "web"}, {"r": "5차", "d": "2026-12-27", "t": "20:00", "m": "web"}, {"r": "6차~최종", "d": "2026-12-28", "t": "12:00", "m": "phone"}], "board": "https://go.hanyang.ac.kr", "source": "https://site.hanyang.ac.kr/documents/11081467/997611127/2027%ED%95%99%EB%85%84%EB%8F%84+%EC%8B%A0%EC%9E%85%ED%95%99+%EC%88%98%EC%8B%9C+%EB%AF%B8%EB%93%B1%EB%A1%9D+%EC%B6%A9%EC%9B%90%EA%B3%84%ED%9A%8D%28%EC%B5%9C%EC%A2%85%29.pdf"}, "경운대학교": {"rounds": [{"r": "충원(전체, 차수 미공개)", "d": "2026-12-23", "t": "20:00", "m": "phone"}], "board": "https://www.ikw.ac.kr/ipsi/board/list.tc?mn=2415&mngNo=12&categoryNo=48&pageSeq=1608", "source": "https://www.ikw.ac.kr/ipsi/board/detail.tc?mn=2415&viewType=sub&mngNo=12&pageIndex=1&boardName=EARLYDECISIONNOTICE&boardNo=335378&boardCategory=&pageSeq=1608&preview=&previewTempl=&categoryNo=48&searchCondition=1&searchKeyword="}, "동서대학교": {"rounds": [{"r": "충원(전체, 차수 미공개)", "d": "2026-12-24", "t": "00:00", "m": "web"}], "board": "https://ipsi.dongseo.ac.kr/ipsi/", "source": "https://ipsi.dongseo.ac.kr/ipsi/index.php?pCode=1764738922"}, "인제대학교": {"rounds": [{"r": "충원(전체, 차수 미공개)", "d": "2026-12-24", "t": "00:00", "m": "web"}], "board": "https://iphak.inje.ac.kr/", "source": "https://iphak.inje.ac.kr/board/view.asp?m=6&m2=1&part=1&idx=2788&page=1"}, "상명대학교": {"rounds": [{"r": "1차", "d": "2026-12-24", "t": "09:00", "m": "web"}, {"r": "2차", "d": "2026-12-25", "t": "09:00", "m": "web"}, {"r": "3차", "d": "2026-12-25", "t": "18:00", "m": "phone"}, {"r": "4차", "d": "2026-12-26", "t": "18:00", "m": "phone"}, {"r": "5차", "d": "2026-12-28", "t": "18:00", "m": "phone"}, {"r": "6차(최종)", "d": "2026-12-29", "t": "14:00", "m": "phone"}], "board": "http://admission.smu.ac.kr/_seoul", "source": "http://admission.smu.ac.kr/_seoul/board/bbs.html?bbsid=seoul_notice&mode=view&ctg_cd=susi&bltn_seq=62486"}};
+const CW_ACT = {};
 function norm(r, kind, src){
   const [u,c,j,unit,mo,ji,v,, mo27, rt27, pr] = r;
   const dash = v == null && kind !== "all";
   let est = kind === "all" ? null : dash ? 0 : (kind === "rate" ? Math.round((mo||0) * v / 100) : Math.round(v));
   return {u,c,j,unit,mo,ji,v,k:kind,src,dash,est,mo27: mo27 ?? null, rt27: rt27 ?? null, pr: pr || null,
+    cw: (CW_ACT[u+"|"+c+"|"+unit] || null), cwSched: (CW_SCHED[u] || null),
     rt: mo && ji != null ? ji/mo : null,
     rate: mo && est != null ? est/mo*100 : null};
 }
@@ -858,7 +873,35 @@ function reachCell(r){
   if (r.k === "count") return `<span class="reach num">${fmt(r.est)}번</span><span class="basis">충원 ${fmt(r.v)}명 기준</span>`;
   return `<span class="reach num">${fmt(r.est)}번</span><span class="basis">공개 예비순위</span>`;
 }
-function rowHTML(r, withJt){
+function fmtRoundDT(rr){
+  const d = new Date(rr.d + "T" + (rr.t||"00:00") + ":00+09:00");
+  const md = (d.getMonth()+1) + "/" + d.getDate();
+  return rr.t ? md + " " + rr.t : md;
+}
+function cwBand(u){
+  const s = CW_SCHED[u]; if (!s) return "";
+  const chips = s.rounds.map(rr => `<span class="cwchip${rr.m==="phone"?" phone":""}">${esc(rr.r)} ${fmtRoundDT(rr)}${rr.m==="phone"?" 전화":""}</span>`).join("");
+  return `<div class="cwband"><b>2027 충원 발표 일정</b>${chips}<span class="cwsrc">실제 결과가 아직 없는 차수는 자동으로 확인되는 대로 채워집니다.</span></div>`;
+}
+function cellCW(r){
+  const s = r.cwSched;
+  if (!s) return '<td class="r cw"><span class="na">-</span></td>';
+  const now = new Date();
+  const act = r.cw || {};
+  const rounds = s.rounds;
+  const passed = rounds.filter(rr => new Date(rr.d + "T" + (rr.t||"00:00") + ":00+09:00") <= now);
+  if (!passed.length) return `<td class="r cw"><div class="cwcell cwpending">발표 예정<br>${fmtRoundDT(rounds[0])}~</div></td>`;
+  const lines = passed.map(rr => {
+    const n = act[rr.r];
+    if (n != null) return `<div class="cwr">${esc(rr.r)} <b>${fmt(n)}명</b></div>`;
+    if (rr.m === "phone") return `<div class="cwr cwpending">${esc(rr.r)} 전화 통보 중</div>`;
+    return `<div class="cwr cwpending">${esc(rr.r)} 집계 중</div>`;
+  }).join("");
+  const last = passed[passed.length-1];
+  const waitMsg = last.m === "phone" ? '<div class="cwwait">전화 대기 안내: 개별 통보를 기다려 주세요</div>' : "";
+  return `<td class="r cw"><div class="cwcell">${lines}${waitMsg}</div></td>`;
+}
+function rowHTML(r, withJt, withCW){
   return `<tr>
     ${withJt ? `<td class="c-jt"><span class="cat ${esc(r.c)}">${esc(r.c)}</span><span class="jt">${esc(r.j)}</span></td>` : ""}
     <td class="c-unit"><span class="unit">${esc(r.unit)}</span></td>
@@ -869,6 +912,7 @@ function rowHTML(r, withJt){
     <td class="r c-rate num">${r.rate==null?"-":Math.round(r.rate)+"%"}<span class="bar-mini" aria-hidden="true"><i style="width:${Math.min(100,(r.rate||0)/4)}%"></i></span></td>
     ${cells27(r)}
     ${cellPred(r)}
+    ${withCW ? cellCW(r) : ""}
   </tr>`;
 }
 function delta(a, b, digits, neutral){
@@ -892,8 +936,8 @@ function cellPred(r){
   const note = flag === 1 ? '<span class="pnote">2026 모집 기준</span>' : flag === 2 ? '<span class="pnote warn">모집인원 크게 바뀜</span>' : (basis === 3 ? '<span class="pnote">3개년 근거</span>' : "");
   return `<td class="r c-pred pc" title="예측: ${why}"><span class="dsk"><span class="pred num">약 ${fmt(n)}번</span><span class="basis">${fmt(lo)}~${fmt(hi)}번 범위</span>${note}</span><span class="mob"><b class="pred">2027 예상 추합 약 ${fmt(n)}번</b> ${fmt(lo)}~${fmt(hi)}번 범위${flag === 1 ? ", 2026 모집 기준" : flag === 2 ? ", 모집인원 크게 바뀜" : ""}</span></td>`;
 }
-function headHTML(withJt){
-  return `<thead><tr>${withJt ? "<th>전형</th>" : ""}<th>모집단위</th><th class="r">2026 모집</th><th class="r">지원</th><th class="r">2026 경쟁률</th><th class="r">예비 도달</th><th class="r">충원율</th><th class="r y27">2027 모집</th><th class="r y27">2027 경쟁률</th><th class="r pc" title="예측값입니다. 실제 결과가 아닙니다.">2027 예상 추합</th></tr></thead>`;
+function headHTML(withJt, withCW){
+  return `<thead><tr>${withJt ? "<th>전형</th>" : ""}<th>모집단위</th><th class="r">2026 모집</th><th class="r">지원</th><th class="r">2026 경쟁률</th><th class="r">예비 도달</th><th class="r">충원율</th><th class="r y27">2027 모집</th><th class="r y27">2027 경쟁률</th><th class="r pc" title="예측값입니다. 실제 결과가 아닙니다.">2027 예상 추합</th>${withCW ? '<th class="r cw" title="실제 충원 발표 결과입니다.">2027 충원 발표</th>' : ""}</tr></thead>`;
 }
 const has2 = t => t.trim().replace(/\s/g,"");
 function unitMatch(r, q){
@@ -936,10 +980,11 @@ function renderUniv(){
   const groups = {};
   rows.forEach(r => (groups[jkey(r)] = groups[jkey(r)] || []).push(r));
   const keys = Object.keys(groups).sort((a,b) => (CAT_ORDER[a.split("|")[0]] - CAT_ORDER[b.split("|")[0]]) || a.localeCompare(b,"ko"));
-  box.innerHTML = `<div class="uhead"><h2>${esc(st.u)}</h2><span class="ureg">${esc(regionOf[st.u]||"")}</span>${univLink(st.u)}</div>` +
+  const _withCW = !!CW_SCHED[st.u];
+  box.innerHTML = `<div class="uhead"><h2>${esc(st.u)}</h2><span class="ureg">${esc(regionOf[st.u]||"")}</span>${univLink(st.u)}</div>` + cwBand(st.u) +
     keys.map(k => { const [c,j] = k.split("|"); const g = groups[k];
       return `<div class="tbl-wrap grp-wrap"><div class="ghead"><span class="cat ${esc(c)}">${esc(c)}</span><b>${esc(j)}</b><span class="gcount num">${g.length}개 학과</span></div>
-      <table>${headHTML(false)}<tbody>${g.map(r => rowHTML(r, false)).join("")}</tbody></table></div>`; }).join("");
+      <table>${headHTML(false, _withCW)}<tbody>${g.map(r => rowHTML(r, false, _withCW)).join("")}</tbody></table></div>`; }).join("");
 }
 
 function renderDept(){
@@ -963,9 +1008,10 @@ function renderDept(){
   }
   box.innerHTML = univs.slice(0, st.shown).map(u => {
     const g = by[u].slice().sort((a,b) => (CAT_ORDER[a.c]-CAT_ORDER[b.c]) || a.j.localeCompare(b.j,"ko") || a.unit.localeCompare(b.unit,"ko"));
+    const _withCW = !!CW_SCHED[u];
     return `<div class="tbl-wrap grp-wrap"><div class="ghead"><b class="gu">${esc(u)}</b><span class="ureg">${esc(regionOf[u]||"")}</span>
       <button class="txt-btn go-univ" data-u="${esc(u)}">이 대학 전체 보기</button>${univLink(u)}</div>
-      <table>${headHTML(true)}<tbody>${g.map(r => rowHTML(r, true)).join("")}</tbody></table></div>`;
+      <table>${headHTML(true, _withCW)}<tbody>${g.map(r => rowHTML(r, true, _withCW)).join("")}</tbody></table></div>`;
   }).join("");
   if (univs.length > st.shown){
     more.hidden = false;
