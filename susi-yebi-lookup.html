@@ -585,6 +585,14 @@ th.pc,td.pc{background:var(--pred-tint)}
   td.c-pred .mob .pred{display:inline;font-size:13px}
 }
 @media print{.topbar,.localnav,.facts,.tagline,.ticker{display:none!important}.mast-in{padding:0}.mast h1{font-size:18px}.cover,.tbl-wrap,.note,.box{box-shadow:none}}
+#hero .shelf-top{position:absolute;top:18px;left:24px;z-index:2;flex-direction:row;align-items:center;gap:12px;justify-self:auto}
+#hero .shelf-top .shelf-row{gap:13px}
+#hero .shelf-top .shelf-t{font-size:12px;line-height:1.45;font-weight:500;color:var(--ink3);text-align:left;letter-spacing:0}
+#hero .shelf-top .ebook{width:53px;height:75px}
+#hero .shelf-top .ebook .fb{font-size:8.8px}
+#hero .shelf-top .ebook::after{right:auto;left:0;bottom:auto;top:calc(100% + 8px);z-index:5}
+#hero{padding-top:116px}
+@media (max-width:720px){#hero{padding-top:20px} #hero .shelf-top{position:static;margin:0 0 22px;justify-content:flex-start}}
 .extras{margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .extras .game-link,.extras .shelf{justify-self:auto}
 .foot-in{grid-template-columns:1fr}
@@ -618,6 +626,10 @@ th.cw,td.cw{min-width:150px}
     </div>
   </div>
   <div class="mast-in" id="hero">
+    <div class="shelf shelf-top" aria-label="황부장 전자책">
+      <div class="shelf-row" id="shelf"></div>
+      <span class="shelf-t">황부장 전자책<br>부크크에서 판매 중</span>
+    </div>
     <div class="hero-copy" id="heroCopy">
       <h1 id="heroTitle">황부장 2027학년도 수시 예비번호 조회</h1>
       <p class="tagline">작년엔 몇 번까지 돌았나? <span class="tagline-now">올해는 몇 번까지 돌고 있나?</span></p>
@@ -692,10 +704,6 @@ th.cw,td.cw{min-width:150px}
       <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect class="pb" x="1" y="5" width="14" height="7"/><rect class="pb" x="2" y="4" width="12" height="1"/><rect class="pb" x="2" y="12" width="4" height="1"/><rect class="pb" x="10" y="12" width="4" height="1"/><rect class="pd" x="3" y="7" width="3" height="1"/><rect class="pd" x="4" y="6" width="1" height="3"/><rect class="p1" x="10" y="7" width="1" height="1"/><rect class="p2" x="12" y="7" width="1" height="1"/><rect class="p3" x="11" y="8" width="1" height="1"/><rect class="p4" x="11" y="6" width="1" height="1"/></svg>
       <span><small>잠깐 쉬어 가기</small><b>8비트 종합 경기 대회</b></span>
     </a>
-    <div class="shelf">
-      <span class="shelf-t">황부장 전자책, 부크크에서 판매 중</span>
-      <div class="shelf-row" id="shelf"></div>
-    </div>
     </div>
 
     <div class="notes">
