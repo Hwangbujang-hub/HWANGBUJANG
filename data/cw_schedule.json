@@ -3124,5 +3124,403 @@
   "source": "https://ipsi.shyu.ac.kr/fro_end/html/dep_05/5000.php?pagetype=&bbs_idx=3429&pageno=1&pagekind=c&bbsid=helper_notice&cafeid=",
   "kind": "ok",
   "checked": "2026-12-21"
+ },
+ "강남대학교": {
+  "rounds": [
+   {
+    "r": "1차",
+    "d": "2026-12-24",
+    "t": "",
+    "m": "web"
+   },
+   {
+    "r": "2차",
+    "d": "2026-12-25",
+    "t": "",
+    "m": "web"
+   },
+   {
+    "r": "3차",
+    "d": "2026-12-26",
+    "t": "",
+    "m": "web"
+   },
+   {
+    "r": "4차",
+    "d": "2026-12-28",
+    "t": "",
+    "m": "phone"
+   },
+   {
+    "r": "5차(18시까지)",
+    "d": "2026-12-29",
+    "t": "",
+    "m": "phone"
+   }
+  ],
+  "board": null,
+  "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/강남대학교/강남대학교_2027학년도_수시모집요강.pdf",
+  "kind": "ok",
+  "checked": "2026-12-21"
+ },
+ "강서대학교": {
+  "rounds": [
+   {
+    "r": "1차",
+    "d": "2026-12-23",
+    "t": "20:00",
+    "m": "web"
+   },
+   {
+    "r": "2차",
+    "d": "2026-12-26",
+    "t": "15:00",
+    "m": "web"
+   },
+   {
+    "r": "3차~(수시)",
+    "d": "2026-12-28",
+    "t": "14:00",
+    "m": "phone"
+   }
+  ],
+  "board": "https://admission.gangseo.ac.kr",
+  "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/강서대학교/강서대학교_2027학년도_수시모집요강.pdf",
+  "kind": "ok",
+  "checked": "2026-12-21"
+ },
+ "서강대학교": {
+  "rounds": [
+   {
+    "r": "추가합격 발표 시작",
+    "d": "2026-12-24",
+    "t": "",
+    "m": "web"
+   },
+   {
+    "r": "통보 마감(18시)",
+    "d": "2026-12-29",
+    "t": "",
+    "m": "phone"
+   }
+  ],
+  "board": null,
+  "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/서강대학교/서강대학교_2027학년도_수시모집요강.pdf",
+  "kind": "period",
+  "checked": "2026-12-21"
+ },
+ "국민대학교": {
+  "rounds": [
+   {
+    "r": "1차",
+    "d": "2026-12-24",
+    "t": "15:00",
+    "m": "web"
+   },
+   {
+    "r": "2차",
+    "d": "2026-12-25",
+    "t": "15:00",
+    "m": "web"
+   },
+   {
+    "r": "3차",
+    "d": "2026-12-26",
+    "t": "15:00",
+    "m": "web"
+   },
+   {
+    "r": "4차",
+    "d": "2026-12-28",
+    "t": "15:00",
+    "m": "phone"
+   },
+   {
+    "r": "5차(최종)",
+    "d": "2026-12-29",
+    "t": "13:00",
+    "m": "phone"
+   }
+  ],
+  "board": "https://admission.kookmin.ac.kr/helper/notice.php",
+  "source": "https://admission.kookmin.ac.kr/helper/notice.php?ctype=view&no=1100",
+  "kind": "ok",
+  "checked": "2026-12-21"
+ },
+ "세종대학교": {
+  "rounds": [
+   {
+    "r": "추가합격 발표 시작",
+    "d": "2026-12-24",
+    "t": "",
+    "m": "web"
+   },
+   {
+    "r": "발표 마감(18시)",
+    "d": "2026-12-29",
+    "t": "",
+    "m": "phone"
+   }
+  ],
+  "board": "https://ipsi.sejong.ac.kr/ipsi/early/notice.do",
+  "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/세종대학교/세종대학교_2027학년도_수시모집요강.pdf",
+  "kind": "period",
+  "checked": "2026-12-21"
+ },
+ "명지대학교": {
+  "rounds": [
+   {
+    "r": "충원 발표 시작",
+    "d": "2026-12-24",
+    "t": "",
+    "m": "web"
+   },
+   {
+    "r": "충원 마감(18시)",
+    "d": "2026-12-29",
+    "t": "",
+    "m": "web"
+   }
+  ],
+  "board": "https://iphak.mju.ac.kr/pages/?p=9&b=B_1_1&cate=수시",
+  "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/명지대학교/명지대학교_2027학년도_수시모집요강.pdf",
+  "kind": "period",
+  "checked": "2026-12-21"
+ },
+ "성신여자대학교": {
+  "rounds": [
+   {
+    "r": "1차",
+    "d": "2026-12-24",
+    "t": "10:00",
+    "m": "web"
+   },
+   {
+    "r": "2차",
+    "d": "2026-12-25",
+    "t": "10:00",
+    "m": "web"
+   },
+   {
+    "r": "3차",
+    "d": "2026-12-26",
+    "t": "10:00",
+    "m": "web"
+   },
+   {
+    "r": "3차 이후~최종",
+    "d": "2026-12-28",
+    "t": "",
+    "m": "phone"
+   }
+  ],
+  "board": "https://ipsi.sungshin.ac.kr",
+  "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/성신여자대학교/성신여자대학교_2027학년도_수시모집요강.pdf",
+  "kind": "ok",
+  "checked": "2026-12-21"
+ },
+ "한성대학교": {
+  "rounds": [
+   {
+    "r": "1차",
+    "d": "2026-12-24",
+    "t": "10:00",
+    "m": "web"
+   },
+   {
+    "r": "2차",
+    "d": "2026-12-25",
+    "t": "16:00",
+    "m": "web"
+   },
+   {
+    "r": "3차",
+    "d": "2026-12-26",
+    "t": "16:00",
+    "m": "web"
+   },
+   {
+    "r": "4차",
+    "d": "2026-12-27",
+    "t": "16:00",
+    "m": "web"
+   },
+   {
+    "r": "개별통보",
+    "d": "2026-12-28",
+    "t": "13:00",
+    "m": "phone"
+   }
+  ],
+  "board": null,
+  "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/한성대학교/한성대학교_2027학년도_수시모집요강.pdf",
+  "kind": "ok",
+  "checked": "2026-12-21"
+ },
+ "대진대학교": {
+  "rounds": [
+   {
+    "r": "충원 발표 시작",
+    "d": "2026-12-24",
+    "t": "",
+    "m": "web"
+   },
+   {
+    "r": "통지 마감(18시)",
+    "d": "2026-12-29",
+    "t": "",
+    "m": "phone"
+   }
+  ],
+  "board": "http://admission.daejin.ac.kr",
+  "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/대진대학교/대진대학교_2027학년도_수시모집요강.pdf",
+  "kind": "period",
+  "checked": "2026-12-21"
+ },
+ "삼육대학교": {
+  "rounds": [
+   {
+    "r": "1차",
+    "d": "2026-12-24",
+    "t": "10:00",
+    "m": "web"
+   },
+   {
+    "r": "2차",
+    "d": "2026-12-25",
+    "t": "19:00",
+    "m": "web"
+   },
+   {
+    "r": "최종(18시 이전)",
+    "d": "2026-12-29",
+    "t": "",
+    "m": "web"
+   }
+  ],
+  "board": "http://ipsi.syu.ac.kr",
+  "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/삼육대학교/삼육대학교_2027학년도_수시모집요강.pdf",
+  "kind": "ok",
+  "checked": "2026-12-21"
+ },
+ "협성대학교": {
+  "rounds": [
+   {
+    "r": "충원 발표 시작",
+    "d": "2026-12-24",
+    "t": "",
+    "m": "web"
+   },
+   {
+    "r": "발표 마감(18시)",
+    "d": "2026-12-29",
+    "t": "",
+    "m": "phone"
+   }
+  ],
+  "board": null,
+  "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/협성대학교/협성대학교_2027학년도_수시모집요강.pdf",
+  "kind": "period",
+  "checked": "2026-12-21"
+ },
+ "한국체육대학교": {
+  "rounds": [
+   {
+    "r": "충원 통보 시작(홈페이지 15시 예정)",
+    "d": "2026-12-24",
+    "t": "15:00",
+    "m": "web"
+   },
+   {
+    "r": "충원 통보 마감",
+    "d": "2026-12-29",
+    "t": "",
+    "m": "phone"
+   }
+  ],
+  "board": "https://ipsi.knsu.ac.kr/ipsi/notice/notice.do",
+  "source": "https://ipsi.knsu.ac.kr/_res/knsu/ipsi/etc/KNSU2027susi.pdf",
+  "kind": "period",
+  "checked": "2026-12-21"
+ },
+ "성공회대학교": {
+  "rounds": [
+   {
+    "r": "추가합격 발표 시작",
+    "d": "2026-12-24",
+    "t": "10:00",
+    "m": "web"
+   },
+   {
+    "r": "발표 마감(18시)",
+    "d": "2026-12-29",
+    "t": "",
+    "m": "phone"
+   }
+  ],
+  "board": "http://enter.skhu.ac.kr",
+  "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/성공회대학교/성공회대학교_2027학년도_수시모집요강.pdf",
+  "kind": "period",
+  "checked": "2026-12-21"
+ },
+ "한경국립대학교": {
+  "rounds": [
+   {
+    "r": "충원 발표 시작",
+    "d": "2026-12-24",
+    "t": "",
+    "m": "web"
+   },
+   {
+    "r": "발표 마감(18시)",
+    "d": "2026-12-29",
+    "t": "",
+    "m": "phone"
+   }
+  ],
+  "board": null,
+  "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/한경국립대학교/한경국립대학교_2027학년도_수시모집요강.pdf",
+  "kind": "period",
+  "checked": "2026-12-21"
+ },
+ "장로회신학대학교": {
+  "rounds": [
+   {
+    "r": "충원 발표 시작",
+    "d": "2026-12-24",
+    "t": "14:00",
+    "m": "web"
+   },
+   {
+    "r": "통보 마감(18시)",
+    "d": "2026-12-29",
+    "t": "",
+    "m": "phone"
+   }
+  ],
+  "board": "https://www.puts.ac.kr/ipsi/db/db_admission_v1/sub.asp?m1=4&m2=1&m3=1",
+  "source": "https://www.puts.ac.kr/ipsi/db/db_admission_v1/",
+  "kind": "period",
+  "checked": "2026-12-21"
+ },
+ "서울기독대학교": {
+  "rounds": [
+   {
+    "r": "충원 발표 시작",
+    "d": "2026-12-24",
+    "t": "",
+    "m": "web"
+   },
+   {
+    "r": "충원 마감(18시)",
+    "d": "2026-12-29",
+    "t": "",
+    "m": "phone"
+   }
+  ],
+  "board": "https://admission.scu.ac.kr/main",
+  "source": "https://admission.scu.ac.kr (공지 #202611120003, 2027학년도 수시모집 최초 합격자 발표 안내)",
+  "kind": "period",
+  "checked": "2026-12-21"
  }
 }
