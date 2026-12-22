@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""수시 예비번호 조회 페이지의 충원 발표 점검 도우미.
+기준 자료는 susi-yebi-lookup.html 안의 CW_SCHED/CW_ACT 이고, 저장할 때 data/*.json 도 함께 맞춘다.
+
+  python3 -I tools/cw.py due [--now 2026-12-24T12:00]    지금 확인할 (대학, 차수) 목록
+  python3 -I tools/cw.py units "대학명"                    페이지의 전형유형|전형명|모집단위 표기
+  python3 -I tools/cw.py save "대학명" "차수" 파일.json    {"유형|전형명|모집단위": 인원 또는 "예비 12번까지"}
+  python3 -I tools/cw.py none "대학명" "차수"              확인했으나 공개된 학과별 자료 없음(이 차수만)
+  python3 -I tools/cw.py closed "대학명"                   개별 조회만 하는 대학(남은 차수 모두 점검 제외)
+  python3 -I tools/cw.py fail "대학명" "차수"              접속 실패 기록(2번 실패하면 목록에서 빠짐)
+  python3 -I tools/cw.py rounds "대학명" 파일.json 공지URL  공지로 확인한 일정 교체
+  python3 -I tools/cw.py verify                            페이지 자료가 깨지지 않았는지 확인
+"""
+import json, re, sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGE = ROOT / "susi-yebi-lookup.html"
+KST = timezone(timedelta(hours=9))
+START = datetime(2026, 12, 23, 17, 0, tzinfo=KST)
+END = datetime(2026, 12, 31, 0, 0, tzinfo=KST)
+
+def find(h, name):
+    key = f"const {name} = "
+    if h.count(key) != 1: sys.exit(f"{name} 위치를 찾지 못했습니다")
+    i = h.index(key) + len(key)
+    v, n = json.JSONDecoder().raw_decode(h[i:])
+    return v, i, i + n
+
+def load():
+    h = PAGE.read_text(encoding="utf-8")
+    return h, find(h, "D")[0], find(h, "CW_SCHED")[0], find(h, "CW_ACT")[0]
+
+def store(h, S, A):
+    for name, v in (("CW_SCHED", S), ("CW_ACT", A)):
+        _, a, b = find(h, name)
+        h = h[:a] + json.dumps(v, ensure_ascii=False).replace("</", "<\\/") + h[b:]
+    PAGE.write_text(h, encoding="utf-8")
+    for f, v in (("cw_schedule", S), ("cw_actual", A)):
+        (ROOT / "data" / f"{f}.json").write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
+
+def when(r):  # 시각이 없는 차수는 그날 18시에 확인
+    return datetime.fromisoformat(f"{r['d']}T{r['t'] or '18:00'}:00+09:00")
+
+def need(S, u, r=None):
+    if u not in S: sys.exit(f"일정에 없는 대학: {u}")
+    if r is not None and r not in [x["r"] for x in S[u]["rounds"]]:
+        sys.exit(f"{u}에 없는 차수: {r} / 있는 차수: {[x['r'] for x in S[u]['rounds']]}")
+
+def done(A, u, r):
+    L = A.setdefault("_done", [])
+    if f"{u}|{r}" not in L: L.append(f"{u}|{r}")
+
+def main(a):
+    if not a: sys.exit(__doc__)
+    h, D, S, A = load()
+    c = a[0]
+    if c == "due":
+        now = datetime.now(KST)
+        if "--now" in a: now = datetime.fromisoformat(a[a.index("--now") + 1]).replace(tzinfo=KST)
+        out = []
+        if START <= now < END:
+            rows = {}
+            for r in D["rows"]: rows[r[0]] = rows.get(r[0], 0) + 1
+            for u, s in S.items():
+                if u not in rows or u in A.get("_closed", []): continue
+                L = [r["r"] for r in s["rounds"] if r["m"] != "phone" and "마감" not in r["r"]
+                     and when(r) + timedelta(minutes=20) <= now
+                     and f"{u}|{r['r']}" not in A.get("_done", []) and A.get("_fail", {}).get(f"{u}|{r['r']}", 0) < 2]
+                if L: out.append({"대학": u, "차수": L, "학과수": rows[u], "kind": s.get("kind"), "board": s.get("board"), "source": s.get("source")})
+            out.sort(key=lambda x: -x["학과수"])
+        print(json.dumps({"지금": now.strftime("%Y-%m-%d %H:%M"), "대학수": len(out), "목록": out}, ensure_ascii=False, indent=1))
+        return
+    if c == "units":
+        need(S, a[1])
+        print("\n".join(sorted({f"{r[1]}|{r[2]}|{r[3]}" for r in D["rows"] if r[0] == a[1]})))
+        return
+    if c == "verify":
+        bad = [k for k in A if not k.startswith("_") and len(k.split("|")) != 4]
+        for u, s in S.items():
+            for r in s["rounds"]:
+                if not re.fullmatch(r"202[67]-\d\d-\d\d", r["d"]) or not re.fullmatch(r"(\d\d:\d\d)?", r["t"]) or r["m"] not in ("web", "phone", ""): bad.append(u)
+        print("errors", bad, "| 대학", len(S), "| 인원 기록", len([k for k in A if not k.startswith('_')]))
+        sys.exit(1 if bad else 0)
+    if c == "save":
+        u, r = a[1], a[2]; need(S, u, r)
+        new = json.loads(Path(a[3]).read_text(encoding="utf-8"))
+        ok = {f"{x[1]}|{x[2]}|{x[3]}" for x in D["rows"] if x[0] == u}
+        if not new: sys.exit("내용이 없습니다. 자료가 없으면 none 을 쓰세요")
+        for k, v in new.items():
+            if k not in ok: sys.exit(f"페이지에 없는 표기: {k} (아무것도 저장하지 않음)")
+            if not (type(v) is int and 0 <= v <= 500 or isinstance(v, str) and re.fullmatch(r"예비 \d{1,3}번까지", v)):
+                sys.exit(f"값이 잘못됨: {k} = {v!r}")
+        for k, v in new.items(): A.setdefault(f"{u}|{k}", {})[r] = v
+        done(A, u, r)
+    elif c == "none":
+        need(S, a[1], a[2]); done(A, a[1], a[2])
+    elif c == "closed":
+        need(S, a[1]); L = A.setdefault("_closed", []); a[1] in L or L.append(a[1])
+    elif c == "fail":
+        need(S, a[1], a[2]); F = A.setdefault("_fail", {}); k = f"{a[1]}|{a[2]}"; F[k] = F.get(k, 0) + 1
+    elif c == "rounds":
+        need(S, a[1]); rs = json.loads(Path(a[2]).read_text(encoding="utf-8"))
+        for r in rs:
+            if set(r) != set("rdtm") or not re.fullmatch(r"2026-12-(2[3-9]|3[01])", r["d"]) or not re.fullmatch(r"(\d\d:\d\d)?", r["t"]) or r["m"] not in ("web", "phone", ""):
+                sys.exit(f"일정 형식 오류: {r}")
+        S[a[1]].update(rounds=rs, source=a[3], kind="ok", basis="공지", checked=datetime.now(KST).strftime("%Y-%m-%d"))
+    else: sys.exit(__doc__)
+    store(h, S, A); print("저장됨:", *a[:3])
+
+main(sys.argv[1:])

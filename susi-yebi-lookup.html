@@ -810,7 +810,7 @@ function norm(r, kind, src){
   const dash = v == null && kind !== "all";
   let est = kind === "all" ? null : dash ? 0 : (kind === "rate" ? Math.round((mo||0) * v / 100) : Math.round(v));
   return {u,c,j,unit,mo,ji,v,k:kind,src,dash,est,mo27: mo27 ?? null, rt27: rt27 ?? null, pr: pr || null,
-    cw: (CW_ACT[u+"|"+c+"|"+unit] || null), cwSched: (CW_SCHED[u] || null),
+    cw: (CW_ACT[u+"|"+c+"|"+j+"|"+unit] || null), cwSched: (CW_SCHED[u] || null),
     rt: mo && ji != null ? ji/mo : null,
     rate: mo && est != null ? est/mo*100 : null};
 }
@@ -915,7 +915,7 @@ function cellCW(r){
   if (!passed.length) return `<td class="r cw"><div class="cwcell cwpending">발표 예정<br>${fmtRoundDT(rounds[0])}~</div></td>`;
   const lines = passed.map(rr => {
     const n = act[rr.r];
-    if (n != null) return `<div class="cwr">${esc(rr.r)} <b>${fmt(n)}명</b></div>`;
+    if (n != null) return `<div class="cwr">${esc(rr.r)} <b>${typeof n==="string"?esc(n):fmt(n)+"명"}</b></div>`;
     if (rr.m === "phone") return `<div class="cwr cwpending">${esc(rr.r)} 전화 통보 중</div>`;
     return `<div class="cwr cwpending">${esc(rr.r)} 집계 중</div>`;
   }).join("");
