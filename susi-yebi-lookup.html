@@ -611,6 +611,18 @@ th.cw,td.cw{min-width:150px}
 .cwcell .cwwait{color:var(--rust);font-weight:700;margin-top:2px}
 .cwcell .cwpending{color:var(--ink3)}
 @media print{th.cw,td.cw,.cwband{display:none!important}}
+.notes-fold{margin-top:32px}
+.nf-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nf-tab{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:16px 20px;border:0;border-radius:var(--radius);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:700;letter-spacing:-.02em;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.nf-tab:hover{background:var(--surface2)}
+.nf-tab:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.nf-tab i{flex:none;width:8px;height:8px;margin-top:-4px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg);transition:transform .2s}
+.nf-tab[aria-expanded="true"],.nf-tab[aria-expanded="true"]:hover{color:var(--cobalt);background:var(--surface)}
+.nf-tab[aria-expanded="true"] i{transform:rotate(-135deg);margin-top:4px;border-color:var(--cobalt)}
+.nf-body{margin-top:12px}
+@media (max-width:860px){.nf-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.nf-tab{padding:14px 16px;font-size:14px}}
+@media print{.notes-fold{display:none!important}}
 </style>
 </head>
 <body>
@@ -707,22 +719,21 @@ th.cw,td.cw{min-width:150px}
     </a>
     </div>
 
-    <div class="notes">
-      <div class="note"><h3>예비 도달 숫자 읽는 법</h3>
-        <ul>
+    <div class="notes-fold">
+      <div class="nf-tabs"><button type="button" class="nf-tab" id="nft-0" aria-expanded="false" aria-controls="nf-0"><span>예비 도달 숫자 읽는 법</span><i aria-hidden="true"></i></button><button type="button" class="nf-tab" id="nft-1" aria-expanded="false" aria-controls="nf-1"><span>2027 경쟁률 열</span><i aria-hidden="true"></i></button><button type="button" class="nf-tab" id="nft-2" aria-expanded="false" aria-controls="nf-2"><span>상담할 때 주의할 점</span><i aria-hidden="true"></i></button><button type="button" class="nf-tab" id="nft-3" aria-expanded="false" aria-controls="nf-3"><span>수록 범위</span><i aria-hidden="true"></i></button></div>
+      <div class="note nf-body" id="nf-0" role="region" aria-labelledby="nft-0" hidden><ul>
           <li><b>공개 순위</b>: 대학이 마지막 충원 합격자의 예비번호를 공개한 값입니다. 가장 정확합니다.</li>
           <li><b>충원 인원</b>: 추가합격한 인원 수입니다. 예비번호가 돈 범위와 거의 같습니다.</li>
           <li><b>충원율 환산</b>: 대학이 충원율만 공개한 경우 모집인원 × 충원율로 계산한 추정치입니다.</li>
           <li><b>2027 예상 추합</b>: 실제 결과가 아닌 <b>예측</b>입니다. 가운데 값보다 범위를 보세요. 실제 추합이 범위 안에 드는 경우가 열에 여덟 번 정도입니다.</li>
         </ul></div>
-      <div class="note"><h3>2027 경쟁률 열</h3><p>올해(2027학년도) 수시 모집인원과 경쟁률을 대학·전형·학과명으로 작년 자료와 연결했습니다. 받은 경쟁률 엑셀에 없던 숙명여대, 단국대(죽전·천안), 선문대, 가야대, 교육대학 7곳(서울·경인·공주·청주·춘천·진주·부산), 감리교신학대는 진학어플라이·유웨이 마감 경쟁률 페이지에서, 창신대, 동양대, 아신대, 한국성서대는 각 대학 입학처 경쟁률 페이지에서 보충했습니다. 이름이 정확히 같지 않은데 모집인원이 크게 다르면 다른 전형으로 보고 연결하지 않았습니다. ▲는 작년보다 높아진 값, ▼는 낮아진 값입니다. 전형명이 바뀌었거나 학과가 통합·분리되어 짝을 찾지 못한 경우와 2027 자료에 없는 대학은 '-'로 표시됩니다.</p></div>
-      <div class="note"><h3>상담할 때 주의할 점</h3>
-        <ul>
+      <div class="note nf-body" id="nf-1" role="region" aria-labelledby="nft-1" hidden><p>올해(2027학년도) 수시 모집인원과 경쟁률을 대학·전형·학과명으로 작년 자료와 연결했습니다. 받은 경쟁률 엑셀에 없던 숙명여대, 단국대(죽전·천안), 선문대, 가야대, 교육대학 7곳(서울·경인·공주·청주·춘천·진주·부산), 감리교신학대는 진학어플라이·유웨이 마감 경쟁률 페이지에서, 창신대, 동양대, 아신대, 한국성서대는 각 대학 입학처 경쟁률 페이지에서 보충했습니다. 이름이 정확히 같지 않은데 모집인원이 크게 다르면 다른 전형으로 보고 연결하지 않았습니다. ▲는 작년보다 높아진 값, ▼는 낮아진 값입니다. 전형명이 바뀌었거나 학과가 통합·분리되어 짝을 찾지 못한 경우와 2027 자료에 없는 대학은 '-'로 표시됩니다.</p></div>
+      <div class="note nf-body" id="nf-2" role="region" aria-labelledby="nft-2" hidden><ul>
           <li>등록 포기, 결격, 동점자 처리 때문에 실제 예비번호와 몇 번 차이 날 수 있습니다.</li>
           <li>2027학년도 모집인원, 수능최저, 전형 방법이 바뀐 학과는 작년 결과를 그대로 적용하기 어렵습니다.</li>
           <li>모집인원이 적은 학과는 해마다 충원 폭이 크게 흔들립니다.</li>
         </ul></div>
-      <div class="note"><h3>수록 범위</h3><div>
+      <div class="note nf-body" id="nf-3" role="region" aria-labelledby="nft-3" hidden><div>
         <p>대학이 공개한 2026학년도 수시 입시결과 PDF에서 표를 직접 읽어 수록했습니다. 입결을 이미지로만 공개한 대학과 충원 정보를 싣지 않은 대학은 '대학 목록' 탭에 따로 표시했습니다. 정시·실기·특기자 결과는 제외했습니다. 2027학년도 수시 합격자 발표는 12월 18일까지이고 충원 합격은 12월 말까지 이어지므로, 올해 충원 결과는 대학이 공개한 뒤에 반영할 수 있습니다. 대학이 직접 공개한 입결 PDF가 없거나 충원 정보가 부족한 대학은 대학어디가에 공개된 2026학년도 충원 인원(학점나비 재수록 자료)을 기준으로 했고, 이 경우 지원인원은 모집인원 × 경쟁률로 계산한 값입니다.</p><p class="method"><b>2027 예상 추합 계산 방법</b>: 그 학과의 2026학년도 충원율과 같은 대학·같은 전형의 평균 충원율을 섞어 2027학년도 모집인원에 곱했습니다(모집인원이 아직 없으면 2026 모집 기준). 110개 대학은 2028 수시 상담시스템에 있는 2024·2025학년도 추합까지 함께 썼습니다. 모집인원이 많을수록 그 학과 자신의 기록을 더 믿도록 섞었습니다. 섞는 비율과 범위의 폭은 2024·2025학년도 자료로 2026학년도를 맞혀 보는 방식으로 정했고, 이때 실제와의 차이는 절반의 학과에서 3번 이내였고 실제 값이 범위 안에 든 비율은 약 80%였습니다. 경쟁률은 충원과 거의 관계가 없어 계산에 넣지 않았습니다. 수능최저·전형 방법이 바뀐 학과, 모집인원이 적은 학과는 예측이 크게 빗나갈 수 있습니다.</p><p class="src">자료 기준일 2026년 12월 12일. 2026학년도 충원 결과는 각 대학 입학처 수시 입시결과와 대학어디가(학점나비 재수록), 2027학년도 경쟁률은 받은 경쟁률 엑셀과 진학어플라이·유웨이·대학 입학처의 마감 경쟁률입니다.</p></div></div>
     </div>
   </section>
@@ -769,7 +780,7 @@ th.cw,td.cw{min-width:150px}
 <footer>
   <div class="foot-in">
     <div class="foot-made">made by Hbujang</div>
-    <div class="foot-copy">ALL RIGHTS RESERVED. 이 자료의 저작권은 저동고 3학년부 황부장에게 있습니다.</div>
+    <div class="foot-copy">&copy; 2026 Hwangbujang, 3rd Grade Department, Jeodong High School. ALL RIGHTS RESERVED.</div>
   </div>
 </footer>
 
@@ -1189,6 +1200,11 @@ let savedShown = null;
 window.addEventListener("beforeprint", () => { savedShown = st.shown; st.shown = 1e9; render(); });
 window.addEventListener("afterprint", () => { if (savedShown) { st.shown = savedShown; render(); } });
 document.getElementById("printBtn").addEventListener("click", () => window.print());
+document.querySelectorAll(".nf-tab").forEach(btn => btn.addEventListener("click", () => {
+  const open = btn.getAttribute("aria-expanded") === "true";
+  document.querySelectorAll(".nf-tab").forEach(b => { b.setAttribute("aria-expanded", "false"); document.getElementById(b.getAttribute("aria-controls")).hidden = true; });
+  if (!open) { btn.setAttribute("aria-expanded", "true"); document.getElementById(btn.getAttribute("aria-controls")).hidden = false; }
+}));
 /* 조회 통계: 대학·전형·학과 검색어만 구글 시트로 보냄(이름·연락처 등 개인정보 없음). 같은 브라우저의 같은 항목은 하루 한 번만 셈 */
 (function(){
   const URL = "https://script.google.com/macros/s/AKfycbwd9va-hLF2WuejiO_8q5KMKPyKPxpoYTu5yFNN50dszbl_06fCwkv-rY8R8MjIEg6n/exec"; if (!URL) return;
