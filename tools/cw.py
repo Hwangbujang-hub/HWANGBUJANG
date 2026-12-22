@@ -9,6 +9,7 @@
   python3 -I tools/cw.py closed "대학명"                   개별 조회만 하는 대학(남은 차수 모두 점검 제외)
   python3 -I tools/cw.py fail "대학명" "차수"              접속 실패 기록(2번 실패하면 목록에서 빠짐)
   python3 -I tools/cw.py rounds "대학명" 파일.json 공지URL  공지로 확인한 일정 교체
+  python3 -I tools/cw.py pc                                PC 크롬으로 볼 목록(실패한 차수, 일정이 빈 대학)
   python3 -I tools/cw.py verify                            페이지 자료가 깨지지 않았는지 확인
 """
 import json, re, sys
@@ -72,6 +73,18 @@ def main(a):
             out.sort(key=lambda x: -x["학과수"])
         print(json.dumps({"지금": now.strftime("%Y-%m-%d %H:%M"), "대학수": len(out), "목록": out}, ensure_ascii=False, indent=1))
         return
+    if c == "pc":
+        rows = {}
+        for r in D["rows"]: rows[r[0]] = rows.get(r[0], 0) + 1
+        now = datetime.now(KST); F, M = {}, []
+        if START <= now < END or "--force" in a:
+            for k in A.get("_fail", {}):
+                u, r = k.split("|", 1)
+                if k not in A.get("_done", []) and u in S and u not in A.get("_closed", []) and r in [x["r"] for x in S[u]["rounds"]]:
+                    F.setdefault(u, []).append(r)
+            M = sorted(({"대학": d["n"], "학과수": rows[d["n"]], "입학처": d["u"]} for d in D["dirs"] if d["n"] in rows and d["n"] not in S), key=lambda x: -x["학과수"])
+        print(json.dumps({"읽지못한결과": [{"대학": u, "차수": L, "board": S[u].get("board"), "source": S[u].get("source")} for u, L in F.items()], "일정없는대학": M}, ensure_ascii=False, indent=1))
+        return
     if c == "units":
         need(S, a[1])
         print("\n".join(sorted({f"{r[1]}|{r[2]}|{r[3]}" for r in D["rows"] if r[0] == a[1]})))
@@ -101,7 +114,9 @@ def main(a):
     elif c == "fail":
         need(S, a[1], a[2]); F = A.setdefault("_fail", {}); k = f"{a[1]}|{a[2]}"; F[k] = F.get(k, 0) + 1
     elif c == "rounds":
-        need(S, a[1]); rs = json.loads(Path(a[2]).read_text(encoding="utf-8"))
+        if a[1] not in {d["n"] for d in D["dirs"]}: sys.exit(f"페이지에 없는 대학: {a[1]}")
+        S.setdefault(a[1], {"board": None}); rs = json.loads(Path(a[2]).read_text(encoding="utf-8"))
+        if not rs or len({r["r"] for r in rs}) != len(rs): sys.exit("차수가 없거나 겹칩니다")
         for r in rs:
             if set(r) != set("rdtm") or not re.fullmatch(r"2026-12-(2[3-9]|3[01])", r["d"]) or not re.fullmatch(r"(\d\d:\d\d)?", r["t"]) or r["m"] not in ("web", "phone", ""):
                 sys.exit(f"일정 형식 오류: {r}")
