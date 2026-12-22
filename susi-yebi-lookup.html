@@ -1187,6 +1187,31 @@ let savedShown = null;
 window.addEventListener("beforeprint", () => { savedShown = st.shown; st.shown = 1e9; render(); });
 window.addEventListener("afterprint", () => { if (savedShown) { st.shown = savedShown; render(); } });
 document.getElementById("printBtn").addEventListener("click", () => window.print());
+/* 조회 통계: 대학·전형·학과 검색어만 구글 시트로 보냄(이름·연락처 등 개인정보 없음). 같은 브라우저의 같은 항목은 하루 한 번만 셈 */
+(function(){
+  const URL = "https://script.google.com/macros/s/AKfycbwd9va-hLF2WuejiO_8q5KMKPyKPxpoYTu5yFNN50dszbl_06fCwkv-rY8R8MjIEg6n/exec"; if (!URL) return;
+  const day = new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+  let seen = {};
+  try { const o = JSON.parse(localStorage.getItem("hbj_stat") || "{}"); if (o.d === day) seen = o.s || {}; } catch(e){}
+  function send(t, u, j, q){
+    u = String(u||"").slice(0,60); j = String(j||"").slice(0,60); q = String(q||"").trim().slice(0,40);
+    const k = t+"|"+u+"|"+j+"|"+q; if (seen[k]) return; seen[k] = 1;
+    try { localStorage.setItem("hbj_stat", JSON.stringify({d:day, s:seen})); } catch(e){}
+    try { fetch(URL, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({t:t, u:u, j:j, q:q})}); } catch(e){}
+  }
+  const qok = s => s.trim().replace(/\s+/g,"").length >= 2;
+  let timer = null;
+  function check(){
+    if (st.mode === "dept") { if (qok(st.q)) send("학과검색", "", "", st.q); return; }
+    if (!st.u) return;
+    send("대학", st.u, "", "");
+    if (st.j) send("전형", st.u, st.j.replace("|","·"), "");
+    if (qok(st.uq)) send("대학내학과", st.u, "", st.uq);
+  }
+  const _render = render;
+  render = function(){ const r = _render.apply(this, arguments); clearTimeout(timer); timer = setTimeout(check, 1500); return r; };
+})();
+
 document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-controls", "tab-" + b.dataset.tab));
 rebuild(); render(); setBarH();
 </script>
