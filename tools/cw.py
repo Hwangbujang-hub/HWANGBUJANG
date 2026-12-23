@@ -4,7 +4,7 @@
 
   python3 -I tools/cw.py due [--now 2026-12-24T12:00]    지금 확인할 (대학, 차수) 목록
   python3 -I tools/cw.py units "대학명"                    페이지의 전형유형|전형명|모집단위 표기
-  python3 -I tools/cw.py save "대학명" "차수" 파일.json    {"유형|전형명|모집단위": 인원 또는 "예비 12번까지"}
+  python3 -I tools/cw.py save "대학명" "차수" 파일.json    {"유형|전형명|모집단위": 인원, "예비 12번까지", 또는 세부전공별 "컴퓨터과학과 7명 · 인공지능학과 6명"}
   python3 -I tools/cw.py none "대학명" "차수"              확인했으나 공개된 학과별 자료 없음(이 차수만)
   python3 -I tools/cw.py closed "대학명"                   개별 조회만 하는 대학(남은 차수 모두 점검 제외)
   python3 -I tools/cw.py fail "대학명" "차수"              접속 실패 기록(2번 실패하면 목록에서 빠짐)
@@ -103,7 +103,9 @@ def main(a):
         if not new: sys.exit("내용이 없습니다. 자료가 없으면 none 을 쓰세요")
         for k, v in new.items():
             if k not in ok: sys.exit(f"페이지에 없는 표기: {k} (아무것도 저장하지 않음)")
-            if not (type(v) is int and 0 <= v <= 500 or isinstance(v, str) and re.fullmatch(r"예비 \d{1,3}번까지", v)):
+            # 세부전공별 인원(학부 통합모집 단위): "컴퓨터과학과 7명 · 인공지능학과 6명"
+            if not (type(v) is int and 0 <= v <= 500 or isinstance(v, str) and (re.fullmatch(r"예비 \d{1,3}번까지", v)
+                    or re.fullmatch(r"[가-힣A-Za-z]+ \d{1,3}명( · [가-힣A-Za-z]+ \d{1,3}명)+", v))):
                 sys.exit(f"값이 잘못됨: {k} = {v!r}")
         for k, v in new.items(): A.setdefault(f"{u}|{k}", {})[r] = v
         done(A, u, r)
