@@ -722,7 +722,7 @@ th.cw,td.cw{min-width:150px}
       <div class="cover-head">
         <h2>수록 대학 <b class="num" id="cvN"></b>개</h2>
         <p>아래 대학만 조회됩니다. 대학명을 누르면 그 대학의 전형별 결과가 나옵니다.</p>
-        <p class="cwkey">대학 이름이 <b class="st-on" data-cwkey>파란색</b>이면 2027 충원 발표가 시작된 대학, <b class="st-done" data-cwkey>빨간색</b>이면 마지막 충원 발표 일정까지 끝난 대학입니다. 발표 일정 기준입니다.</p>
+        <p class="cwkey">대학 이름이 <b class="st-on" data-cwkey>파란색</b>이면 2027 충원 결과가 이 페이지에 올라온 대학, <b class="st-done" data-cwkey>빨간색</b>이면 마지막 충원 발표 일정까지 끝난 대학입니다. 발표 시각이 지났어도 결과가 아직 올라오지 않은 대학은 색이 없습니다.</p>
       </div>
       <div class="chips collapsed" id="cvChips"></div>
       <button class="txt-btn more-chips" id="cvMore" aria-expanded="false">수록 대학 전체 보기</button>
@@ -845,8 +845,9 @@ function norm(r, kind, src){
     rt: mo && ji != null ? ji/mo : null,
     rate: mo && est != null ? est/mo*100 : null};
 }
-/* 충원 발표 상태: 첫 충원 차수 시각이 지나면 on, 마지막 차수 날이 다 지나면 done.
+/* 충원 발표 상태: 첫 충원 차수 시각이 지나고 실제 결과가 하나라도 기록되면 on, 마지막 차수 날이 다 지나면 done.
    마지막 차수가 '이후'처럼 끝이 열려 있으면 수시 충원 마감일(12/29)이 지나야 done */
+const CW_HAS = new Set(Object.keys(CW_ACT).filter(k => !k.startsWith("_")).map(k => k.split("|")[0]));
 function cwStatus(u){
   const s = CW_SCHED[u]; if (!s) return "";
   const rs = s.rounds.filter(rr => !/최초/.test(rr.r)); if (!rs.length) return "";
@@ -856,14 +857,14 @@ function cwStatus(u){
   const open = rs.length === 1 || /이후|~|시작|전체|N차|실시간|수시/.test(last.r);
   const endDay = open && last.d < "2026-12-29" ? "2026-12-29" : last.d;
   if (now > t(endDay, "23:59")) return "done";
-  return rs.some(rr => now >= t(rr.d, rr.t || "00:00")) ? "on" : "";
+  return CW_HAS.has(u) && rs.some(rr => now >= t(rr.d, rr.t || "00:00")) ? "on" : "";
 }
 function paintCW(root){
   const memo = {};
   (root || document).querySelectorAll("[data-cw]").forEach(el => {
     const u = el.dataset.cw, s = u in memo ? memo[u] : (memo[u] = cwStatus(u));
     el.classList.toggle("st-on", s === "on"); el.classList.toggle("st-done", s === "done");
-    if (s) el.title = s === "on" ? "충원 발표가 시작된 대학" : "마지막 충원 발표 일정까지 끝난 대학"; else el.removeAttribute("title");
+    if (s) el.title = s === "on" ? "2027 충원 결과가 올라온 대학" : "마지막 충원 발표 일정까지 끝난 대학"; else el.removeAttribute("title");
   });
 }
 setInterval(() => paintCW(), 60000);
