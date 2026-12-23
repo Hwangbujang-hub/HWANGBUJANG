@@ -1454,8 +1454,8 @@
   "rounds": [
    {
     "r": "1차 충원",
-    "d": "2026-12-23",
-    "t": "21:00",
+    "d": "2026-12-24",
+    "t": "09:00",
     "m": "web"
    },
    {
@@ -1490,16 +1490,17 @@
    }
   ],
   "board": "https://oku.korea.ac.kr/oku/cms/FR_CON/index.do?MENU_ID=750",
-  "source": "https://oku.korea.ac.kr/oku/cms/FR_BBS_CON/BoardView.do?MENU_ID=750&CONTENTS_NO=&SITE_NO=2&BOARD_SEQ=5&BBS_SEQ=1828",
+  "source": "https://oku.korea.ac.kr/oku/cms/FR_BBS_CON/BoardView.do?MENU_ID=750&CONTENTS_NO=&SITE_NO=2&BOARD_SEQ=5&BBS_SEQ=1831",
   "kind": "ok",
-  "checked": "2026-12-21"
+  "checked": "2026-12-23",
+  "basis": "공지"
  },
  "연세대학교": {
   "rounds": [
    {
     "r": "1차 충원",
-    "d": "2026-12-23",
-    "t": "20:00",
+    "d": "2026-12-24",
+    "t": "00:00",
     "m": "web"
    },
    {
@@ -1534,9 +1535,10 @@
    }
   ],
   "board": "https://admission.yonsei.ac.kr/seoul/admission/html/rolling/notice.asp",
-  "source": "https://www2.yonsei.ac.kr/entrance/2027/susi/upload/2027학년도_수시모집_문서등록_1217.pdf",
+  "source": "https://www2.yonsei.ac.kr/entrance/2027/susi/upload/2027학년도_수시모집_문서등록_1223.pdf",
   "kind": "ok",
-  "checked": "2026-12-21"
+  "checked": "2026-12-23",
+  "basis": "공지"
  },
  "경희대학교": {
   "rounds": [
@@ -1785,9 +1787,9 @@
  "숙명여자대학교": {
   "rounds": [
    {
-    "r": "충원 1차",
-    "d": "2026-12-23",
-    "t": "23:00",
+    "r": "충원 1차(시각 변경, 확인 중)",
+    "d": "2026-12-24",
+    "t": "",
     "m": "web"
    },
    {
@@ -1810,9 +1812,10 @@
    }
   ],
   "board": "https://admission.sookmyung.ac.kr/admission/html/rolling/notice.asp",
-  "source": "https://admission.sookmyung.ac.kr/admission/html/rolling/noticeView.asp?p_board_idx=54942",
+  "source": "https://admission.sookmyung.ac.kr/admission/html/rolling/notice.asp",
   "kind": "ok",
-  "checked": "2026-12-21"
+  "checked": "2026-12-23",
+  "basis": "공지"
  },
  "광운대학교": {
   "rounds": [
