@@ -625,6 +625,30 @@ th.cw,td.cw{min-width:150px}
 @media (max-width:860px){.nf-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.nf-tab{padding:14px 16px;font-size:14px}}
 @media print{.notes-fold{display:none!important}}
+/* 대학명·학과명 바로 찾기, 충원 발표 상태 색 */
+.toprow{justify-content:flex-start;align-items:flex-end}
+.tfind{flex:1 1 280px;max-width:440px;min-width:0}
+.tfind[hidden]{display:none}
+.ulist{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-height:148px;overflow-y:auto;padding:2px}
+.ulist[hidden]{display:none}
+.uopt{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:var(--radius-s);background:var(--surface);font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.uopt small{font-size:12px;font-weight:500;color:var(--ink3)}
+.uopt:hover,.uopt.on{border-color:var(--fill)}
+.uopt.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--fill) 22%,transparent)}
+.unone{font-size:13px;color:var(--ink2);line-height:1.6}
+.unone a{color:var(--cobalt);font-weight:600}
+.f-dept{grid-template-columns:auto 160px}
+:is(h2,b,a,span,button,option).st-on[data-cw]{color:var(--cobalt)}
+:is(h2,b,a,span,button,option).st-done[data-cw]{color:var(--rust)}
+.chip[aria-pressed="true"][data-cw]{color:var(--surface)}
+.cwkey b{font-weight:700}
+.cwkey .st-on{color:var(--cobalt)}
+.cwkey .st-done{color:var(--rust)}
+@media (max-width:900px){
+  .tfind{flex-basis:100%;max-width:none}
+  .f-dept{grid-template-columns:1fr}
+  .f-dept .field{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -666,7 +690,12 @@ th.cw,td.cw{min-width:150px}
       <div class="seg mode" id="modeSeg" role="tablist" aria-label="찾는 방식">
         <button aria-pressed="true" data-m="univ">대학으로 찾기</button><button aria-pressed="false" data-m="dept">학과로 찾기</button>
       </div>
+      <div class="field tfind" id="tfU"><label for="uFind">대학명</label>
+        <input class="input" id="uFind" type="search" placeholder="대학명 일부, 예: 경희, 부산" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="uList"></div>
+      <div class="field tfind" id="tfD" hidden><label for="q">학과명</label>
+        <input class="input" id="q" type="search" placeholder="예: 화학, 컴퓨터, 간호, 경영" autocomplete="off"></div>
     </div>
+    <div class="ulist" id="uList" role="listbox" aria-label="대학명 검색 결과" hidden></div>
     <div class="frow f-univ" id="fUniv">
       <div class="field"><label for="uSel"><i class="stepn" aria-hidden="true">1</i>대학</label>
         <select class="select" id="uSel"><option value="">대학을 고르세요</option></select></div>
@@ -676,8 +705,6 @@ th.cw,td.cw{min-width:150px}
         <input class="input" id="uq" type="search" placeholder="학과명 일부, 예: 컴퓨터" autocomplete="off"></div>
     </div>
     <div class="frow f-dept" id="fDept" hidden>
-      <div class="field"><label for="q">학과명</label>
-        <input class="input" id="q" type="search" placeholder="예: 화학, 컴퓨터, 간호, 경영" autocomplete="off"></div>
       <div class="field f-cat"><label>전형 구분</label>
         <div class="seg" id="catSeg">
           <button aria-pressed="true" data-c="">전체</button><button aria-pressed="false" data-c="교과">교과</button><button aria-pressed="false" data-c="종합">종합</button><button aria-pressed="false" data-c="논술">논술</button>
@@ -694,6 +721,7 @@ th.cw,td.cw{min-width:150px}
       <div class="cover-head">
         <h2>수록 대학 <b class="num" id="cvN"></b>개</h2>
         <p>아래 대학만 조회됩니다. 대학명을 누르면 그 대학의 전형별 결과가 나옵니다.</p>
+        <p class="cwkey">대학 이름이 <b class="st-on" data-cwkey>파란색</b>이면 2027 충원 발표가 시작된 대학, <b class="st-done" data-cwkey>빨간색</b>이면 마지막 충원 발표 일정까지 끝난 대학입니다. 발표 일정 기준입니다.</p>
       </div>
       <div class="chips collapsed" id="cvChips"></div>
       <button class="txt-btn more-chips" id="cvMore" aria-expanded="false">수록 대학 전체 보기</button>
@@ -816,6 +844,28 @@ function norm(r, kind, src){
     rt: mo && ji != null ? ji/mo : null,
     rate: mo && est != null ? est/mo*100 : null};
 }
+/* 충원 발표 상태: 첫 충원 차수 시각이 지나면 on, 마지막 차수 날이 다 지나면 done.
+   마지막 차수가 '이후'처럼 끝이 열려 있으면 수시 충원 마감일(12/29)이 지나야 done */
+function cwStatus(u){
+  const s = CW_SCHED[u]; if (!s) return "";
+  const rs = s.rounds.filter(rr => !/최초/.test(rr.r)); if (!rs.length) return "";
+  const t = (d, hm) => new Date(d + "T" + hm + ":00+09:00").getTime();
+  const now = Date.now();
+  const last = rs.reduce((a, b) => (b.d + (b.t || "")) > (a.d + (a.t || "")) ? b : a);
+  const open = rs.length === 1 || /이후|~|시작|전체|N차|실시간|수시/.test(last.r);
+  const endDay = open && last.d < "2026-12-29" ? "2026-12-29" : last.d;
+  if (now > t(endDay, "23:59")) return "done";
+  return rs.some(rr => now >= t(rr.d, rr.t || "00:00")) ? "on" : "";
+}
+function paintCW(root){
+  const memo = {};
+  (root || document).querySelectorAll("[data-cw]").forEach(el => {
+    const u = el.dataset.cw, s = u in memo ? memo[u] : (memo[u] = cwStatus(u));
+    el.classList.toggle("st-on", s === "on"); el.classList.toggle("st-done", s === "done");
+    if (s) el.title = s === "on" ? "충원 발표가 시작된 대학" : "마지막 충원 발표 일정까지 끝난 대학"; else el.removeAttribute("title");
+  });
+}
+setInterval(() => paintCW(), 60000);
 let ROWS = [];
 function rebuild(){
   ROWS = D.rows.map(r => norm(r, r[7], "base"));
@@ -831,10 +881,11 @@ function rebuild(){
   const byR = {}; univs.forEach(u => (byR[regionOf[u] || "직접 추가"] = byR[regionOf[u] || "직접 추가"] || []).push(u));
   const regs = REG_ORDER.concat(["직접 추가"]).filter(r => byR[r]);
   sel.innerHTML = '<option value="">대학을 고르세요 (' + univs.length + '개)</option>' + regs.map(r => `<optgroup label="${r==="기타"?"그 밖":r}">` +
-    byR[r].sort((a,b)=>a.localeCompare(b,"ko")).map(u => `<option${u===cur?" selected":""}>${esc(u)}</option>`).join("") + `</optgroup>`).join("");
+    byR[r].sort((a,b)=>a.localeCompare(b,"ko")).map(u => `<option data-cw="${esc(u)}"${u===cur?" selected":""}>${esc(u)}</option>`).join("") + `</optgroup>`).join("");
   const rs = document.getElementById("rSel"), rcur = rs.value;
   rs.innerHTML = '<option value="">전체 지역</option>' + regs.map(r => `<option${r===rcur?" selected":""}>${r}</option>`).join("");
   if (typeof fillJt === "function") fillJt();
+  paintCW(sel);
 }
 
 
@@ -854,7 +905,7 @@ function renderCover(){
   const regs = REG_ORDER.concat(["직접 추가"]).filter(r => byReg[r]);
   document.getElementById("cvChips").innerHTML = regs.map(r =>
     `<span class="rg"><span class="chip-reg">${r==="기타"?"그 밖":r}</span>` + byReg[r].sort((a,b)=>a.localeCompare(b,"ko")).map(u =>
-      `<button class="chip" data-u="${esc(u)}" aria-pressed="${st.u===u}">${esc(u.replace(/대학교/,"대"))}<small class="num">${cnt[u]}</small></button>`).join("") + `</span>`).join("");
+      `<button class="chip" data-u="${esc(u)}" data-cw="${esc(u)}" aria-pressed="${st.u===u}">${esc(u.replace(/대학교/,"대"))}<small class="num">${cnt[u]}</small></button>`).join("") + `</span>`).join("");
   const has = new Set(univs);
   const miss = D.dirs.filter(d => !has.has(d.n));
   document.getElementById("cvM").textContent = miss.length;
@@ -863,6 +914,7 @@ function renderCover(){
   document.getElementById("cvMiss").innerHTML = ["nochung","image","parse","nofile"].filter(k => grp[k].length).map(k =>
     `<div class="miss-grp"><h3>${MISS_REASON[k][0]} <span class="num">${grp[k].length}</span>개</h3><p class="why">${MISS_REASON[k][1]}</p>
      <div class="miss-list">${grp[k].map(d => d.u ? `<a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.n)}</a>` : esc(d.n)).join(" · ")}</div></div>`).join("");
+  paintCW(document.getElementById("cvChips"));
 }
 document.getElementById("cvMore").addEventListener("click", e => {
   const c = document.getElementById("cvChips"), open = c.classList.toggle("collapsed") === false;
@@ -1005,7 +1057,7 @@ function renderUniv(){
   rows.forEach(r => (groups[jkey(r)] = groups[jkey(r)] || []).push(r));
   const keys = Object.keys(groups).sort((a,b) => (CAT_ORDER[a.split("|")[0]] - CAT_ORDER[b.split("|")[0]]) || a.localeCompare(b,"ko"));
   const _withCW = !!CW_SCHED[st.u];
-  box.innerHTML = `<div class="uhead"><h2>${esc(st.u)}</h2><span class="ureg">${esc(regionOf[st.u]||"")}</span>${univLink(st.u)}</div>` + cwBand(st.u) +
+  box.innerHTML = `<div class="uhead"><h2 data-cw="${esc(st.u)}">${esc(st.u)}</h2><span class="ureg">${esc(regionOf[st.u]||"")}</span>${univLink(st.u)}</div>` + cwBand(st.u) +
     keys.map(k => { const [c,j] = k.split("|"); const g = groups[k];
       return `<div class="tbl-wrap grp-wrap"><div class="ghead"><span class="cat ${esc(c)}">${esc(c)}</span><b>${esc(j)}</b><span class="gcount num">${g.length}개 학과</span></div>
       <table>${headHTML(false, _withCW)}<tbody>${g.map(r => rowHTML(r, false, _withCW)).join("")}</tbody></table></div>`; }).join("");
@@ -1033,7 +1085,7 @@ function renderDept(){
   box.innerHTML = univs.slice(0, st.shown).map(u => {
     const g = by[u].slice().sort((a,b) => (CAT_ORDER[a.c]-CAT_ORDER[b.c]) || a.j.localeCompare(b.j,"ko") || a.unit.localeCompare(b.unit,"ko"));
     const _withCW = !!CW_SCHED[u];
-    return `<div class="tbl-wrap grp-wrap"><div class="ghead"><b class="gu">${esc(u)}</b><span class="ureg">${esc(regionOf[u]||"")}</span>
+    return `<div class="tbl-wrap grp-wrap"><div class="ghead"><b class="gu" data-cw="${esc(u)}">${esc(u)}</b><span class="ureg">${esc(regionOf[u]||"")}</span>
       <button class="txt-btn go-univ" data-u="${esc(u)}">이 대학 전체 보기</button>${univLink(u)}</div>
       <table>${headHTML(true, _withCW)}<tbody>${g.map(r => rowHTML(r, true, _withCW)).join("")}</tbody></table></div>`;
   }).join("");
@@ -1053,6 +1105,7 @@ function render(){
     ? [st.u || "대학 미선택", st.j ? st.j.replace("|", " ") : "전체 전형"].concat(st.uq.trim() ? [`학과 '${st.uq.trim()}'`] : [])
     : [`학과 '${st.q.trim()}'`, st.c ? st.c + " 전형" : "전체 전형", st.r || "전체 지역"];
   document.getElementById("printHead").textContent = "2026학년도 수시 충원 결과 · " + parts.join(" · ");
+  paintCW(document.getElementById("results"));
 }
 
 function setMode(m){
@@ -1060,15 +1113,58 @@ function setMode(m){
   document.querySelectorAll("#modeSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
   document.getElementById("fUniv").hidden = m !== "univ";
   document.getElementById("fDept").hidden = m !== "dept";
-  render(); setBarH();
+  document.getElementById("tfU").hidden = m !== "univ";
+  document.getElementById("tfD").hidden = m !== "dept";
+  renderUList(); render(); setBarH();
 }
 function selectUniv(u){
   st.u = u; st.j = ""; st.uq = "";
   document.getElementById("uSel").value = u; document.getElementById("uq").value = "";
+  uFind.value = u; uAct = -1;
   fillJt(); setMode("univ"); window.scrollTo({top: document.getElementById("results").offsetTop - 160, behavior: "smooth"});
 }
 document.getElementById("modeSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
-document.getElementById("uSel").addEventListener("change", e => { st.u = e.target.value; st.j = ""; fillJt(); render(); });
+document.getElementById("uSel").addEventListener("change", e => { st.u = e.target.value; st.j = ""; uFind.value = st.u; renderUList(); fillJt(); render(); });
+
+/* 대학명 입력: 입력하면 바로 아래에 맞는 대학이 나오고, 누르거나 Enter로 고른다 */
+const uFind = document.getElementById("uFind"), uList = document.getElementById("uList");
+let uHits = [], uAct = -1;
+const nz = s => String(s || "").replace(/\s/g, "").toLowerCase();
+function renderUList(){
+  const q = nz(uFind.value);
+  if (st.mode !== "univ" || !q || q === nz(st.u)){
+    uHits = []; uList.hidden = true; uFind.setAttribute("aria-expanded", "false"); uFind.removeAttribute("aria-activedescendant"); setBarH(); return;
+  }
+  const cnt = {}; ROWS.forEach(r => cnt[r.u] = (cnt[r.u] || 0) + 1);
+  const short = u => nz(u).replace("대학교", "대");
+  uHits = Object.keys(cnt).filter(u => nz(u).includes(q) || short(u).includes(q))
+    .sort((a, b) => ((nz(b).startsWith(q) || short(b).startsWith(q)) - (nz(a).startsWith(q) || short(a).startsWith(q))) || a.localeCompare(b, "ko"))
+    .slice(0, 30);
+  if (uAct >= uHits.length) uAct = -1;
+  if (uHits.length){
+    uList.innerHTML = uHits.map((u, i) => `<button type="button" class="uopt${i === uAct ? " on" : ""}" role="option" id="uo${i}" aria-selected="${i === uAct}" data-pick="${esc(u)}"><b data-cw="${esc(u)}">${esc(u)}</b><small class="num">${cnt[u]}개 학과</small></button>`).join("");
+  } else {
+    const d = D.dirs.find(d => nz(d.n).includes(q));
+    uList.innerHTML = `<p class="unone">'${esc(uFind.value.trim())}'에 맞는 수록 대학이 없습니다.` +
+      (d ? ` ${esc(d.n)}은(는) 공개 입결에서 충원 자료를 찾지 못해 수록하지 않았습니다.${d.u ? ` <a href="${esc(d.u)}" target="_blank" rel="noopener">입학처 바로가기</a>` : ""}` : " 대학명을 줄여 보세요(예: 경희대학교 대신 경희).") + `</p>`;
+  }
+  uList.hidden = false;
+  uFind.setAttribute("aria-expanded", String(uHits.length > 0));
+  if (uAct >= 0) uFind.setAttribute("aria-activedescendant", "uo" + uAct); else uFind.removeAttribute("aria-activedescendant");
+  paintCW(uList); setBarH();
+}
+function pickUniv(u){ uAct = -1; selectUniv(u); }
+uFind.addEventListener("input", () => { uAct = -1; renderUList(); });
+uFind.addEventListener("keydown", e => {
+  if ((e.key === "ArrowDown" || e.key === "ArrowUp") && uHits.length){
+    e.preventDefault(); const n = uHits.length;
+    uAct = e.key === "ArrowDown" ? (uAct + 1) % n : (uAct - 1 + n) % n; renderUList();
+    const on = document.getElementById("uo" + uAct); if (on) on.scrollIntoView({block: "nearest"});
+  } else if (e.key === "Enter" && uHits.length){
+    e.preventDefault(); pickUniv(uHits[uAct >= 0 ? uAct : 0]);
+  } else if (e.key === "Escape"){ uList.hidden = true; uFind.setAttribute("aria-expanded", "false"); setBarH(); }
+});
+uList.addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if (b) pickUniv(b.dataset.pick); });
 document.getElementById("jSel").addEventListener("change", e => { st.j = e.target.value; render(); });
 document.getElementById("uq").addEventListener("input", e => { st.uq = e.target.value; render(); });
 document.getElementById("q").addEventListener("input", e => { st.q = e.target.value; st.shown = 30; render(); });
@@ -1083,7 +1179,8 @@ document.getElementById("results").addEventListener("click", e => { const b = e.
 document.getElementById("moreBtn").addEventListener("click", () => { st.shown += 30; render(); });
 document.getElementById("resetBtn").addEventListener("click", () => {
   Object.assign(st, {u:"", j:"", uq:"", q:"", c:"", r:"", shown:30});
-  ["uSel","uq","q","rSel"].forEach(id => document.getElementById(id).value = "");
+  ["uSel","uq","q","rSel","uFind"].forEach(id => document.getElementById(id).value = "");
+  renderUList();
   document.querySelectorAll("#catSeg button").forEach((x,i) => x.setAttribute("aria-pressed", i===0));
   fillJt(); render();
 });
@@ -1112,10 +1209,11 @@ function renderDir(){
   const list = D.dirs.filter(d => (!dirRegion || d.r === dirRegion) && (!q || d.n.includes(q)));
   const html = regs.filter(r => list.some(d => d.r === r)).map(r => `<div class="region"><h2>${r==="기타"?"그 밖의 대학 (지역 미분류)":r}</h2><div class="grid">` +
     list.filter(d => d.r === r).map(d => `<div class="card">
-      <span>${d.u ? `<a class="name" href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.n)}</a>` : `<span class="name">${esc(d.n)}</span>`}${d.t?`<span class="t">${esc(d.t)}</span>`:""}</span>
+      <span>${d.u ? `<a class="name" data-cw="${esc(d.n)}" href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.n)}</a>` : `<span class="name" data-cw="${esc(d.n)}">${esc(d.n)}</span>`}${d.t?`<span class="t">${esc(d.t)}</span>`:""}</span>
       ${has.has(d.n) ? `<button class="has" data-u="${esc(d.n)}">충원 자료</button>` : (D.status[d.n] === "nochung" ? `<span class="st" title="공개 입결에 충원 정보가 없습니다">충원 미공개</span>` : (D.status[d.n] === "image" ? `<span class="st" title="입결이 이미지 파일로만 공개되어 아직 수록하지 못했습니다">입학처 확인</span>` : ""))}
     </div>`).join("") + `</div></div>`).join("");
   document.getElementById("dirList").innerHTML = html || '<div class="empty"><b class="t">검색 결과가 없습니다</b></div>';
+  paintCW(document.getElementById("dirList"));
 }
 document.getElementById("dirPills").addEventListener("click", e => { const p = e.target.closest(".pill"); if (!p) return; dirRegion = p.dataset.r; renderDir(); });
 document.getElementById("dq").addEventListener("input", renderDir);
