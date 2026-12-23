@@ -869,43 +869,40 @@
   "rounds": [
    {
     "r": "1차",
-    "d": "2026-12-23",
-    "t": "20:00",
-    "m": "web"
-   },
-   {
-    "r": "2차",
     "d": "2026-12-24",
     "t": "09:00",
     "m": "web"
    },
    {
-    "r": "3차",
+    "r": "2차",
     "d": "2026-12-25",
     "t": "13:00",
     "m": "web"
    },
    {
-    "r": "4차",
+    "r": "3차",
     "d": "2026-12-26",
     "t": "13:00",
     "m": "web"
    },
    {
-    "r": "5차",
+    "r": "4차",
     "d": "2026-12-27",
     "t": "11:00",
     "m": "web"
    },
    {
-    "r": "6차",
+    "r": "5차(이후 일정 추후 공개)",
     "d": "2026-12-27",
     "t": "17:00",
     "m": "web"
    }
   ],
   "board": "https://www.dhu.ac.kr/admission",
-  "source": "https://www.dhu.ac.kr/admission/sub.htm?nav_code=ibs1636526816&mode=view&idx=1504229"
+  "source": "https://www.dhu.ac.kr/admission/sub.htm?nav_code=ibs1636526816&mode=view&idx=1504229",
+  "kind": "ok",
+  "basis": "공지",
+  "checked": "2026-12-23"
  },
  "목포해양대학교": {
   "rounds": [
@@ -1422,8 +1419,8 @@
   "rounds": [
    {
     "r": "1차",
-    "d": "2026-12-23",
-    "t": "19:00",
+    "d": "2026-12-24",
+    "t": "00:00",
     "m": "web"
    },
    {
@@ -1448,7 +1445,8 @@
   "board": "https://enter.kyonggi.ac.kr/cms/FR_CON/index.do?MENU_ID=210",
   "source": "https://enter.kyonggi.ac.kr/cms/FR_BBS_CON/BoardView.do?MENU_ID=210&CONTENTS_NO=3&SITE_NO=2&BOARD_SEQ=1&BBS_SEQ=4392",
   "kind": "ok",
-  "checked": "2026-12-21"
+  "checked": "2026-12-23",
+  "basis": "공지"
  },
  "고려대학교": {
   "rounds": [
@@ -2248,9 +2246,9 @@
  "한신대학교": {
   "rounds": [
    {
-    "r": "1차",
-    "d": "2026-12-23",
-    "t": "20:00",
+    "r": "1차(시각 변경, 확인 중)",
+    "d": "2026-12-24",
+    "t": "",
     "m": "web"
    },
    {
@@ -2273,9 +2271,10 @@
    }
   ],
   "board": "https://ent.hs.ac.kr/ipsi/pages/?p=17&b=b_1_1",
-  "source": "https://ent.hs.ac.kr/ipsi/pages/?p=17&b=B_1_1&bn=23474&m=read",
+  "source": "https://ent.hs.ac.kr/ipsi/pages/?p=17&b=b_1_1",
   "kind": "ok",
-  "checked": "2026-12-21"
+  "checked": "2026-12-23",
+  "basis": "공지"
  },
  "안양대학교": {
   "rounds": [
@@ -2313,8 +2312,8 @@
   "rounds": [
    {
     "r": "충원 1차",
-    "d": "2026-12-23",
-    "t": "18:00",
+    "d": "2026-12-24",
+    "t": "00:00",
     "m": "web"
    },
    {
@@ -2343,9 +2342,10 @@
    }
   ],
   "board": "https://ipsi.yongin.ac.kr/susi/notice_list.do",
-  "source": "https://ipsi.yongin.ac.kr/susi/notice_view.do?id=6671",
+  "source": "https://ipsi.yongin.ac.kr/susi/notice_view.do?id=6674",
   "kind": "ok",
-  "checked": "2026-12-21"
+  "checked": "2026-12-23",
+  "basis": "공지"
  },
  "을지대학교": {
   "rounds": [
@@ -2394,9 +2394,9 @@
  "신한대학교": {
   "rounds": [
    {
-    "r": "1차",
-    "d": "2026-12-23",
-    "t": "19:00",
+    "r": "1차(시각 변경, 확인 중)",
+    "d": "2026-12-24",
+    "t": "",
     "m": "web"
    },
    {
@@ -2431,16 +2431,17 @@
    }
   ],
   "board": "https://ipsi.shinhan.ac.kr/sub/bbs/testnote.do?bbsId=BBSMSTR_000000000000&cateId=1",
-  "source": "https://ipsi.shinhan.ac.kr/sjmain.do ([수시] 2027학년도 수시모집 충원합격자 발표 일정 안내, 12/16)",
+  "source": "https://ipsi.shinhan.ac.kr/sub/bbs/testnote.do?bbsId=BBSMSTR_000000000000&cateId=1&relateImagePath=svis_1",
   "kind": "ok",
-  "checked": "2026-12-21"
+  "checked": "2026-12-23",
+  "basis": "공지"
  },
  "신한대학교(제2캠퍼스)": {
   "rounds": [
    {
-    "r": "1차",
-    "d": "2026-12-23",
-    "t": "19:00",
+    "r": "1차(시각 변경, 확인 중)",
+    "d": "2026-12-24",
+    "t": "",
     "m": "web"
    },
    {
@@ -2475,9 +2476,10 @@
    }
   ],
   "board": "https://ipsi.shinhan.ac.kr/sub/bbs/testnote.do?bbsId=BBSMSTR_000000000000&cateId=1",
-  "source": "https://ipsi.shinhan.ac.kr/sjmain.do ([수시] 2027학년도 수시모집 충원합격자 발표 일정 안내, 12/16)",
+  "source": "https://ipsi.shinhan.ac.kr/sub/bbs/testnote.do?bbsId=BBSMSTR_000000000000&cateId=1&relateImagePath=svis_1",
   "kind": "ok",
-  "checked": "2026-12-21"
+  "checked": "2026-12-23",
+  "basis": "공지"
  },
  "수원대학교": {
   "rounds": [
@@ -2961,8 +2963,8 @@
   "rounds": [
    {
     "r": "1차",
-    "d": "2026-12-23",
-    "t": "18:00",
+    "d": "2026-12-24",
+    "t": "00:00",
     "m": "web"
    },
    {
@@ -2999,14 +3001,15 @@
   "board": "https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000199/list.do?kind=notice1&cmsNoStr=1115",
   "source": "https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000199/view.do?nttId=B000000318048Rj0zE2p",
   "kind": "ok",
-  "checked": "2026-12-21"
+  "checked": "2026-12-23",
+  "basis": "공지"
  },
  "춘천교육대학교": {
   "rounds": [
    {
-    "r": "1차",
-    "d": "2026-12-23",
-    "t": "19:00",
+    "r": "1차(시각 변경, 확인 중)",
+    "d": "2026-12-24",
+    "t": "",
     "m": "web"
    },
    {
@@ -3029,9 +3032,10 @@
    }
   ],
   "board": "https://www.cnue.ac.kr/portal/index.do",
-  "source": "https://www.cnue.ac.kr/portal/index.do",
+  "source": "https://www.cnue.ac.kr/enter/communication/notice.do?mode=view&articleNo=42114&article.offset=0&articleLimit=10",
   "kind": "ok",
-  "checked": "2026-12-21"
+  "checked": "2026-12-23",
+  "basis": "공지"
  },
  "한라대학교": {
   "rounds": [
@@ -3834,8 +3838,8 @@
   "rounds": [
    {
     "r": "1차",
-    "d": "2026-12-23",
-    "t": "20:00",
+    "d": "2026-12-24",
+    "t": "00:00",
     "m": "web"
    },
    {
@@ -3896,7 +3900,7 @@
   "board": "https://ent.wsu.ac.kr/board/index.jsp?code=einfo0101",
   "source": "https://ent.wsu.ac.kr/board/read.jsp?id=270595&code=einfo0101",
   "kind": "ok",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "basis": "공지"
  },
  "전북대학교": {
@@ -4752,8 +4756,8 @@
   "rounds": [
    {
     "r": "1차",
-    "d": "2026-12-23",
-    "t": "19:00",
+    "d": "2026-12-24",
+    "t": "00:00",
     "m": "web"
    },
    {
@@ -4778,7 +4782,7 @@
   "board": "https://jesus.ac.kr/enter/?menu=190&sfv=subject",
   "source": "https://jesus.ac.kr/enter/?menu=190&sfv=subject&mode=view&no=699",
   "kind": "ok",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "basis": "공지"
  },
  "청운대학교": {
