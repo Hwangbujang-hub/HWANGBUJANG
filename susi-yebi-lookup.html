@@ -642,7 +642,14 @@ th.cw,td.cw{min-width:150px}
 .f-dept{grid-template-columns:auto 160px}
 :is(h2,b,a,span,button,option).st-on[data-cw]{color:var(--cobalt)}
 :is(h2,b,a,span,button,option).st-done[data-cw]{color:var(--rust)}
-.chip[aria-pressed="true"][data-cw]{color:var(--surface)}
+.chip.st-on[data-cw]{background:var(--fill);color:var(--on-fill)}
+.chip.st-on[data-cw]:hover{background:var(--fill-hover);color:var(--on-fill)}
+.chip.st-on[data-cw] small{color:inherit}
+.chip[aria-pressed="true"][data-cw],.chip[aria-pressed="true"][data-cw]:hover{background:var(--ink);color:var(--surface)}
+.cw-now{margin:16px 0 20px}
+.cw-now[hidden]{display:none}
+.cw-now h3{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 8px}
+.cw-now .chips{gap:8px}
 .cwkey b{font-weight:700}
 .cwkey .st-on{color:var(--cobalt)}
 .cwkey .st-done{color:var(--rust)}
@@ -724,6 +731,10 @@ th.cw,td.cw{min-width:150px}
         <h2>수록 대학 <b class="num" id="cvN"></b>개</h2>
         <p>아래 대학만 조회됩니다. 대학명을 누르면 그 대학의 전형별 결과가 나옵니다.</p>
         <p class="cwkey">대학 이름이 <b class="st-on" data-cwkey>파란색</b>이면 2027 충원 결과가 이 페이지에 올라온 대학, <b class="st-done" data-cwkey>빨간색</b>이면 마지막 충원 발표 일정까지 끝난 대학입니다. 발표 시각이 지났어도 결과가 아직 올라오지 않은 대학은 색이 없습니다.</p>
+      </div>
+      <div class="cw-now" id="cwNow" hidden>
+        <h3>2027 충원 결과가 올라온 대학 <span class="num" id="cwNowN"></span>개</h3>
+        <div class="chips" id="cwNowChips"></div>
       </div>
       <div class="chips collapsed" id="cvChips"></div>
       <button class="txt-btn more-chips" id="cvMore" aria-expanded="false">수록 대학 전체 보기</button>
@@ -884,7 +895,7 @@ function rebuild(){
   const byR = {}; univs.forEach(u => (byR[regionOf[u] || "직접 추가"] = byR[regionOf[u] || "직접 추가"] || []).push(u));
   const regs = REG_ORDER.concat(["직접 추가"]).filter(r => byR[r]);
   sel.innerHTML = '<option value="">대학을 고르세요 (' + univs.length + '개)</option>' + regs.map(r => `<optgroup label="${r==="기타"?"그 밖":r}">` +
-    byR[r].sort((a,b)=>a.localeCompare(b,"ko")).map(u => `<option data-cw="${esc(u)}"${u===cur?" selected":""}>${esc(u)}</option>`).join("") + `</optgroup>`).join("");
+    byR[r].sort((a,b)=>a.localeCompare(b,"ko")).map(u => `<option value="${esc(u)}" data-cw="${esc(u)}"${u===cur?" selected":""}>${esc(u)}${CW_HAS.has(u)?" (올해 결과 있음)":""}</option>`).join("") + `</optgroup>`).join("");
   const rs = document.getElementById("rSel"), rcur = rs.value;
   rs.innerHTML = '<option value="">전체 지역</option>' + regs.map(r => `<option${r===rcur?" selected":""}>${r}</option>`).join("");
   if (typeof fillJt === "function") fillJt();
@@ -909,6 +920,11 @@ function renderCover(){
   document.getElementById("cvChips").innerHTML = regs.map(r =>
     `<span class="rg"><span class="chip-reg">${r==="기타"?"그 밖":r}</span>` + byReg[r].sort((a,b)=>a.localeCompare(b,"ko")).map(u =>
       `<button class="chip" data-u="${esc(u)}" data-cw="${esc(u)}" aria-pressed="${st.u===u}">${esc(u.replace(/대학교/,"대"))}<small class="num">${cnt[u]}</small></button>`).join("") + `</span>`).join("");
+  const now = univs.filter(u => CW_HAS.has(u)).sort((a,b)=>a.localeCompare(b,"ko"));
+  document.getElementById("cwNow").hidden = !now.length;
+  document.getElementById("cwNowN").textContent = now.length;
+  document.getElementById("cwNowChips").innerHTML = now.map(u =>
+    `<button class="chip" data-u="${esc(u)}" data-cw="${esc(u)}" aria-pressed="${st.u===u}">${esc(u.replace(/대학교/,"대"))}</button>`).join("");
   const has = new Set(univs);
   const miss = D.dirs.filter(d => !has.has(d.n));
   document.getElementById("cvM").textContent = miss.length;
@@ -917,13 +933,13 @@ function renderCover(){
   document.getElementById("cvMiss").innerHTML = ["nochung","image","parse","nofile"].filter(k => grp[k].length).map(k =>
     `<div class="miss-grp"><h3>${MISS_REASON[k][0]} <span class="num">${grp[k].length}</span>개</h3><p class="why">${MISS_REASON[k][1]}</p>
      <div class="miss-list">${grp[k].map(d => d.u ? `<a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.n)}</a>` : esc(d.n)).join(" · ")}</div></div>`).join("");
-  paintCW(document.getElementById("cvChips"));
+  paintCW(document.getElementById("cover"));
 }
 document.getElementById("cvMore").addEventListener("click", e => {
   const c = document.getElementById("cvChips"), open = c.classList.toggle("collapsed") === false;
   e.target.setAttribute("aria-expanded", open); e.target.textContent = open ? "접기" : "수록 대학 전체 보기";
 });
-document.getElementById("cvChips").addEventListener("click", e => {
+document.getElementById("cover").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
   selectUniv(b.dataset.u);
 });
@@ -1110,7 +1126,7 @@ function renderDept(){
 
 function render(){
   renderNotice();
-  document.querySelectorAll("#cvChips .chip").forEach(c => c.setAttribute("aria-pressed", st.mode === "univ" && c.dataset.u === st.u));
+  document.querySelectorAll("#cover .chip").forEach(c => c.setAttribute("aria-pressed", st.mode === "univ" && c.dataset.u === st.u));
   document.getElementById("cover").hidden = st.mode === "univ" ? !!st.u : !!st.q.trim();
   if (st.mode === "univ") renderUniv(); else renderDept();
   document.getElementById("resetBtn").hidden = !(st.u || st.j || st.uq || st.q || st.c || st.r);
