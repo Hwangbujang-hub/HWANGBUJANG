@@ -37,6 +37,8 @@ def store(h, S, A):
     for name, v in (("CW_SCHED", S), ("CW_ACT", A)):
         _, a, b = find(h, name)
         h = h[:a] + json.dumps(v, ensure_ascii=False).replace("</", "<\\/") + h[b:]
+    now = datetime.now(KST)  # 화면의 "충원 발표 확인일"을 저장한 날짜로 맞춘다
+    h = re.sub(r"(충원 발표 확인일 )\d{4}년 \d{1,2}월 \d{1,2}일", lambda m: f"{m[1]}{now.year}년 {now.month}월 {now.day}일", h)
     PAGE.write_text(h, encoding="utf-8")
     for f, v in (("cw_schedule", S), ("cw_actual", A)):
         (ROOT / "data" / f"{f}.json").write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
