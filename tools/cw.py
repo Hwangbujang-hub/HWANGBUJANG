@@ -7,7 +7,7 @@
   python3 -I tools/cw.py save "대학명" "차수" 파일.json    {"유형|전형명|모집단위": 인원, "예비 12번까지", 또는 세부전공별 "컴퓨터과학과 7명 · 인공지능학과 6명"}
   python3 -I tools/cw.py none "대학명" "차수"              확인했으나 공개된 학과별 자료 없음(이 차수만)
   python3 -I tools/cw.py closed "대학명"                   개별 조회만 하는 대학(남은 차수 모두 점검 제외)
-  python3 -I tools/cw.py fail "대학명" "차수"              접속 실패 기록(2번 실패하면 목록에서 빠짐)
+  python3 -I tools/cw.py fail "대학명" "차수"              브라우저로도 못 읽음 기록(5번이면 목록에서 빠짐)
   python3 -I tools/cw.py rounds "대학명" 파일.json 공지URL  공지로 확인한 일정 교체
   python3 -I tools/cw.py pc                                PC 크롬으로 볼 목록(실패한 차수, 일정이 빈 대학)
   python3 -I tools/cw.py verify                            페이지 자료가 깨지지 않았는지 확인
@@ -70,7 +70,7 @@ def main(a):
                 if u not in rows or u in A.get("_closed", []): continue
                 L = [r["r"] for r in s["rounds"] if r["m"] != "phone" and "마감" not in r["r"]
                      and when(r) + timedelta(minutes=20) <= now
-                     and f"{u}|{r['r']}" not in A.get("_done", []) and A.get("_fail", {}).get(f"{u}|{r['r']}", 0) < 2]
+                     and f"{u}|{r['r']}" not in A.get("_done", []) and A.get("_fail", {}).get(f"{u}|{r['r']}", 0) < 5]
                 if L: out.append({"대학": u, "차수": L, "학과수": rows[u], "kind": s.get("kind"), "board": s.get("board"), "source": s.get("source")})
             out.sort(key=lambda x: -x["학과수"])
         print(json.dumps({"지금": now.strftime("%Y-%m-%d %H:%M"), "대학수": len(out), "목록": out}, ensure_ascii=False, indent=1))
