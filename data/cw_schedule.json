@@ -3369,7 +3369,13 @@
  "서강대학교": {
   "rounds": [
    {
-    "r": "추가합격 발표 시작",
+    "r": "1차",
+    "d": "2026-12-24",
+    "t": "",
+    "m": "web"
+   },
+   {
+    "r": "2차",
     "d": "2026-12-24",
     "t": "",
     "m": "web"
@@ -3383,8 +3389,9 @@
   ],
   "board": null,
   "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/서강대학교/서강대학교_2027학년도_수시모집요강.pdf",
-  "kind": "period",
-  "checked": "2026-12-21"
+  "kind": "ok",
+  "checked": "2026-12-25",
+  "basis": "공지"
  },
  "국민대학교": {
   "rounds": [
