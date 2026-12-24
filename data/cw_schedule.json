@@ -1764,16 +1764,53 @@
  "동국대학교": {
   "rounds": [
    {
-    "r": "충원 발표 시작",
+    "r": "1차",
     "d": "2026-12-24",
-    "t": "",
+    "t": "10:00",
     "m": "web"
+   },
+   {
+    "r": "2차",
+    "d": "2026-12-26",
+    "t": "10:00",
+    "m": "web"
+   },
+   {
+    "r": "3차",
+    "d": "2026-12-27",
+    "t": "15:00",
+    "m": "phone"
+   },
+   {
+    "r": "4차",
+    "d": "2026-12-28",
+    "t": "15:00",
+    "m": "phone"
+   },
+   {
+    "r": "5차",
+    "d": "2026-12-29",
+    "t": "14:00",
+    "m": "phone"
+   },
+   {
+    "r": "6차",
+    "d": "2026-12-29",
+    "t": "16:00",
+    "m": "phone"
+   },
+   {
+    "r": "7차(최종)",
+    "d": "2026-12-29",
+    "t": "17:00",
+    "m": "phone"
    }
   ],
   "board": "https://ipsi.dongguk.edu/admission/html/rolling/notice.asp",
-  "source": "https://ipsi.dongguk.edu/upload/file/20260715140521FRWQXB.PDF",
-  "kind": "period",
-  "checked": "2026-12-21"
+  "source": "http://ipsi.dongguk.edu/admission/html/counsel/noticeView.asp?BOARD_IDX=38587",
+  "kind": "ok",
+  "checked": "2026-12-24",
+  "basis": "공지"
  },
  "숭실대학교": {
   "rounds": [
