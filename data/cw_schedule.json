@@ -2889,7 +2889,7 @@
    {
     "r": "2차",
     "d": "2026-12-24",
-    "t": "21:00",
+    "t": "19:00",
     "m": "web"
    },
    {
@@ -2918,9 +2918,10 @@
    }
   ],
   "board": "https://iphak.tukorea.ac.kr/guide/notice.htm?bbsid=notice",
-  "source": "https://iphak.tukorea.ac.kr/guide/notice.htm?bbsid=notice&mode=view&bltn_seq=14042",
+  "source": "https://iphak.tukorea.ac.kr/guide/notice.htm?bbsid=notice&ctg_cd=&page=1&skey=&keyword=&mode=view&bltn_seq=14113",
   "kind": "ok",
-  "checked": "2026-12-21"
+  "checked": "2026-12-24",
+  "basis": "공지"
  },
  "서울장신대학교": {
   "rounds": [
