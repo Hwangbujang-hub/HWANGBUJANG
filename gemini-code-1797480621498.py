@@ -64,7 +64,7 @@ updated_initial_js = '''const INITIAL_UNIVS = [
   { cat: 'tmrw', badge: '12/18 (금) 16:00', badgeCls: 'badge-tmrw', region: '대구', name: '경북대학교', detail: '학생부교과·종합, 논술 등 수시 전형 발표 예정', url: 'https://ipsi1.knu.ac.kr' },
   { cat: 'tmrw', badge: '12/18 (금) 16:00', badgeCls: 'badge-tmrw', region: '부산', name: '부산대학교', detail: '학생부교과·종합, 논술 등 수시 전형 발표 예정', url: 'https://go.pusan.ac.kr' },
   { cat: 'tmrw', badge: '12/18 (금) 17:00', badgeCls: 'badge-tmrw', region: '서울', name: '국민대학교', detail: '수시 전 전형 및 잔여 전형 발표 예정', url: 'https://admission.kookmin.ac.kr' },
-  { cat: 'tmrw', badge: '12/18 (금) 17:00', badgeCls: 'badge-tmrw', region: '서울', name: '덕성여자대학교', detail: '수시 전 전형 및 잔여 전형 발표 예정', url: 'https://www.duksung.ac.kr/iphak/main.do' },
+  { cat: 'tmrw', badge: '12/18 (금) 17:00', badgeCls: 'badge-tmrw', region: '서울', name: '덕성여자대학교', detail: '수시 전 전형 및 잔여 전형 발표 예정', url: 'https://enter.duksung.ac.kr/' },
   { cat: 'tmrw', badge: '12/18 (금) 17:00', badgeCls: 'badge-tmrw', region: '서울', name: '동덕여자대학교', detail: '수시 전 전형 및 잔여 전형 발표 예정', url: 'https://ipsi.dongduk.ac.kr' },
   { cat: 'tmrw', badge: '12/18 (금) 17:00', badgeCls: 'badge-tmrw', region: '서울', name: '서강대학교', detail: '수시 전 전형 발표 예정', url: 'https://admission.sogang.ac.kr/enter/html/main/index.asp' },
   { cat: 'tmrw', badge: '12/18 (금) 17:00 이후', badgeCls: 'badge-tmrw', region: '서울', name: '세종대학교', detail: '수시 전 전형 17시 이후 발표 예정', url: 'https://ipsi.sejong.ac.kr' },
