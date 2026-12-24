@@ -1211,14 +1211,41 @@
  "동서대학교": {
   "rounds": [
    {
-    "r": "충원(전체, 차수 미공개)",
+    "r": "1차",
     "d": "2026-12-24",
-    "t": "",
+    "t": "10:00",
     "m": "web"
+   },
+   {
+    "r": "2차",
+    "d": "2026-12-24",
+    "t": "20:00",
+    "m": "web"
+   },
+   {
+    "r": "3차",
+    "d": "2026-12-25",
+    "t": "20:00",
+    "m": "web"
+   },
+   {
+    "r": "4차 이후(17시 이후)",
+    "d": "2026-12-26",
+    "t": "17:00",
+    "m": "phone"
+   },
+   {
+    "r": "발표 마감(18시)",
+    "d": "2026-12-29",
+    "t": "18:00",
+    "m": "phone"
    }
   ],
   "board": "https://ipsi.dongseo.ac.kr/ipsi/",
-  "source": "https://ipsi.dongseo.ac.kr/ipsi/index.php?pCode=1764738922"
+  "source": "https://ipsi.dongseo.ac.kr/ipsi/index.php?pCode=1764738922",
+  "kind": "ok",
+  "basis": "공지",
+  "checked": "2026-12-24"
  },
  "인제대학교": {
   "rounds": [
@@ -3392,9 +3419,9 @@
  "세종대학교": {
   "rounds": [
    {
-    "r": "추가합격 발표 시작",
+    "r": "1차",
     "d": "2026-12-24",
-    "t": "",
+    "t": "10:00",
     "m": "web"
    },
    {
@@ -3405,9 +3432,10 @@
    }
   ],
   "board": "https://ipsi.sejong.ac.kr/ipsi/early/notice.do",
-  "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/세종대학교/세종대학교_2027학년도_수시모집요강.pdf",
-  "kind": "period",
-  "checked": "2026-12-21"
+  "source": "https://ipsi.sejong.ac.kr/ipsi/early/notice.do?mode=view&articleNo=2824",
+  "kind": "ok",
+  "checked": "2026-12-24",
+  "basis": "공지"
  },
  "명지대학교": {
   "rounds": [
