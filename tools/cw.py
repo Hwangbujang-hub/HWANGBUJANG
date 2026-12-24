@@ -8,6 +8,7 @@
   python3 -I tools/cw.py none "대학명" "차수"              확인했으나 공개된 학과별 자료 없음(이 차수만)
   python3 -I tools/cw.py closed "대학명"                   개별 조회만 하는 대학(남은 차수 모두 점검 제외)
   python3 -I tools/cw.py fail "대학명" "차수"              브라우저로도 못 읽음 기록(5번이면 목록에서 빠짐)
+  python3 -I tools/cw.py why "대학명" open|block|wait|-     결과를 볼 수 없는 이유(open 현황글은 있으나 못 옮김, block 자동접속 불가, wait 현황글 아직 없음, - 지움)
   python3 -I tools/cw.py rounds "대학명" 파일.json 공지URL  공지로 확인한 일정 교체
   python3 -I tools/cw.py pc                                PC 크롬으로 볼 목록(실패한 차수, 일정이 빈 대학)
   python3 -I tools/cw.py verify                            페이지 자료가 깨지지 않았는지 확인
@@ -110,9 +111,14 @@ def main(a):
                     or re.fullmatch(r"[가-힣A-Za-z]+ \d{1,3}명( · [가-힣A-Za-z]+ \d{1,3}명)+", v))):
                 sys.exit(f"값이 잘못됨: {k} = {v!r}")
         for k, v in new.items(): A.setdefault(f"{u}|{k}", {})[r] = v
-        done(A, u, r)
+        done(A, u, r); A.get("_why", {}).pop(u, None)
     elif c == "none":
-        need(S, a[1], a[2]); done(A, a[1], a[2])
+        need(S, a[1], a[2]); done(A, a[1], a[2]); A.get("_why", {}).pop(a[1], None)
+    elif c == "why":
+        need(S, a[1]); W = A.setdefault("_why", {})
+        if a[2] not in ("open", "block", "wait", "-"): sys.exit("이유는 open, block, wait, - 중 하나")
+        if a[2] == "-": W.pop(a[1], None)
+        else: W[a[1]] = a[2]
     elif c == "closed":
         need(S, a[1]); L = A.setdefault("_closed", []); a[1] in L or L.append(a[1])
     elif c == "fail":
