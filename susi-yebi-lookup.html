@@ -613,6 +613,7 @@ th.cw,td.cw{min-width:150px}
 .cwcell .cwsub{display:flex;flex-direction:column;align-items:flex-end}
 .cwcell .cwwait{color:var(--rust);font-weight:700;margin-top:2px}
 .cwcell .cwpending{color:var(--ink3)}
+.cwcell .cwlink{color:var(--rust);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 @media print{th.cw,td.cw,.cwband{display:none!important}}
 .notes-fold{margin-top:32px}
 .nf-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -961,6 +962,11 @@ function cwBand(u){
   const chips = s.rounds.map(rr => `<span class="cwchip${rr.m==="phone"?" phone":""}">${esc(rr.r)} ${fmtRoundDT(rr)}${rr.m==="phone"?" 전화":""}</span>`).join("");
   return `<div class="cwband"><b>2027 충원 발표 일정</b>${chips}${s.basis==="요강"||/모집요강\.pdf/.test(s.source||"")?'<span class="cwsrc">모집요강 기준이라 바뀌었을 수 있으니 입학처 공지를 꼭 확인하세요.</span>':""}<span class="cwsrc">실제 결과가 아직 없는 차수는 자동으로 확인되는 대로 채워집니다.</span></div>`;
 }
+/* 자동 점검이 공지를 읽지 못했고 아직 확인도 끝나지 않은 차수 */
+function cwUnread(u, rd){
+  const k = u + "|" + rd;
+  return !!(CW_ACT._fail || {})[k] && !(CW_ACT._done || []).includes(k);
+}
 function cellCW(r){
   const s = r.cwSched;
   if (!s) return '<td class="r cw"><span class="na">-</span></td>';
@@ -974,6 +980,10 @@ function cellCW(r){
     if (typeof n === "string" && n.includes(" · ")) return `<div class="cwr">${esc(rr.r)}<span class="cwsub">${n.split(" · ").map(x => `<b>${esc(x)}</b>`).join("")}</span></div>`;
     if (n != null) return `<div class="cwr">${esc(rr.r)} <b>${typeof n==="string"?esc(n):fmt(n)+"명"}</b></div>`;
     if (rr.m === "phone") return `<div class="cwr cwpending">${esc(rr.r)} 전화 통보 중</div>`;
+    if (cwUnread(r.u, rr.r)) {
+      const link = [s.board, (D.dirs.find(d => d.n === r.u) || {}).u].find(x => /^https?:\/\//.test(x || ""));
+      return `<div class="cwr cwpending">${esc(rr.r)} ${link ? `<a class="cwlink" href="${esc(link)}" target="_blank" rel="noopener">입학처에서 직접 확인</a>` : "입학처에서 직접 확인"}</div>`;
+    }
     return `<div class="cwr cwpending">${esc(rr.r)} 집계 중</div>`;
   }).join("");
   const last = passed[passed.length-1];
