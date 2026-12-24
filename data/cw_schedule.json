@@ -333,29 +333,32 @@
     "r": "4차",
     "d": "2026-12-27",
     "t": "11:00",
-    "m": "web"
+    "m": "phone"
    },
    {
     "r": "5차",
     "d": "2026-12-28",
     "t": "11:00",
-    "m": "web"
+    "m": "phone"
    },
    {
     "r": "6차",
     "d": "2026-12-29",
     "t": "11:00",
-    "m": "web"
+    "m": "phone"
    },
    {
     "r": "7차(최종)",
     "d": "2026-12-29",
     "t": "16:00",
-    "m": "web"
+    "m": "phone"
    }
   ],
   "board": "https://www.kunsan.ac.kr/iphak",
-  "source": "https://www.kunsan.ac.kr/iphak (수시모집 공지사항 게시판 내 '2027학년도 신입생 수시모집 문서등록 안내')"
+  "source": "https://www.kunsan.ac.kr/iphak/board/view.kunsan?boardId=BBS_0000041&paging=ok&startPage=1&dataSid=1390085",
+  "kind": "ok",
+  "basis": "공지",
+  "checked": "2026-12-24"
  },
  "공주교육대학교": {
   "rounds": [
