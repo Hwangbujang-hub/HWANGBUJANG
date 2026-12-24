@@ -132,10 +132,19 @@
     "d": "2026-12-24",
     "t": "09:00",
     "m": "web"
+   },
+   {
+    "r": "2차",
+    "d": "2026-12-24",
+    "t": "16:00",
+    "m": "web"
    }
   ],
   "board": "https://ipsi.dyu.ac.kr/information/information_01/",
-  "source": "https://ipsi.dyu.ac.kr/information/information_01/?mod=document&uid=4149"
+  "source": "https://ipsi.dyu.ac.kr/information/information_01/?mod=document&uid=4158",
+  "kind": "ok",
+  "basis": "공지",
+  "checked": "2026-12-24"
  },
  "아신대학교": {
   "rounds": [
