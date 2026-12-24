@@ -605,7 +605,6 @@ th.pc,td.pc{background:var(--pred-tint)}
 .cwband{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:2px 0 14px;font-size:12.5px;color:var(--ink2)}
 .cwband b{color:var(--ink);font-weight:700;margin-right:2px}
 .cwband .cwsrc{font-size:11px;color:var(--ink3)}
-.cwband .cwreason{flex-basis:100%;font-size:13px;color:var(--ink2)}
 .cwchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line2);border-radius:6px;padding:2px 8px;background:var(--surface)}
 .cwchip.phone{color:var(--rust)}
 th.cw,td.cw{min-width:150px}
@@ -645,9 +644,6 @@ th.cw,td.cw{min-width:150px}
 .chip.st-past[data-cw] small{color:inherit}
 .cwkey .st-past{color:var(--cobalt)}
 .cwkey .st-fill{background:var(--fill);color:var(--on-fill);border-radius:999px;padding:2px 8px}
-.cwwhys{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:13px;color:var(--ink2)}
-.cwwhys dt{font-weight:700;color:var(--ink)}
-.cwwhys dd{margin:0}
 :is(h2,b,a,span,button,option).st-done[data-cw]{color:var(--rust)}
 .chip.st-on[data-cw]{background:var(--fill);color:var(--on-fill)}
 .chip.st-on[data-cw]:hover{background:var(--fill-hover);color:var(--on-fill)}
@@ -737,8 +733,7 @@ th.cw,td.cw{min-width:150px}
       <div class="cover-head">
         <h2>수록 대학 <b class="num" id="cvN"></b>개</h2>
         <p>아래 대학만 조회됩니다. 대학명을 누르면 그 대학의 전형별 결과가 나옵니다.</p>
-        <p class="cwkey">대학 이름이 <b class="st-past" data-cwkey>파란색</b>이면 2027 충원 발표 시각이 지난 대학, <b class="st-fill">파란 바탕</b>이면 학과별 결과까지 이 페이지에 있는 대학, <b class="st-done" data-cwkey>빨간색</b>이면 마지막 충원 발표 일정까지 끝난 대학입니다. 결과를 볼 수 없는 대학은 괄호 안에 이유를 적었습니다.</p>
-        <dl class="cwwhys" id="cwWhys"></dl>
+        <p class="cwkey">대학 이름이 <b class="st-past" data-cwkey>파란색</b>이면 2027 충원 발표 시각이 지난 대학, <b class="st-fill">파란 바탕</b>이면 학과별 결과까지 이 페이지에 있는 대학, <b class="st-done" data-cwkey>빨간색</b>이면 마지막 충원 발표 일정까지 끝난 대학입니다.</p>
       </div>
       <div class="cw-now" id="cwNow" hidden>
         <h3>2027 충원 결과가 올라온 대학 <span class="num" id="cwNowN"></span>개</h3>
@@ -888,7 +883,7 @@ const CW_WHY = {
   wait: ["현황글 아직 없음", "점검했을 때 입학처 게시판에 충원 현황 글이 없었습니다."],
   fail: ["공지 못 읽음", "공지가 그림이거나 첨부파일이라 읽지 못했습니다. 입학처에서 직접 확인하세요."],
   check: ["확인 중", "아직 결과를 확인하지 못했습니다."],
-  sched: ["일정 미확인", "2027 충원 발표 일정을 확인하지 못했습니다. 발표 시각을 몰라 색을 칠하지 않습니다."]
+  sched: ["일정 미확인", "2027 충원 발표 일정을 확인하지 못했습니다. 입학처에서 직접 확인하세요."]
 };
 function cwWhy(u){
   if (CW_HAS.has(u) || !regionOf[u]) return "";
@@ -901,7 +896,6 @@ function cwWhy(u){
   if (rs.every(rr => rr.m === "phone")) return "phone";
   return CW_WHY[why] ? why : has("_fail") ? "fail" : "check";
 }
-const cwWhyText = u => { const w = cwWhy(u); return w ? ` (${CW_WHY[w][0]})` : ""; };
 function paintCW(root){
   const memo = {};
   (root || document).querySelectorAll("[data-cw]").forEach(el => {
@@ -909,9 +903,7 @@ function paintCW(root){
     el.classList.toggle("st-on", s === "on"); el.classList.toggle("st-past", s === "past"); el.classList.toggle("st-done", s === "done");
     const w = cwWhy(u), tip = s === "on" ? "2027 충원 결과가 올라온 대학" : s === "done" ? "마지막 충원 발표 일정까지 끝난 대학" : w ? CW_WHY[w][1] : "";
     if (tip) el.title = tip; else el.removeAttribute("title");
-    if (el.tagName === "OPTION") el.textContent = u + (CW_HAS.has(u) ? " (올해 결과 있음)" : cwWhyText(u));
   });
-  (root || document).querySelectorAll("[data-cwwhy]").forEach(el => { el.textContent = cwWhyText(el.dataset.cwwhy).trim(); });
 }
 setInterval(() => paintCW(), 60000);
 let ROWS = [];
@@ -953,15 +945,12 @@ function renderCover(){
   const regs = REG_ORDER.concat(["직접 추가"]).filter(r => byReg[r]);
   document.getElementById("cvChips").innerHTML = regs.map(r =>
     `<span class="rg"><span class="chip-reg">${r==="기타"?"그 밖":r}</span>` + byReg[r].sort((a,b)=>a.localeCompare(b,"ko")).map(u =>
-      `<button class="chip" data-u="${esc(u)}" data-cw="${esc(u)}" aria-pressed="${st.u===u}">${esc(u.replace(/대학교/,"대"))}<small data-cwwhy="${esc(u)}"></small><small class="num">${cnt[u]}</small></button>`).join("") + `</span>`).join("");
+      `<button class="chip" data-u="${esc(u)}" data-cw="${esc(u)}" aria-pressed="${st.u===u}">${esc(u.replace(/대학교/,"대"))}<small class="num">${cnt[u]}</small></button>`).join("") + `</span>`).join("");
   const now = univs.filter(u => CW_HAS.has(u)).sort((a,b)=>a.localeCompare(b,"ko"));
   document.getElementById("cwNow").hidden = !now.length;
   document.getElementById("cwNowN").textContent = now.length;
   document.getElementById("cwNowChips").innerHTML = now.map(u =>
     `<button class="chip" data-u="${esc(u)}" data-cw="${esc(u)}" aria-pressed="${st.u===u}">${esc(u.replace(/대학교/,"대"))}</button>`).join("");
-  const whyN = {}; univs.forEach(u => { const w = cwWhy(u); if (w) whyN[w] = (whyN[w] || 0) + 1; });
-  document.getElementById("cwWhys").innerHTML = Object.keys(CW_WHY).filter(k => whyN[k]).map(k =>
-    `<dt>${CW_WHY[k][0]} <span class="num">${whyN[k]}</span>개</dt><dd>${CW_WHY[k][1]}</dd>`).join("");
   const has = new Set(univs);
   const miss = D.dirs.filter(d => !has.has(d.n));
   document.getElementById("cvM").textContent = miss.length;
@@ -1013,16 +1002,22 @@ function fmtRoundDT(rr){
 function cwBand(u){
   const s = CW_SCHED[u]; if (!s) return "";
   const chips = s.rounds.map(rr => `<span class="cwchip${rr.m==="phone"?" phone":""}">${esc(rr.r)} ${fmtRoundDT(rr)}${rr.m==="phone"?" 전화":""}</span>`).join("");
-  return `<div class="cwband"><b>2027 충원 발표 일정</b>${chips}${s.basis==="요강"||/모집요강\.pdf/.test(s.source||"")?'<span class="cwsrc">모집요강 기준이라 바뀌었을 수 있으니 입학처 공지를 꼭 확인하세요.</span>':""}${cwWhy(u) ? `<span class="cwreason"><b>${CW_WHY[cwWhy(u)][0]}</b> ${CW_WHY[cwWhy(u)][1]}</span>` : '<span class="cwsrc">실제 결과가 아직 없는 차수는 자동으로 확인되는 대로 채워집니다.</span>'}</div>`;
+  return `<div class="cwband"><b>2027 충원 발표 일정</b>${chips}${s.basis==="요강"||/모집요강\.pdf/.test(s.source||"")?'<span class="cwsrc">모집요강 기준이라 바뀌었을 수 있으니 입학처 공지를 꼭 확인하세요.</span>':""}<span class="cwsrc">실제 결과가 아직 없는 차수는 자동으로 확인되는 대로 채워집니다.</span></div>`;
 }
 /* 자동 점검이 공지를 읽지 못했고 아직 확인도 끝나지 않은 차수 */
 function cwUnread(u, rd){
   const k = u + "|" + rd;
   return !!(CW_ACT._fail || {})[k] && !(CW_ACT._done || []).includes(k);
 }
+/* 결과 칸에 쓰는 짧은 이유. 입학처에서 직접 봐야 하는 이유는 입학처로 연결 */
+function cwReason(u, k){
+  const t = `(${CW_WHY[k][0]})`, link = [(CW_SCHED[u] || {}).board, (D.dirs.find(d => d.n === u) || {}).u].find(x => /^https?:\/\//.test(x || ""));
+  return link && k !== "self" && k !== "phone" && k !== "check"
+    ? `<a class="cwlink" href="${esc(link)}" target="_blank" rel="noopener" title="${esc(CW_WHY[k][1])}">${t}</a>` : `<span title="${esc(CW_WHY[k][1])}">${t}</span>`;
+}
 function cellCW(r){
   const s = r.cwSched;
-  if (!s) return '<td class="r cw"><span class="na">-</span></td>';
+  if (!s) return `<td class="r cw">${cwWhy(r.u) === "sched" ? `<div class="cwcell"><div class="cwr cwpending">${cwReason(r.u, "sched")}</div></div>` : '<span class="na">-</span>'}</td>`;
   const now = new Date();
   const act = r.cw || {};
   const rounds = s.rounds;
@@ -1032,13 +1027,11 @@ function cellCW(r){
     const n = act[rr.r];
     if (typeof n === "string" && n.includes(" · ")) return `<div class="cwr">${esc(rr.r)}<span class="cwsub">${n.split(" · ").map(x => `<b>${esc(x)}</b>`).join("")}</span></div>`;
     if (n != null) return `<div class="cwr">${esc(rr.r)} <b>${typeof n==="string"?esc(n):fmt(n)+"명"}</b></div>`;
-    if (rr.m === "phone") return `<div class="cwr cwpending">${esc(rr.r)} 전화 통보 중</div>`;
-    if (cwUnread(r.u, rr.r)) {
-      const link = [s.board, (D.dirs.find(d => d.n === r.u) || {}).u].find(x => /^https?:\/\//.test(x || ""));
-      return `<div class="cwr cwpending">${esc(rr.r)} ${link ? `<a class="cwlink" href="${esc(link)}" target="_blank" rel="noopener">입학처에서 직접 확인</a>` : "입학처에서 직접 확인"}</div>`;
-    }
-    const w = cwWhy(r.u);
-    return `<div class="cwr cwpending">${esc(rr.r)} ${(CW_ACT._done || []).includes(r.u + "|" + rr.r) ? (w ? CW_WHY.self[0] : "숫자 없음") : (w && w !== "self" ? CW_WHY[w][0] : CW_WHY.check[0])}</div>`;
+    if (rr.m === "phone") return `<div class="cwr cwpending">${esc(rr.r)} (전화 통보)</div>`;
+    const w = cwWhy(r.u), isDone = (CW_ACT._done || []).includes(r.u + "|" + rr.r);
+    const k = w === "open" ? w : isDone ? "self" : w && w !== "self" ? w : cwUnread(r.u, rr.r) ? "fail" : "check";
+    if (isDone && CW_HAS.has(r.u)) return `<div class="cwr cwpending">${esc(rr.r)} (공지에 숫자 없음)</div>`;
+    return `<div class="cwr cwpending">${esc(rr.r.replace(/\([^)]*(?:변경|당초)[^)]*\)/, ""))} ${cwReason(r.u, k)}</div>`;
   }).join("");
   const last = passed[passed.length-1];
   const waitMsg = last.m === "phone" ? '<div class="cwwait">전화 대기 안내: 개별 통보를 기다려 주세요</div>' : "";
@@ -1123,7 +1116,7 @@ function renderUniv(){
   const groups = {};
   rows.forEach(r => (groups[jkey(r)] = groups[jkey(r)] || []).push(r));
   const keys = Object.keys(groups).sort((a,b) => (CAT_ORDER[a.split("|")[0]] - CAT_ORDER[b.split("|")[0]]) || a.localeCompare(b,"ko"));
-  const _withCW = !!CW_SCHED[st.u];
+  const _withCW = !!CW_SCHED[st.u] || !!cwWhy(st.u);
   box.innerHTML = `<div class="uhead"><h2 data-cw="${esc(st.u)}">${esc(st.u)}</h2><span class="ureg">${esc(regionOf[st.u]||"")}</span>${univLink(st.u)}</div>` + cwBand(st.u) +
     keys.map(k => { const [c,j] = k.split("|"); const g = groups[k];
       return `<div class="tbl-wrap grp-wrap"><div class="ghead"><span class="cat ${esc(c)}">${esc(c)}</span><b>${esc(j)}</b><span class="gcount num">${g.length}개 학과</span></div>
@@ -1151,7 +1144,7 @@ function renderDept(){
   }
   box.innerHTML = univs.slice(0, st.shown).map(u => {
     const g = by[u].slice().sort((a,b) => (CAT_ORDER[a.c]-CAT_ORDER[b.c]) || a.j.localeCompare(b.j,"ko") || a.unit.localeCompare(b.unit,"ko"));
-    const _withCW = !!CW_SCHED[u];
+    const _withCW = !!CW_SCHED[u] || !!cwWhy(u);
     return `<div class="tbl-wrap grp-wrap"><div class="ghead"><b class="gu" data-cw="${esc(u)}">${esc(u)}</b><span class="ureg">${esc(regionOf[u]||"")}</span>
       <button class="txt-btn go-univ" data-u="${esc(u)}">이 대학 전체 보기</button>${univLink(u)}</div>
       <table>${headHTML(true, _withCW)}<tbody>${g.map(r => rowHTML(r, true, _withCW)).join("")}</tbody></table></div>`;
@@ -1209,7 +1202,7 @@ function renderUList(){
     .slice(0, 30);
   if (uAct >= uHits.length) uAct = -1;
   if (uHits.length){
-    uList.innerHTML = uHits.map((u, i) => `<button type="button" class="uopt${i === uAct ? " on" : ""}" role="option" id="uo${i}" aria-selected="${i === uAct}" data-pick="${esc(u)}"><b data-cw="${esc(u)}">${esc(u)}</b><small data-cwwhy="${esc(u)}"></small><small class="num">${cnt[u]}개 학과</small></button>`).join("");
+    uList.innerHTML = uHits.map((u, i) => `<button type="button" class="uopt${i === uAct ? " on" : ""}" role="option" id="uo${i}" aria-selected="${i === uAct}" data-pick="${esc(u)}"><b data-cw="${esc(u)}">${esc(u)}</b><small class="num">${cnt[u]}개 학과</small></button>`).join("");
   } else {
     const d = D.dirs.find(d => nz(d.n).includes(q));
     uList.innerHTML = `<p class="unone">'${esc(uFind.value.trim())}'에 맞는 수록 대학이 없습니다.` +
