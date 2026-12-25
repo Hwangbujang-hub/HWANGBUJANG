@@ -11,6 +11,7 @@
   python3 -I tools/cw.py fail "대학명" "차수"              브라우저로도 못 읽음 기록(5번이면 목록에서 빠짐)
   python3 -I tools/cw.py why "대학명" open|block|wait|-     결과를 볼 수 없는 이유(open 현황글은 있으나 못 옮김, block 자동접속 불가, wait 현황글 아직 없음, - 지움)
   python3 -I tools/cw.py rounds "대학명" 파일.json 공지URL  공지로 확인한 일정 교체
+  python3 -I tools/cw.py drop "대학명" "차수"              일정에서 이 차수를 지움(인원이 기록된 차수는 지우지 않음)
   python3 -I tools/cw.py pc                                PC 크롬으로 볼 목록(실패한 차수, 일정이 빈 대학)
   python3 -I tools/cw.py table                             발표 시각 순 일정표 data/cw_timetable.csv 다시 만들기(기록할 때마다 저절로 갱신)
   python3 -I tools/cw.py verify                            페이지 자료가 깨지지 않았는지 확인
@@ -165,6 +166,12 @@ def main(a):
         need(S, a[1]); L = A.setdefault("_closed", []); a[1] in L or L.append(a[1])
     elif c == "fail":
         need(S, a[1], a[2]); F = A.setdefault("_fail", {}); k = f"{a[1]}|{a[2]}"; F[k] = F.get(k, 0) + 1
+    elif c == "drop":
+        u, r = a[1], a[2]; need(S, u, r)
+        if any(r in v for k, v in A.items() if k.startswith(u + "|")): sys.exit("인원이 기록된 차수라 지우지 않습니다")
+        if len(S[u]["rounds"]) < 2: sys.exit("하나뿐인 차수는 지우지 않습니다")
+        S[u]["rounds"] = [x for x in S[u]["rounds"] if x["r"] != r]
+        A.get("_fail", {}).pop(f"{u}|{r}", None); A["_done"] = [x for x in A.get("_done", []) if x != f"{u}|{r}"]
     elif c == "rounds":
         if a[1] not in {d["n"] for d in D["dirs"]}: sys.exit(f"페이지에 없는 대학: {a[1]}")
         S.setdefault(a[1], {"board": None}); rs = json.loads(Path(a[2]).read_text(encoding="utf-8"))
