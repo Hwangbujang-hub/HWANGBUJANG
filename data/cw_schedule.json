@@ -3070,7 +3070,7 @@
    {
     "r": "2차",
     "d": "2026-12-25",
-    "t": "13:00",
+    "t": "11:30",
     "m": "web"
    },
    {
@@ -3093,9 +3093,10 @@
    }
   ],
   "board": "https://admission.hallym.ac.kr/bbs/admission/957/artclList.do",
-  "source": "https://admission.hallym.ac.kr/bbs/admission/957/386173/artclView.do",
+  "source": "https://admission.hallym.ac.kr/bbs/admission/950/394169/artclView.do",
   "kind": "ok",
-  "checked": "2026-12-21"
+  "checked": "2026-12-25",
+  "basis": "공지"
  },
  "연세대학교(미래)": {
   "rounds": [
