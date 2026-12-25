@@ -6,6 +6,7 @@
   python3 -I tools/cw.py slot [--now 2026-12-26T10:10]   이 시간에 발표한 대학만(+한 시간 전 발표 중 아직 못 넣은 대학)
   python3 -I tools/cw.py units "대학명"                    페이지의 전형유형|전형명|모집단위 표기
   python3 -I tools/cw.py save "대학명" "차수" 파일.json    {"유형|전형명|모집단위": 인원, "예비 12번까지", 또는 세부전공별 "컴퓨터과학과 7명 · 인공지능학과 6명"}
+                                                          (2차 이후를 저장할 때 1차 숫자가 없으면 1차는 저절로 지워지고, 1차를 저장하면 되살아난다)
   python3 -I tools/cw.py none "대학명" "차수"              확인했으나 공개된 학과별 자료 없음(이 차수만)
   python3 -I tools/cw.py closed "대학명"                   개별 조회만 하는 대학(남은 차수 모두 점검 제외)
   python3 -I tools/cw.py fail "대학명" "차수"              브라우저로도 못 읽음 기록(5번이면 목록에서 빠짐)
@@ -80,6 +81,25 @@ def done(A, u, r):
     L = A.setdefault("_done", [])
     if f"{u}|{r}" not in L: L.append(f"{u}|{r}")
 
+FIRST = re.compile(r"(?<!\d)1차")
+
+def drop_empty_first(S, A, u, r):
+    """2차 이후 숫자를 넣을 때 1차 숫자가 없으면 1차를 일정에서 뺀다(사용자 요청). 뺀 차수는 _dropped 에 두고, 나중에 1차 숫자를 저장하면 되살린다."""
+    L = S[u]["rounds"]; i = [x["r"] for x in L].index(r)
+    if FIRST.search(r): return
+    for x in L[:i]:
+        if FIRST.search(x["r"]) and not any(x["r"] in v for k, v in A.items() if k.startswith(u + "|")):
+            L.remove(x); S[u].setdefault("_dropped", []).append(x); print("숫자가 없는 1차를 지움:", u, x["r"])
+            A.get("_fail", {}).pop(f"{u}|{x['r']}", None); A["_done"] = [d for d in A.get("_done", []) if d != f"{u}|{x['r']}"]
+            return
+
+def restore(S, u, r):
+    for x in S.get(u, {}).get("_dropped", []):
+        if x["r"] == r:
+            S[u]["_dropped"].remove(x); S[u]["rounds"].insert(0, x)
+            if not S[u]["_dropped"]: del S[u]["_dropped"]
+            return
+
 def main(a):
     if not a: sys.exit(__doc__)
     h, D, S, A = load()
@@ -142,8 +162,10 @@ def main(a):
                 if not re.fullmatch(r"202[67]-\d\d-\d\d", r["d"]) or not re.fullmatch(r"(\d\d:\d\d)?", r["t"]) or r["m"] not in ("web", "phone", ""): bad.append(u)
         print("errors", bad, "| 대학", len(S), "| 인원 기록", len([k for k in A if not k.startswith('_')]))
         sys.exit(1 if bad else 0)
+    if c in ("none", "fail") and len(a) > 2 and any(x["r"] == a[2] for x in S.get(a[1], {}).get("_dropped", [])):
+        print("이미 지운 1차라 기록하지 않음:", a[1], a[2]); return
     if c == "save":
-        u, r = a[1], a[2]; need(S, u, r)
+        u, r = a[1], a[2]; restore(S, u, r); need(S, u, r)
         new = json.loads(Path(a[3]).read_text(encoding="utf-8"))
         ok = {f"{x[1]}|{x[2]}|{x[3]}" for x in D["rows"] if x[0] == u}
         if not new: sys.exit("내용이 없습니다. 자료가 없으면 none 을 쓰세요")
@@ -154,6 +176,7 @@ def main(a):
                     or re.fullmatch(r"[가-힣A-Za-z]+ \d{1,3}명( · [가-힣A-Za-z]+ \d{1,3}명)+", v))):
                 sys.exit(f"값이 잘못됨: {k} = {v!r}")
         for k, v in new.items(): A.setdefault(f"{u}|{k}", {})[r] = v
+        drop_empty_first(S, A, u, r)
         done(A, u, r); A.get("_why", {}).pop(u, None)
     elif c == "none":
         need(S, a[1], a[2]); done(A, a[1], a[2]); A.get("_why", {}).pop(a[1], None)
@@ -170,6 +193,7 @@ def main(a):
         u, r = a[1], a[2]; need(S, u, r)
         if any(r in v for k, v in A.items() if k.startswith(u + "|")): sys.exit("인원이 기록된 차수라 지우지 않습니다")
         if len(S[u]["rounds"]) < 2: sys.exit("하나뿐인 차수는 지우지 않습니다")
+        S[u].setdefault("_dropped", []).extend(x for x in S[u]["rounds"] if x["r"] == r)
         S[u]["rounds"] = [x for x in S[u]["rounds"] if x["r"] != r]
         A.get("_fail", {}).pop(f"{u}|{r}", None); A["_done"] = [x for x in A.get("_done", []) if x != f"{u}|{r}"]
     elif c == "rounds":
@@ -179,7 +203,7 @@ def main(a):
         for r in rs:
             if set(r) != set("rdtm") or not re.fullmatch(r"2026-12-(2[3-9]|3[01])", r["d"]) or not re.fullmatch(r"(\d\d:\d\d)?", r["t"]) or r["m"] not in ("web", "phone", ""):
                 sys.exit(f"일정 형식 오류: {r}")
-        S[a[1]].update(rounds=rs, source=a[3], kind="ok", basis="공지", checked=datetime.now(KST).strftime("%Y-%m-%d"))
+        S[a[1]].pop("_dropped", None); S[a[1]].update(rounds=rs, source=a[3], kind="ok", basis="공지", checked=datetime.now(KST).strftime("%Y-%m-%d"))
     else: sys.exit(__doc__)
     store(h, S, A); print("저장됨:", *a[:3])
 

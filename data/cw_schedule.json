@@ -2263,7 +2263,15 @@
   "source": "https://enter.duksung.ac.kr/notice/view.php?bn=8090&m_type=SUSI",
   "kind": "ok",
   "checked": "2026-12-23",
-  "basis": "공지"
+  "basis": "공지",
+  "_dropped": [
+   {
+    "r": "1차(당초 12/23 19시, 변경 확인 중)",
+    "d": "2026-12-24",
+    "t": "",
+    "m": "web"
+   }
+  ]
  },
  "서울여자대학교": {
   "rounds": [
@@ -3379,7 +3387,15 @@
   "source": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/서강대학교/서강대학교_2027학년도_수시모집요강.pdf",
   "kind": "ok",
   "checked": "2026-12-25",
-  "basis": "공지"
+  "basis": "공지",
+  "_dropped": [
+   {
+    "r": "1차",
+    "d": "2026-12-24",
+    "t": "",
+    "m": "web"
+   }
+  ]
  },
  "국민대학교": {
   "rounds": [
