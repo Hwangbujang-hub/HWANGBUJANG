@@ -5450,12 +5450,18 @@
     "d": "2026-12-26",
     "t": "",
     "m": "web"
+   },
+   {
+    "r": "3차(예정)",
+    "d": "2026-12-27",
+    "t": "",
+    "m": "web"
    }
   ],
-  "source": "https://ipsi.kdu.ac.kr/ipsi/sub.do?mncd=1331&mode=view&no=545358672",
+  "source": "https://www.kdu.ac.kr/ipsi/sub.do?mncd=1331&mode=view&no=545358672",
   "kind": "ok",
   "basis": "공지",
-  "checked": "2026-12-24"
+  "checked": "2026-12-26"
  },
  "청주교육대학교": {
   "board": null,
