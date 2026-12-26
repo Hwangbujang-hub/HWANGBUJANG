@@ -2897,7 +2897,7 @@
    {
     "r": "3차",
     "d": "2026-12-26",
-    "t": "17:00",
+    "t": "16:00",
     "m": "web"
    },
    {
@@ -2920,9 +2920,9 @@
    }
   ],
   "board": "https://iphak.tukorea.ac.kr/guide/notice.htm?bbsid=notice",
-  "source": "https://iphak.tukorea.ac.kr/guide/notice.htm?bbsid=notice&ctg_cd=&page=1&skey=&keyword=&mode=view&bltn_seq=14113",
+  "source": "https://iphak.tukorea.ac.kr/guide/notice.htm?bbsid=notice&ctg_cd=susi&page=1&skey=&keyword=&mode=view&bltn_seq=14122",
   "kind": "ok",
-  "checked": "2026-12-24",
+  "checked": "2026-12-26",
   "basis": "공지"
  },
  "서울장신대학교": {
