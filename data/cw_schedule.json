@@ -3664,7 +3664,7 @@
    {
     "r": "2차",
     "d": "2026-12-26",
-    "t": "14:00",
+    "t": "12:00",
     "m": "web"
    },
    {
@@ -3693,9 +3693,9 @@
    }
   ],
   "board": null,
-  "source": "https://ipsi.hknu.ac.kr/help/notice_view.php?bn=5523&m_type=&nPage=10&f=8&s=",
+  "source": "https://ipsi.hknu.ac.kr/help/notice_view.php?bn=5532&nPage=1",
   "kind": "ok",
-  "checked": "2026-12-24",
+  "checked": "2026-12-26",
   "basis": "공지"
  },
  "장로회신학대학교": {
