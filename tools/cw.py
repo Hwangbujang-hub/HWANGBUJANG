@@ -173,7 +173,8 @@ def main(a):
             if k not in ok: sys.exit(f"페이지에 없는 표기: {k} (아무것도 저장하지 않음)")
             # 세부전공별 인원(학부 통합모집 단위): "컴퓨터과학과 7명 · 인공지능학과 6명"
             if not (type(v) is int and 0 <= v <= 500 or isinstance(v, str) and (re.fullmatch(r"예비 \d{1,3}번까지", v)
-                    or re.fullmatch(r"[가-힣A-Za-z]+ \d{1,3}명( · [가-힣A-Za-z]+ \d{1,3}명)+", v))):
+                    or re.fullmatch(r"[가-힣A-Za-z]+ \d{1,3}명( · [가-힣A-Za-z]+ \d{1,3}명)+", v)
+                    or re.fullmatch(r"[가-힣A-Za-z()]+ (예비 \d{1,3}번까지|충원 없음)( · [가-힣A-Za-z()]+ (예비 \d{1,3}번까지|충원 없음))*", v))):
                 sys.exit(f"값이 잘못됨: {k} = {v!r}")
         for k, v in new.items(): A.setdefault(f"{u}|{k}", {})[r] = v
         drop_empty_first(S, A, u, r)
