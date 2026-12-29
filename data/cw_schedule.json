@@ -291,12 +291,6 @@
  "경상국립대학교": {
   "rounds": [
    {
-    "r": "최초",
-    "d": "2026-12-18",
-    "t": "16:00",
-    "m": "web"
-   },
-   {
     "r": "1차",
     "d": "2026-12-24",
     "t": "10:00",
@@ -312,11 +306,14 @@
     "r": "3차",
     "d": "2026-12-29",
     "t": "10:00",
-    "m": "web"
+    "m": "phone"
    }
   ],
   "board": "https://www.gnu.ac.kr/new/na/ntt/selectNttList.do?mi=4934&bbsId=1941",
-  "source": "https://www.gnu.ac.kr/new/na/ntt/selectNttInfo.do?mi=4934&bbsId=1941&nttSn=9719262"
+  "source": "https://www.gnu.ac.kr/new/na/ntt/selectNttInfo.do?nttSn=9720763&mi=4934",
+  "kind": "ok",
+  "basis": "공지",
+  "checked": "2026-12-29"
  },
  "군산대학교": {
   "rounds": [
@@ -2793,7 +2790,7 @@
     "r": "4차 추가",
     "d": "2026-12-29",
     "t": "10:00",
-    "m": "web"
+    "m": "phone"
    },
    {
     "r": "이후 차수(전화)",
@@ -2803,9 +2800,10 @@
    }
   ],
   "board": "https://admission.snue.ac.kr",
-  "source": "https://admission.snue.ac.kr/admission/cm/cntnts/introPage.do",
+  "source": "https://admission.snue.ac.kr/admission/na/ntt/selectNttList.do?mi=3376&bbsId=3073",
   "kind": "ok",
-  "checked": "2026-12-21"
+  "checked": "2026-12-29",
+  "basis": "공지"
  },
  "총신대학교": {
   "rounds": [
