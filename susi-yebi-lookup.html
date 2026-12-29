@@ -735,7 +735,7 @@ th.cw,td.cw{min-width:150px}
       <div class="cover-head">
         <h2>수록 대학 <b class="num" id="cvN"></b>개</h2>
         <p>아래 대학만 조회됩니다. 대학명을 누르면 그 대학의 전형별 결과가 나옵니다.</p>
-        <p class="cwkey">대학 이름이 <b class="st-past" data-cwkey>파란색</b>이면 2027 충원 발표 시각이 지난 대학, <b class="st-fill">파란 바탕</b>이면 학과별 결과까지 이 페이지에 있는 대학, <b class="st-done" data-cwkey>빨간색</b>이면 마지막 충원 발표 일정까지 끝난 대학입니다.</p>
+        <p class="cwkey">2027 수시 충원이 12월 29일로 끝나 대학 이름을 모두 <b class="st-done" data-cwkey>빨간색</b>으로 표시합니다. 학과별 결과가 있는 대학은 '2027 충원 결과가 올라온 대학'에 모았습니다.</p>
       </div>
       <div class="cw-now" id="cwNow" hidden>
         <h3>2027 충원 결과가 올라온 대학 <span class="num" id="cwNowN"></span>개</h3>
@@ -863,9 +863,12 @@ function norm(r, kind, src){
     rate: mo && est != null ? est/mo*100 : null};
 }
 /* 충원 발표 상태: 첫 충원 차수 시각이 지나고 실제 결과가 하나라도 기록되면 on, 결과가 없으면 past, 마지막 차수 날이 다 지나면 done.
-   마지막 차수가 '이후'처럼 끝이 열려 있으면 수시 충원 마감일(12/29)이 지나야 done */
+   마지막 차수가 '이후'처럼 끝이 열려 있으면 수시 충원 마감일(12/29)이 지나야 done.
+   수시 충원 통보 마감(12/29 18시)이 지나면 일정이 없는 대학까지 모두 done(빨간색) */
+const CW_END = new Date("2026-12-29T18:00:00+09:00").getTime();
 const CW_HAS = new Set(Object.keys(CW_ACT).filter(k => !k.startsWith("_")).map(k => k.split("|")[0]));
 function cwStatus(u){
+  if (Date.now() >= CW_END) return "done";
   const s = CW_SCHED[u]; if (!s) return "";
   const rs = s.rounds.filter(rr => !/최초/.test(rr.r)); if (!rs.length) return "";
   const t = (d, hm) => new Date(d + "T" + hm + ":00+09:00").getTime();
@@ -903,7 +906,7 @@ function paintCW(root){
   (root || document).querySelectorAll("[data-cw]").forEach(el => {
     const u = el.dataset.cw, s = u in memo ? memo[u] : (memo[u] = cwStatus(u));
     el.classList.toggle("st-on", s === "on"); el.classList.toggle("st-past", s === "past"); el.classList.toggle("st-done", s === "done");
-    const w = cwWhy(u), tip = s === "on" ? "2027 충원 결과가 올라온 대학" : s === "done" ? "마지막 충원 발표 일정까지 끝난 대학" : w ? CW_WHY[w][1] : "";
+    const w = cwWhy(u), tip = s === "on" ? "2027 충원 결과가 올라온 대학" : s === "done" ? "2027 수시 충원이 끝난 대학" : w ? CW_WHY[w][1] : "";
     if (tip) el.title = tip; else el.removeAttribute("title");
   });
 }
